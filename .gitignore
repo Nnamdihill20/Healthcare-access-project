@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# HTTP response cache
+.cache/
+
+# Raw CMS downloads (hundreds of MB; commit only the prepared data/clinicians_*.csv.gz)
+data/raw/
+DAC_NationalDownloadableFile.csv
+Healthcaredataset.csv
+
+# Files staged for manual deletion
+_to_delete/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDEs
+.idea/
+.vscode/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large raw video files (link the hosted video in README instead)
+video/*.mp4
+video/*.mov

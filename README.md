@@ -1,1 +1,107 @@
-# Healthcare-access-project
+# Healthcare Access Project
+
+A web application that helps patients find nearby providers who take their
+insurance, and helps clinics schedule waitlists and plan where new sites
+would close the largest access gaps. Every provider shown comes from live
+public data; scheduling and planning run on the clinic's own uploaded data.
+
+## Team
+
+| Member | Responsibilities |
+|--------|------------------|
+| Ian DeGonia | _TBD_ |
+| _Member 2_ | _TBD_ |
+| _Member 3_ | _TBD_ |
+
+## Features
+
+| Page | What it does | Algorithm |
+|------|--------------|-----------|
+| Find Providers | Real providers near an address that accept the chosen insurance | k-nearest selection with a bounded heap, O(n log k) |
+| Clinic Scheduler | Assigns a waitlist to open slots, minimising urgency-weighted wait + travel | Greedy baseline, O(n log n + n·m); optimal Hungarian assignment, O(n²(m+n)) |
+| Access Gaps | Picks k new sites that shorten the longest trip any patient makes | Farthest-first k-center, 2-approximation, O(n(\|E\|+k)) |
+| Dataset Scanner | Profiles any healthcare CSV and shows which pages it can feed | Single-pass column profiling, O(r·c) |
+| Data Source Check | Confirms each live source answers from this machine | — |
+
+## Live data sources (free, no API keys)
+
+| Source | Used for |
+|--------|----------|
+| [CMS NPPES NPI Registry](https://npiregistry.cms.hhs.gov/api-page) | Providers by ZIP and specialty |
+| [CMS Doctors and Clinicians](https://data.cms.gov/provider-data/dataset/mj5m-pzi6) | Medicare enrollment |
+| Insurer FHIR provider directories (CMS-9115-F, Da Vinci PDex Plan-Net) | Whether an insurer's network includes a provider |
+| [US Census Geocoder](https://geocoding.geo.census.gov/geocoder/) | Address → coordinates |
+
+Insurers are listed in `data/payer_endpoints.json`. Only insurers with a
+working public directory are offered; check them on the Data Source Check page.
+Plans without a public directory are not shown, rather than guessed.
+
+## Repository layout
+
+```
+Healthcare-access-project/
+├── app.py                          Streamlit entry point (home page)
+├── pages/                          One file per web page
+├── src/healthcare_access/
+│   ├── models.py                   Provider, Patient, Slot, Assignment
+│   ├── algorithms/                 geo, cost, provider_search, batch_scheduler, access_gaps
+│   ├── sources/                    npi_registry, cms_medicare, plannet, geocode, http (cached)
+│   ├── pipeline.py                 Live lookup: NPI → geocode → Medicare → insurer
+│   ├── data_loader.py              Validated CSV input
+│   ├── dataset_scanner.py          CSV profiling
+│   └── ui.py                       Shared page helpers
+├── scripts/prepare_clinicians.py   Shrinks the CMS national file to committable state subsets
+├── data/
+│   ├── payer_endpoints.json        Insurer directory endpoints
+│   ├── clinicians_<STATES>.csv.gz  Prepared CMS subset (see data/README.md)
+│   └── toy/                        Hand-traced verification example
+├── tests/                          pytest verification suite
+├── docs/REPORT.md                  Project report
+└── video/                          Demonstration video link
+```
+
+## Setup
+
+Requires Python 3.10 or newer.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows
+# source .venv/bin/activate       # macOS / Linux
+pip install -r requirements.txt
+```
+
+## Run
+
+```bash
+streamlit run app.py
+```
+
+Opens at <http://localhost:8501>.
+
+Optional, recommended: prepare a local Medicare file for your state(s)
+(see `data/README.md`):
+
+```bash
+python scripts/prepare_clinicians.py --download --states PA
+```
+
+## Verify
+
+```bash
+pytest
+```
+
+The suite checks each algorithm against brute force on randomly generated
+small instances, reproduces the hand-traced toy example in `data/toy/`, and
+tests every response parser against recorded response shapes.
+
+## Deliverables checklist
+
+- [ ] Source code with design and implementation comments
+- [ ] Web interface runs locally
+- [ ] Report (`docs/REPORT.md`): all eight sections complete
+- [ ] Demonstration video (1–2 minutes), linked below
+- [ ] Repository **public**, checked from a signed-out browser before submission
+
+**Video:** _link TBD_

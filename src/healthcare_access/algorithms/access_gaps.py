@@ -1,0 +1,95 @@
+"""
+Access-gap planning: where to place k mobile clinics.
+
+Problem (k-center with pre-opened centers)
+-----------------------------------------
+Input : patient locations X = {x_1..x_n}; existing in-network provider
+        locations E (possibly empty); an integer k ≥ 1; the haversine metric d.
+Output: a set C ⊆ X of |C| ≤ k new sites minimising the access radius
+
+            r(C) = max_{x ∈ X}  min_{c ∈ C ∪ E}  d(x, c)
+
+        i.e. the distance the worst-served patient must travel to the nearest
+        site. Candidate sites are restricted to patient locations.
+        This problem is NP-hard, and no polynomial algorithm achieves a ratio
+        below 2 unless P = NP (Hsu & Nemhauser, 1979).
+
+Design (Gonzalez farthest-first traversal, 1985)
+------------------------------------------------
+Keep dist[x] = distance from x to its nearest open site (initially E; if E is
+empty, open x_1 first and count it toward k). Repeat k times: open the site at
+the patient with the largest dist[x], then update dist[x] = min(dist[x],
+d(x, new)) for every x.
+
+Approximation guarantee: r(C) ≤ 2 · OPT.
+Proof. Let r = r(C) and let y be a patient attaining r after the last step.
+Each chosen site c_t was, when chosen, the farthest patient from all sites
+open at that time, and distances only shrink, so the k chosen sites and y are
+k + 1 points that are pairwise ≥ r apart and each ≥ r from every site in E.
+Consider an optimal C*. If one of these k + 1 points is served in C* by a site
+of E, its distance to E is ≥ r, so OPT ≥ r. Otherwise all k + 1 points are
+served by the k sites of C*, so by pigeonhole two of them, a and b, share a
+site c*; by the triangle inequality r ≤ d(a, b) ≤ d(a, c*) + d(c*, b) ≤ 2·OPT.
+In both cases r ≤ 2·OPT. ∎
+
+Complexity
+----------
+Initialisation O(n·|E|); each of the k rounds is an O(n) argmax plus an O(n)
+update. Total O(n (|E| + k)) time, O(n) space.
+
+Author: Ian DeGonia
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import List, Sequence, Tuple
+
+from .geo import haversine_km
+
+Point = Tuple[float, float]   # (lat, lon)
+
+
+@dataclass
+class GapPlan:
+    sites: List[int]              # indices into the patient list, in opening order
+    radius_before_km: float       # worst-case distance using existing sites only
+    radius_after_km: float        # worst-case distance after opening the sites
+    nearest_km: List[float]       # per-patient distance to nearest site, after
+
+
+def _radius(dist: Sequence[float]) -> float:
+    return max(dist) if dist else 0.0
+
+
+def farthest_first(patients: Sequence[Point], existing: Sequence[Point], k: int) -> GapPlan:
+    if k < 1:
+        raise ValueError("k must be at least 1")
+    n = len(patients)
+    if n == 0:
+        return GapPlan([], 0.0, 0.0, [])
+
+    inf = float("inf")
+    dist = [inf] * n
+    for i, (la, lo) in enumerate(patients):
+        for (ela, elo) in existing:
+            d = haversine_km(la, lo, ela, elo)
+            if d < dist[i]:
+                dist[i] = d
+    radius_before = _radius(dist) if existing else inf
+
+    sites: List[int] = []
+    for _ in range(min(k, n)):
+        # Farthest patient from every open site (lowest index on ties,
+        # so results are reproducible).
+        far = max(range(n), key=lambda i: (dist[i], -i))
+        if dist[far] == 0.0:
+            break                       # everyone already sits on a site
+        sites.append(far)
+        fla, flo = patients[far]
+        for i, (la, lo) in enumerate(patients):
+            d = haversine_km(la, lo, fla, flo)
+            if d < dist[i]:
+                dist[i] = d
+
+    return GapPlan(sites, radius_before, _radius(dist), dist)

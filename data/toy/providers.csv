@@ -1,0 +1,3 @@
+npi,name,specialties,lat,lon,accepted_insurance
+1000000001,Clinic A,Family Medicine,40.7934,-77.8600,medicare;plan-x
+1000000002,Clinic B,Family Medicine,40.7934,-77.7413,medicare

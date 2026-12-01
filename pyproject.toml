@@ -1,0 +1,10 @@
+[project]
+name = "healthcare-access"
+version = "0.1.0"
+description = "Algorithm-centered web application for a healthcare affordability and access problem."
+authors = [{ name = "Ian DeGonia" }]
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
