@@ -10,8 +10,8 @@ public data; scheduling and planning run on the clinic's own uploaded data.
 | Member | Responsibilities |
 |--------|------------------|
 | Ian DeGonia | _TBD_ |
-| _Member 2_ | _TBD_ |
-| _Member 3_ | _TBD_ |
+| Nnamdi Hill | _TBD_ |
+| Ethan Hayden | _TBD_ |
 
 ## Features
 
