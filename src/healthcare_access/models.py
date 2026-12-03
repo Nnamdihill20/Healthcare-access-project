@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+import re
 from typing import FrozenSet, Optional
 
 # ---------------------------------------------------------------------------
@@ -64,11 +65,11 @@ class Provider:
         return insurance == SELF_PAY or insurance in self.accepted_insurance
 
     def has_specialty(self, wanted: Optional[str]) -> bool:
-        """Case-insensitive substring match; ``None`` matches everything."""
+        """Case-insensitive regex substring match; ``None`` matches everything."""
         if not wanted:
             return True
-        wanted = wanted.lower()
-        return any(wanted in s.lower() for s in self.specialties)
+        return any(re.search(wanted, specialty, re.IGNORECASE)
+                   for specialty in self.specialties)
 
 
 @dataclass(frozen=True)
