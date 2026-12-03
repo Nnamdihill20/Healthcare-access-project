@@ -10,17 +10,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd  # noqa: E402
-import streamlit as st  # noqa: E402
+import streamlit as st  # noqa: E402  
+
 
 from healthcare_access import pipeline  # noqa: E402
 from healthcare_access.algorithms import rank_providers  # noqa: E402
 from healthcare_access.sources import geocode  # noqa: E402
 from healthcare_access.sources.http import SourceError  # noqa: E402
 from healthcare_access.ui import (COLOR_PATIENT, COLOR_PROVIDER, insurance_options,  # noqa: E402
-                                  map_frame)
+                                  map_frame, apply_contour_background)
 
 st.set_page_config(page_title="Find Providers", layout="wide")
 st.title("Find Providers")
+apply_contour_background()
 
 options = insurance_options()
 

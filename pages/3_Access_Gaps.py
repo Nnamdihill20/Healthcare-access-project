@@ -12,11 +12,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
+
 from healthcare_access.algorithms import farthest_first  # noqa: E402
 from healthcare_access.data_loader import InputError, location_points  # noqa: E402
 from healthcare_access.sources.http import SourceError  # noqa: E402
 from healthcare_access.ui import (COLOR_NEW_SITE, COLOR_PATIENT, COLOR_PROVIDER,  # noqa: E402
-                                  map_frame)
+                                  map_frame, apply_contour_background)
 
 st.set_page_config(page_title="Access Gaps", layout="wide")
 st.title("Access Gaps")
@@ -25,6 +26,7 @@ st.write(
     "locations) that minimise the longest distance any patient must travel. "
     "Farthest-first selection is guaranteed to be within 2× of the best possible radius."
 )
+apply_contour_background()
 
 c1, c2 = st.columns(2)
 f_pat = c1.file_uploader("Patient locations CSV (lat, lon — or address, city, state, zip)",

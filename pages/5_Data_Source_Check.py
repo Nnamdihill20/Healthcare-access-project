@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import streamlit as st  # noqa: E402
+from healthcare_access.ui import apply_contour_background  # noqa: E402
 
 from healthcare_access.sources import cms_medicare, geocode, npi_registry, plannet  # noqa: E402
 from healthcare_access.sources.http import SourceError  # noqa: E402
@@ -18,6 +19,7 @@ st.set_page_config(page_title="Data Source Check", layout="wide")
 st.title("Data Source Check")
 st.write("Runs one small live query against each source. Insurers that fail here "
          "should be removed from data/payer_endpoints.json.")
+apply_contour_background()
 
 if st.button("Run checks", type="primary"):
     def check(label, fn):

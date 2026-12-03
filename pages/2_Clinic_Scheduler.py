@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
+from healthcare_access.ui import apply_contour_background  # noqa: E402
+
 
 from healthcare_access.algorithms import greedy_schedule, optimal_schedule  # noqa: E402
 from healthcare_access.data_loader import (InputError, load_patients, load_providers,  # noqa: E402
@@ -24,6 +26,7 @@ st.write(
     "scheduling system). Cost per booking = urgency weight × hours waited + "
     "0.5 × km travelled, with urgency weight 2^(urgency−1)."
 )
+apply_contour_background()
 
 HUNGARIAN_LIMIT = 300   # O(n²(m+n)) in pure Python; larger lists use greedy only
 

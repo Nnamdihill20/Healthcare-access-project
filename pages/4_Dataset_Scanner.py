@@ -12,12 +12,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
+from healthcare_access.ui import apply_contour_background  # noqa: E402
 
 from healthcare_access.dataset_scanner import profile, usable_for  # noqa: E402
 
 st.set_page_config(page_title="Dataset Scanner", layout="wide")
 st.title("Dataset Scanner")
-st.write("Upload one or more CSV files (for example CMS provider files or a clinic export).")
+st.write("Upload one or more CSV files (for example CMS provider files or a clinic export)"
+".")
+apply_contour_background()
 
 files = st.file_uploader("CSV files", type="csv", accept_multiple_files=True)
 for f in files or []:

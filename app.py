@@ -16,8 +16,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 import streamlit as st  # noqa: E402
+from healthcare_access.ui import apply_contour_background  # noqa: E402
 
 st.set_page_config(page_title="Healthcare Access Project", layout="wide")
+apply_contour_background()
 
 st.title("Healthcare Access Project")
 st.write(
