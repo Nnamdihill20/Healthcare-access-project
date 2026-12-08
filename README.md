@@ -113,6 +113,15 @@ Optional, recommended: prepare a local Medicare file for your state(s)
 python scripts/prepare_clinicians.py --download --states PA
 ```
 
+## Deploy on Render
+
+`render.yaml` describes one free Render web service that runs the Streamlit
+app. In the Render dashboard choose **New > Blueprint**, pick this repository
+and confirm. Render installs `requirements.txt` and starts Streamlit on the
+port it assigns; no API keys or secrets are needed. Pushes to `main` redeploy
+automatically. Free services sleep after 15 minutes without visitors, so the
+first page load after that takes about a minute.
+
 ## REST API
 
 ```bash
