@@ -119,3 +119,24 @@ def test_no_middle_name_placeholder_is_dropped():
            "basic": {"first_name": "MARSIDA", "middle_name": "NMN", "last_name": "BEJTJA"},
            "addresses": [], "taxonomies": []}
     assert parse_record(rec).name == "Marsida Bejtja"
+
+
+def test_pipeline_adds_affordability_and_telehealth(monkeypatch):
+    # Pennsylvania clinicians get both flags from the local CMS file, for any
+    # insurance, without a network request.
+    from healthcare_access import pipeline
+    from healthcare_access.models import Provider, SELF_PAY
+    from healthcare_access.sources import cms_local, geocode, npi_registry
+    doc = Provider("1003000530", "Amanda Semonche", False, frozenset({"Internal Medicine"}),
+                   "1021 Park Ave", "Quakertown", "PA", "18951")
+    org = Provider("1999999999", "Some Clinic", True, frozenset(), "1 Main St", "Quakertown",
+                   "PA", "18951")
+    monkeypatch.setattr(npi_registry, "search", lambda **kw: [doc, org])
+    monkeypatch.setattr(geocode, "geocode_many", lambda recs: {r[0]: (40.4, -75.3) for r in recs})
+    if not cms_local.covers("PA"):
+        return
+    out = {p.npi: p for p in pipeline.lookup(40.4, -75.3, insurance=SELF_PAY,
+                                             postal_code="18951").providers}
+    assert out["1003000530"].accepts_assignment is True
+    assert out["1003000530"].telehealth is True
+    assert out["1999999999"].accepts_assignment is None

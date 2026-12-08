@@ -91,6 +91,17 @@ def lookup(patient_lat: float, patient_lon: float, *, insurance: str,
                if p.npi in medicare else p for p in located]
     report.medicare_enrolled = len(medicare)
 
+    # 3b. Affordability and telehealth, for any insurance. The local CMS file
+    #     says whether each clinician accepts Medicare's approved amount as
+    #     full payment and whether they offer telehealth. It is read from disk,
+    #     so this costs no requests; clinicians it does not cover stay unknown.
+    info = cms_local.medicare_status(p.npi for p in located
+                                     if not p.is_organization and cms_local.covers(p.state))
+    info.update({n: v for n, v in medicare.items() if n not in info})
+    located = [replace(p, accepts_assignment=info[p.npi].get("accepts_assignment"),
+                       telehealth=info[p.npi].get("telehealth"))
+               if p.npi in info else p for p in located]
+
     # 4. The patient's insurer, for the nearest providers. Sorting by distance
     #    first means the cap on requests spends them on the providers the
     #    patient is most likely to use.

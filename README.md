@@ -19,18 +19,18 @@ Working copy on SharePoint: [Click Here](https://pennstateoffice365-my.sharepoin
 
 | Member | Responsibilities |
 |--------|------------------|
-| Ian DeGonia | _TBD_ |
-| Nnamdi Hill | _TBD_ |
-| Ethan Lawrence | _TBD_ |
+| Ian DeGonia | Provider search (k-nearest with a bounded heap) and the Find a provider page; the live data sources (NPI Registry, CMS, Independence Blue Cross directory, Census Geocoder); affordability and telehealth filters; directions links and the printable PDF; Render deployment |
+| Nnamdi Hill | Appointment scheduling (greedy and Hungarian) and the Schedule a waitlist page; CSV input validation and the Profile a CSV file page; visual design and background; GitHub repository |
+| Ethan Lawrence | Site planning (farthest-first k-center and the exhaustive check), the Plan new clinic sites and Pennsylvania pages, and the affordable-access gap analysis; specialty matching; manual verification of the algorithms; report editing and layout; demo video |
 
 ## Features
 
 | Page | What it does | Algorithm |
 |------|--------------|-----------|
-| Find a provider | Real providers near an address that accept the chosen insurance, with credential, gender, phone and links to driving and bus/train directions, on an interactive map; results download as CSV or as a printable PDF | k-nearest selection with a bounded heap, O(n log k) |
+| Find a provider | Real providers near an address that accept the chosen insurance, with credential, gender, phone and links to driving and bus/train directions, on an interactive map. Filters for clinicians who accept Medicare's approved amount as full payment (no balance billing) and for telehealth, from the CMS file. Results download as CSV or as a printable PDF | k-nearest selection with a bounded heap, O(n log k) |
 | Schedule a waitlist | Assigns a waitlist to open slots, minimizing urgency-weighted wait + travel; charts greedy against optimal and draws the schedule as a timeline | Greedy baseline, O(n log n + n·m); optimal Hungarian assignment, O(n²(m+n)) |
 | Plan new clinic sites | Picks k new sites that shorten the longest trip any patient makes; colors patients by trip length before and after, shows each site's reach, a heatmap of long trips, and a curve of trip length against number of sites. Includes a central Pennsylvania sample built from real ZIP codes and CMS practices | Farthest-first k-center, 2-approximation, O(n(\|E\|+k)) |
-| Pennsylvania's clinicians | Statewide statistics by specialty and town from the CMS file, a statewide map, and the residential ZIP codes farthest from a chosen specialty with where k new practices would help most | Grouped single pass, O(r); farthest-first over ZIP code centroids |
+| Pennsylvania's clinicians | Statewide statistics by specialty and town from the CMS file, a statewide map, and the residential ZIP codes farthest from a chosen specialty with where k new practices would help most. An affordable-access view counts only clinicians who accept Medicare's approved amount and shows how much farther that care is | Grouped single pass, O(r); farthest-first over ZIP code centroids |
 | How the algorithms work | Replays greedy against optimal on a cost matrix one decision at a time, steps through farthest-first against the exhaustive optimum, and times both schedulers with a fitted growth exponent | Exhaustive k-center for comparison, O(C(n,k)·n·k) |
 | Profile a CSV file | Profiles any healthcare CSV and shows which pages it can feed | Single-pass column profiling, O(r·c) |
 | Check data sources | Confirms each live source answers from this machine | — |

@@ -29,19 +29,20 @@ PAGES = [ROOT / "app.py"] + sorted(p for p in (ROOT / "pages").glob("*.py")
 HOME = (40.7934, -77.8600)   # State College, PA
 
 
-def _provider(npi, name, lat, lon, gender, credential="MD"):
+def _provider(npi, name, lat, lon, gender, credential="MD", assign=None, tele=None):
     return Provider(npi=npi, name=name, is_organization=False,
                     specialties=frozenset({"Family Medicine"}),
                     address="100 Main St", city="State College", state="PA",
                     postal_code="16801", phone="8145550100", lat=lat, lon=lon,
                     accepted_insurance=frozenset({MEDICARE}), credential=credential,
-                    gender=gender, first_name=name.split()[0], last_name=name.split()[-1])
+                    gender=gender, first_name=name.split()[0], last_name=name.split()[-1],
+                    accepts_assignment=assign, telehealth=tele)
 
 
 FAKE_PROVIDERS = [
-    _provider("1000000001", "Ana Lopez", 40.795, -77.861, "Female"),
-    _provider("1000000002", "Ben Smith", 40.800, -77.870, "Male", "DO"),
-    _provider("1000000003", "Cara Wong", 40.810, -77.880, "Female", "NP"),
+    _provider("1000000001", "Ana Lopez", 40.795, -77.861, "Female", assign=True, tele=True),
+    _provider("1000000002", "Ben Smith", 40.800, -77.870, "Male", "DO", assign=True, tele=False),
+    _provider("1000000003", "Cara Wong", 40.810, -77.880, "Female", "NP", assign=False),
 ]
 
 
@@ -59,7 +60,7 @@ def test_every_page_loads(page):
     assert not at.exception
 
 
-def _search(gender="Any"):
+def _search(gender="Any", assign=False, tele=False):
     at = AppTest.from_file(str(ROOT / "pages" / "1_Find_Providers.py"), default_timeout=60).run()
     street, city, state, zip5 = at.text_input[:4]
     street.input("200 W College Ave")
@@ -71,6 +72,11 @@ def _search(gender="Any"):
             box.select(gender)
         if box.label == "Insurance":
             box.select(MEDICARE)
+    for box in at.checkbox:
+        if box.label.startswith("Only providers who accept"):
+            box.set_value(assign)
+        if box.label.startswith("Only providers who offer telehealth"):
+            box.set_value(tele)
     at.button[0].click().run()
     assert not at.exception
     return at
@@ -89,3 +95,11 @@ def test_gender_filter(offline):
     page = "".join(m.value for m in _search("Female").markdown)
     assert "Ana Lopez" in page and "Cara Wong" in page
     assert "Ben Smith" not in page
+
+
+def test_affordability_and_telehealth_filters(offline):
+    page = "".join(m.value for m in _search(assign=True).markdown)
+    assert "Ana Lopez" in page and "Ben Smith" in page and "Cara Wong" not in page
+    assert "Accepts Medicare" in page
+    page = "".join(m.value for m in _search(tele=True).markdown)
+    assert "Ana Lopez" in page and "Ben Smith" not in page and "Offers telehealth" in page

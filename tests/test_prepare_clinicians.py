@@ -45,8 +45,11 @@ def test_prepare_filters_states_and_slims(tmp_path, monkeypatch):
     cms_local.load_index.cache_clear()
     try:
         status = cms_local.medicare_status(["1111111111", "2222222222", "3333333333"])
-        assert status == {"1111111111": {"enrolled": True, "accepts_assignment": True},
-                          "2222222222": {"enrolled": True, "accepts_assignment": True}}
+        # Telehlth is blank in these rows, so telehealth comes out False.
+        assert status == {"1111111111": {"enrolled": True, "accepts_assignment": True,
+                                         "telehealth": False},
+                          "2222222222": {"enrolled": True, "accepts_assignment": True,
+                                         "telehealth": False}}
         assert cms_local.covers("pa") and not cms_local.covers("OH")
     finally:
         cms_local.load_index.cache_clear()

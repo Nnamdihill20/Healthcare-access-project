@@ -62,6 +62,16 @@ with st.form("search"):
     max_km = c8.number_input("Within (km)", 1, 200, 25)
     # k = how many providers end up on the map and in the list (min 1, max 100, default 15).
     k = c9.number_input("Results", 1, 100, 15)
+    # Affordability and access filters, from the CMS Doctors and Clinicians
+    # file. Only clinicians in that file have an answer, so ticking either box
+    # also drops organizations and clinicians the file does not list.
+    c10, c11 = st.columns(2)
+    only_assign = c10.checkbox(
+        "Only providers who accept Medicare's approved amount",
+        help="These clinicians take Medicare's approved amount as full payment, so a Medicare "
+             "patient cannot be billed more than that (no balance billing).")
+    only_tele = c11.checkbox("Only providers who offer telehealth",
+                             help="Visits by video or phone, which removes the trip for some care.")
     submitted = st.form_submit_button("Search providers", type="primary")
 
 if submitted:
@@ -101,6 +111,7 @@ if submitted:
     # reads last_providers so it can use this search as "existing care".
     st.session_state["last_search"] = (home, home_address, report, insurance, specialty, gender,
                                        int(k), float(max_km))
+    st.session_state["last_filters"] = (only_assign, only_tele)
     st.session_state["last_providers"] = report.providers
 
 # Nothing searched yet in this session, so there is nothing to show below the form.
@@ -111,9 +122,14 @@ home, home_address, report, insurance, specialty, gender, k, max_km = st.session
 
 # Step 3: keep the k nearest providers that pass the insurance, specialty and
 # distance filters. This is where the number of dots on the map is decided.
+only_assign, only_tele = st.session_state.get("last_filters", (False, False))
 candidates = report.providers
 if gender != "Any":
     candidates = [p for p in candidates if p.gender == gender]
+if only_assign:
+    candidates = [p for p in candidates if p.accepts_assignment]
+if only_tele:
+    candidates = [p for p in candidates if p.telehealth]
 results = rank_providers(home[0], home[1], candidates, insurance=insurance,
                          specialty=specialty or None, k=k, max_km=max_km)
 
@@ -186,6 +202,8 @@ with list_col:
         # Credential and gender only exist for individual providers, so the
         # line is built from whichever of the two is present.
         who = ", ".join(x for x in (p.credential, p.gender) if x)
+        perks = ui.access_notes(p)
+        perk_line = f'<span class="ha-perk">{html.escape(perks)}</span><br/>' if perks else ""
         drive = directions_url(home_address, full_address(p), "driving")
         transit = directions_url(home_address, full_address(p), "transit")
         rows.append(
@@ -195,6 +213,7 @@ with list_col:
             f'<div class="meta">{html.escape(who) + "<br/>" if who else ""}'
             f'{html.escape("; ".join(sorted(p.specialties)))}<br/>'
             f'{html.escape(full_address(p))}<br/>'
+            f'{perk_line}'
             f'<a href="{html.escape(drive)}" target="_blank">Driving directions</a> &nbsp;'
             f'<a href="{html.escape(transit)}" target="_blank">Bus / train</a></div></div>'
             f'<div class="phone">{ui.format_phone(p.phone)}</div></div>')
@@ -204,6 +223,8 @@ with list_col:
 table = pd.DataFrame([{
     "distance_km": round(r.distance_km, 2), "name": r.provider.name, "npi": r.provider.npi,
     "credential": r.provider.credential, "gender": r.provider.gender,
+    "accepts_medicare_assignment": r.provider.accepts_assignment,
+    "telehealth": r.provider.telehealth,
     "specialties": "; ".join(sorted(r.provider.specialties)), "address": r.provider.address,
     "city": r.provider.city, "state": r.provider.state, "zip": r.provider.postal_code,
     "phone": ui.format_phone(r.provider.phone),

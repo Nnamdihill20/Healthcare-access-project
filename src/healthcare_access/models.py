@@ -51,6 +51,13 @@ class Provider:
         directories that can only be searched by name.
     gender : str
         "Female", "Male" or "" (organizations, or not reported).
+    accepts_assignment : bool or None
+        True if the clinician accepts Medicare's approved amount as full
+        payment ("assignment"), so a Medicare patient cannot be billed more
+        than that amount. None when the CMS file has no row for them.
+    telehealth : bool or None
+        True if the CMS file says the clinician offers telehealth visits.
+        None when unknown.
     """
 
     npi: str
@@ -69,6 +76,8 @@ class Provider:
     gender: str = ""
     first_name: str = ""
     last_name: str = ""
+    accepts_assignment: Optional[bool] = None
+    telehealth: Optional[bool] = None
 
     def accepts(self, insurance: str) -> bool:
         """True if a patient with ``insurance`` can be seen by this provider."""

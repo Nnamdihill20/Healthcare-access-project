@@ -153,7 +153,8 @@ class SpecialtyGaps:
     existing: pd.DataFrame      # ZIP codes that have at least one such clinician
 
 
-def specialty_gaps(frame: pd.DataFrame, specialty: str, k: int) -> SpecialtyGaps:
+def specialty_gaps(frame: pd.DataFrame, specialty: str, k: int,
+                   affordable_only: bool = False) -> SpecialtyGaps:
     """Where in the state is farthest from a clinician of ``specialty``, and
     which k ZIP codes would shrink that distance the most.
 
@@ -162,8 +163,15 @@ def specialty_gaps(frame: pd.DataFrame, specialty: str, k: int) -> SpecialtyGaps
     contains ``specialty``. The planner is the same farthest-first
     2-approximation as the Access Gaps page, so with n residential ZIPs and
     E ZIPs that already have the specialty it runs in O(n(E + k)).
+
+    With ``affordable_only`` only clinicians who accept Medicare's approved
+    amount as full payment ("assignment", ind_assgn = Y) count as care, so the
+    distances are to the nearest clinician a Medicare patient can see without
+    being billed more than that amount.
     """
     spec = frame[frame["primary_specialty"].str.contains(specialty, case=False, regex=False)]
+    if affordable_only:
+        spec = spec[spec["ind_assgn"] == "Y"]
     existing = clinicians_by_zip(spec)
     demand = zip_centroids()
     demand = demand[demand["type"] == "STANDARD"].reset_index(drop=True)

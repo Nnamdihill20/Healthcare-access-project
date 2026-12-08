@@ -30,23 +30,25 @@ def prepared_files() -> list[Path]:
 
 @lru_cache(maxsize=1)
 def load_index() -> Tuple[Dict[str, Dict[str, bool]], FrozenSet[str]]:
-    """(NPI -> {"enrolled", "accepts_assignment"}, states covered).
+    """(NPI -> {"enrolled", "accepts_assignment", "telehealth"}, states covered).
     Cached for the life of the process."""
     index: Dict[str, Dict[str, bool]] = {}
     states = set()
     for path in prepared_files():
         # Only three columns are needed here, which keeps the load fast.
         frame = pd.read_csv(path, dtype=str, keep_default_na=False,
-                            usecols=["npi", "state", "ind_assgn"])
+                            usecols=["npi", "state", "ind_assgn", "telehealth"])
         states.update(frame["state"].unique())
         # A clinician has one row per address/group; they count as accepting
-        # assignment if any of those rows says "Y".
-        accepts = frame.groupby("npi")["ind_assgn"].agg(lambda s: (s == "Y").any())
-        for npi, ok in accepts.items():
+        # assignment (or offering telehealth) if any of those rows says "Y".
+        flags = frame.assign(a=frame["ind_assgn"] == "Y", t=frame["telehealth"] == "Y")
+        flags = flags.groupby("npi")[["a", "t"]].any()
+        for npi, a, t in zip(flags.index, flags["a"], flags["t"]):
             # Merge with an earlier file in case two prepared files overlap.
-            prev = index.get(npi)
+            prev = index.get(npi, {})
             index[npi] = {"enrolled": True,
-                          "accepts_assignment": bool(ok) or bool(prev and prev["accepts_assignment"])}
+                          "accepts_assignment": bool(a) or prev.get("accepts_assignment", False),
+                          "telehealth": bool(t) or prev.get("telehealth", False)}
     return index, frozenset(states)
 
 

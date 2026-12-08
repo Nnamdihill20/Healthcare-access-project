@@ -64,8 +64,8 @@ ui.figures([
 
 
 @st.cache_data(show_spinner="Measuring distances across the state")
-def _gaps(specialty, k):
-    return insights.specialty_gaps(_load(specialty), specialty, k)
+def _gaps(specialty, k, affordable_only=False):
+    return insights.specialty_gaps(_load(specialty), specialty, k, affordable_only)
 
 
 st.subheader("Map of Pennsylvania")
@@ -94,15 +94,29 @@ else:
                    "are not drawn.")
     else:
         k = st.slider("New practices to place", 1, 15, 5)
-        gaps = _gaps(choice, k)
+        # Affordable access: count only clinicians who accept Medicare's
+        # approved amount as full payment, so the distances are to care a
+        # Medicare patient can use without being billed more than that.
+        affordable = st.toggle("Count only clinicians who accept Medicare's approved amount",
+                               help="Clinicians who accept assignment cannot bill a Medicare "
+                                    "patient more than Medicare's approved amount.")
+        gaps = _gaps(choice, k, affordable)
         plan, demand = gaps.plan, gaps.demand
         worst = max(plan.radius_before_km, 1.0)
-        ui.figures([
+        figs = [
             (f"{len(gaps.existing):,}", "ZIP codes with this specialty"),
             (f"{plan.radius_before_km:.0f} km", "farthest any town is today", "harbor"),
             (f"{plan.radius_after_km:.0f} km", f"with {len(plan.sites)} new practice(s)", "amber"),
             (f"{(demand['km_today'] > 30).mean():.0%}", "of residential ZIP codes over 30 km away"),
-        ])
+        ]
+        if affordable:
+            # The extra distance affordability costs: nearest affordable
+            # clinician minus nearest clinician of any kind, for each town.
+            extra = demand["km_today"] - _gaps(choice, k).demand["km_today"]
+            figs[0] = (f"{extra.max():.0f} km", "most extra travel for affordable care")
+            figs[3] = (f"{(extra > 5).mean():.1%}", "of towns travel 5+ km more for it")
+            demand = demand.assign(extra_km=extra)
+        ui.figures(figs)
         # Residential ZIP codes colored by distance to the nearest clinician of
         # this specialty, existing ZIP codes in spruce, proposed ones in amber.
         towns = demand.assign(

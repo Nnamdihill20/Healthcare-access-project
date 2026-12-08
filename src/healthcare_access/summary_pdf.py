@@ -149,12 +149,15 @@ def build_summary(results: Sequence, home_address: str, insurance: str, insuranc
         pdf.set_text_color(*INK)
         pdf.multi_cell(col, 6, _plain(f"{n}. {p.name}"), new_x="LEFT", new_y="NEXT")
         who = ", ".join(v for v in (p.credential, p.gender) if v)
-        lines = [who, "; ".join(sorted(p.specialties)), address,
+        perks = "; ".join(x for x, ok in (("Accepts Medicare's approved amount",
+                                             p.accepts_assignment),
+                                            ("Offers telehealth", p.telehealth)) if ok)
+        lines = [who, "; ".join(sorted(p.specialties)), address, perks,
                  f"Phone {_phone(p.phone)}" if p.phone else "", note]
         pdf.set_font("Helvetica", size=9.5)
         for line in filter(None, lines):
             pdf.set_x(x)
-            pdf.set_text_color(*(SPRUCE if line == note else INK))
+            pdf.set_text_color(*(SPRUCE if line in (note, perks) else INK))
             pdf.multi_cell(col, 4.8, _plain(line), new_x="LEFT", new_y="NEXT")
         pdf.set_x(x)
         pdf.set_text_color(*HARBOR)

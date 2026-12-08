@@ -107,6 +107,9 @@ section[data-testid="stSidebar"] { background: #E8EFEC; }
   .ha-result { grid-template-columns: 4rem 1fr; }
   .ha-result .phone { grid-column: 2; }
 }
+/* Affordability and telehealth notes under a provider (ui.access_notes). */
+.ha-result .ha-perk { color: #1F6F5C; font-weight: 600; }
+
 /* Gradient key for maps colored by distance (ui.distance_scale). */
 .ha-scale { margin: .2rem 0 .6rem; max-width: 22rem; font-size: .8rem; color: #6B7C85; }
 .ha-scale .t { display: block; margin-bottom: .2rem; }
@@ -321,3 +324,18 @@ def rings(frame: pd.DataFrame, radius_col: str, rgb: List[int], filled: bool = T
                      get_radius=radius_col, filled=filled, get_fill_color=rgb + [22],
                      get_line_color=rgb + [150], stroked=True, line_width_min_pixels=1,
                      pickable=False)
+
+
+def access_notes(provider) -> str:
+    """Short affordability and access notes for a provider, or "" if unknown.
+
+    Both facts come from the CMS Doctors and Clinicians file (see
+    sources/cms_local.py): whether the clinician accepts Medicare's approved
+    amount as full payment, and whether they offer telehealth.
+    """
+    notes = []
+    if provider.accepts_assignment:
+        notes.append("Accepts Medicare's approved amount")
+    if provider.telehealth:
+        notes.append("Offers telehealth")
+    return "; ".join(notes)

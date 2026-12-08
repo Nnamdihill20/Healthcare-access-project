@@ -93,3 +93,14 @@ def test_farthest_first_is_within_twice_the_exact_optimum():
 def test_growth_exponent_recovers_a_power_law():
     sizes = [10, 20, 40, 80]
     assert demo.growth_exponent(sizes, [3 * n ** 2 for n in sizes]) == pytest.approx(2.0)
+
+
+@needs_cms
+def test_affordable_care_is_never_closer_than_any_care():
+    # Clinicians who accept assignment are a subset of all clinicians, so the
+    # nearest affordable one can only be as close or farther.
+    frame = insights.load("MENTAL HEALTH COUNSELOR")
+    every = insights.specialty_gaps(frame, "MENTAL HEALTH COUNSELOR", 1).demand
+    afford = insights.specialty_gaps(frame, "MENTAL HEALTH COUNSELOR", 1, affordable_only=True).demand
+    assert ((afford["km_today"] - every["km_today"]) >= -1e-9).all()
+    assert (afford["km_today"] > every["km_today"]).any()
