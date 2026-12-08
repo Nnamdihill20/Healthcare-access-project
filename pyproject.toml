@@ -6,5 +6,5 @@ authors = [{ name = "Ian DeGonia" }]
 requires-python = ">=3.10"
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]

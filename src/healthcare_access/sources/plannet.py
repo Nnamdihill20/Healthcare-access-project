@@ -11,16 +11,21 @@ that payer's networks.
 
 Configured payers live in ``data/payer_endpoints.json``:
 
-    [{"key": "capbluecross", "name": "Capital Blue Cross",
-      "base_url": "https://providerdirectory-api.capbluecross.com/r4"}]
+    [{"key": "ibx", "name": "Independence Blue Cross (PA)",
+      "base_url": "https://eapics.ibx.com/provider/v1/fhir",
+      "search": "name"}]
 
 To add a payer, find its "provider directory API" developer page, copy the
 FHIR base URL, and add an entry. The Data Source Check page tests each one.
 
-Queries used (standard FHIR token search on the NPI):
-    individual    GET {base}/Practitioner?identifier={npi}
-    organization  GET {base}/Organization?identifier={npi}
-    networks      GET {base}/PractitionerRole?practitioner=Practitioner/{id}
+Two ways of finding a provider, set per payer with "search":
+    identifier (default)  GET {base}/Practitioner?identifier={npi}
+                          GET {base}/Organization?identifier={npi}
+    name                  GET {base}/Practitioner?family={last}&given={first}
+                          GET {base}/Organization?name={organization name}
+Some servers (IBX's, for one) ignore the identifier parameter and return an
+unfiltered page of results, so they have to be searched by name. Either way,
+a provider only counts as listed if a returned record carries its NPI.
 
 Author: Ian DeGonia
 """
@@ -28,6 +33,7 @@ Author: Ian DeGonia
 from __future__ import annotations
 
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,27 +43,39 @@ from .http import SourceError, request_json
 
 ENDPOINTS_FILE = Path(__file__).resolve().parents[3] / "data" / "payer_endpoints.json"
 NPI_SYSTEM = "http://hl7.org/fhir/sid/us-npi"
-NETWORK_EXT = "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/network-reference"
 
 
 @dataclass(frozen=True)
 class Payer:
-    key: str
-    name: str
-    base_url: str
+    """One insurer directory from data/payer_endpoints.json."""
+    key: str          # short id used as the insurance key everywhere else
+    name: str         # shown in the insurance dropdown
+    base_url: str     # FHIR R4 base, without a trailing slash
+    search: str = "identifier"   # "identifier" or "name" (see module docstring)
 
 
 def load_payers(path: Path = ENDPOINTS_FILE) -> List[Payer]:
+    """Configured insurers. A missing or broken file just means no insurers,
+    so the app still runs with self-pay and Medicare."""
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    return [Payer(e["key"], e["name"], e["base_url"].rstrip("/")) for e in raw]
+    return [Payer(e["key"], e["name"], e["base_url"].rstrip("/"), e.get("search", "identifier"))
+            for e in raw]
 
 
-# ---------------------------------------------------------------------------
+def insurance_options() -> Dict[str, str]:
+    """Insurance key -> label, limited to insurances the app can verify:
+    self-pay (every provider), Original Medicare (CMS enrollment) and each
+    configured insurer directory."""
+    opts = {"self-pay": "Self-pay or uninsured (every provider)", "medicare": "Original Medicare"}
+    for p in load_payers():
+        opts[p.key] = p.name
+    return opts
+
+
 # Pure parsing helpers (unit-tested without network access)
-# ---------------------------------------------------------------------------
 
 def bundle_resources(bundle: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [e["resource"] for e in bundle.get("entry") or [] if "resource" in e]
@@ -74,45 +92,38 @@ def resource_has_npi(resource: Dict[str, Any], npi: str) -> bool:
     return False
 
 
-def network_names(bundle: Dict[str, Any]) -> List[str]:
-    """Network display names referenced by PractitionerRole resources."""
-    names = set()
-    for res in bundle_resources(bundle):
-        for ext in res.get("extension") or []:
-            if ext.get("url") == NETWORK_EXT:
-                ref = ext.get("valueReference") or {}
-                names.add(ref.get("display") or ref.get("reference") or "network")
-    return sorted(names)
-
-
-# ---------------------------------------------------------------------------
 # Network queries
-# ---------------------------------------------------------------------------
 
-def in_directory(payer: Payer, npi: str, is_organization: bool) -> Optional[bool]:
+# Words that NPPES includes in organization names but insurers often leave out.
+_ORG_SUFFIXES = re.compile(r"[,.]|\b(LLC|LLP|PLLC|INC|PC|LTD)\b", re.IGNORECASE)
+
+
+def _search_params(provider, by_name: bool) -> Optional[tuple]:
+    """(resource type, query params) for one provider, or None when a name
+    search is asked for but the provider has no usable name."""
+    resource = "Organization" if provider.is_organization else "Practitioner"
+    if not by_name:
+        return resource, {"identifier": provider.npi}
+    if provider.is_organization:
+        name = " ".join(_ORG_SUFFIXES.sub(" ", provider.name).split())
+        return (resource, {"name": name}) if name else None
+    if not (provider.last_name and provider.first_name):
+        return None
+    return resource, {"family": provider.last_name, "given": provider.first_name}
+
+
+def in_directory(payer: Payer, provider) -> Optional[bool]:
     """True / False when the payer's directory answered; None when it could not
     be reached (an unreachable directory is not evidence of being out of network)."""
-    resource = "Organization" if is_organization else "Practitioner"
+    query = _search_params(provider, by_name=payer.search == "name")
+    if query is None:
+        return False
+    resource, params = query
     try:
-        bundle = request_json(f"{payer.base_url}/{resource}", {"identifier": npi})
+        bundle = request_json(f"{payer.base_url}/{resource}", params)
     except SourceError:
         return None
-    return any(resource_has_npi(r, npi) for r in bundle_resources(bundle))
-
-
-def networks_for(payer: Payer, npi: str) -> List[str]:
-    """Names of the payer's networks a practitioner belongs to (best effort)."""
-    try:
-        bundle = request_json(f"{payer.base_url}/Practitioner", {"identifier": npi})
-        ids = [r["id"] for r in bundle_resources(bundle) if resource_has_npi(r, npi) and "id" in r]
-        names: List[str] = []
-        for pid in ids:
-            roles = request_json(f"{payer.base_url}/PractitionerRole",
-                                 {"practitioner": f"Practitioner/{pid}"})
-            names.extend(network_names(roles))
-        return sorted(set(names))
-    except SourceError:
-        return []
+    return any(resource_has_npi(r, provider.npi) for r in bundle_resources(bundle))
 
 
 def check_many(payer: Payer, providers: Iterable, workers: int = 8) -> Dict[str, Optional[bool]]:
@@ -120,15 +131,22 @@ def check_many(payer: Payer, providers: Iterable, workers: int = 8) -> Dict[str,
     Network I/O dominates, so threads give a near-linear speed-up up to the
     payer's rate limit."""
     providers = list(providers)
+    # Eight requests in flight at once; more than that risks being rate limited.
+    # pool.map keeps results in input order, so zip() lines them back up.
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        answers = pool.map(lambda v: in_directory(payer, v.npi, v.is_organization), providers)
+        answers = pool.map(lambda v: in_directory(payer, v), providers)
         return {v.npi: a for v, a in zip(providers, answers)}
 
 
 def ping(payer: Payer) -> bool:
-    """True if the payer's FHIR server answers its CapabilityStatement."""
+    """True if the payer's FHIR server answers a one-record search.
+
+    A search is used instead of /metadata because some directories (IBX's)
+    answer /metadata with an error while their searches work fine.
+    """
+    resource = "Practitioner"
     try:
-        meta = request_json(f"{payer.base_url}/metadata", ttl_s=0)
-        return meta.get("resourceType") == "CapabilityStatement"
+        bundle = request_json(f"{payer.base_url}/{resource}", {"_count": 1}, ttl_s=0, retries=0)
+        return bundle.get("resourceType") == "Bundle"
     except SourceError:
         return False
