@@ -130,7 +130,9 @@ else:
             ui.distance_scale(worst, f"Distance today to the nearest {choice.title()} clinician")
             ui.deck(layers, towns, tooltip="<b>{name}</b><br/>{detail}", height=480)
             st.caption("Amber rings show the longest remaining trip after the proposed "
-                       "practices open. Distances are straight-line between ZIP code centroids.")
+                       "practices open. Distances are straight-line between ZIP code centroids. "
+                       "Only Pennsylvania clinicians are in the file, so towns on the state line "
+                       "may have closer care just across the border.")
         with side:
             st.markdown("**Farthest towns today**")
             far = demand.nlargest(10, "km_today")[["city", "county", "km_today", "km_after"]]
