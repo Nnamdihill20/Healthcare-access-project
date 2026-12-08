@@ -37,7 +37,9 @@ METASTORE = ("https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset
              "mj5m-pzi6?show-reference-ids")
 EXCEL_ROW_LIMIT = 1_048_576          # header + 1,048,575 data rows
 
-# Raw column → slim column. Raw headers are matched case-insensitively.
+# Raw column -> slim column. Raw headers are matched case-insensitively. These
+# 16 are everything the app reads; the other 15 (school, graduation year,
+# PAC ids, ...) are dropped, which is most of the size saving.
 KEEP = {
     "npi": "npi",
     "provider last name": "last_name",
@@ -93,9 +95,13 @@ def prepare(src: Path, states: list[str], out: Path, chunksize: int = 200_000) -
         missing = [c for c in KEEP if c not in chunk.columns]
         if missing:
             sys.exit(f"Unexpected file format; missing columns: {missing}")
+        # Filter to the requested states before keeping the chunk, so memory only
+        # ever holds one raw chunk plus the (much smaller) filtered rows.
         chunk = chunk[chunk["state"].str.upper().isin(states)]
         parts.append(chunk[list(KEEP)].rename(columns=KEEP))
 
+    # Dropping 15 columns makes some rows identical (same clinician, address
+    # and flags, different PAC ids), so duplicates are removed after the cut.
     slim = pd.concat(parts, ignore_index=True).drop_duplicates()
     slim["zip"] = slim["zip"].str[:5]
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -104,6 +110,8 @@ def prepare(src: Path, states: list[str], out: Path, chunksize: int = 200_000) -
     print(f"Read {rows_in:,} rows; kept {len(slim):,} rows / "
           f"{slim['npi'].nunique():,} clinicians in {', '.join(states)}")
     print(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
+    # Exactly Excel's limit is almost never a coincidence: the file was opened
+    # and saved in Excel, which silently drops every row past 1,048,576.
     if rows_in + 1 == EXCEL_ROW_LIMIT:
         print("WARNING: the input has exactly Excel's row limit. It was probably "
               "saved from Excel and is missing rows; use --download instead.")

@@ -28,9 +28,22 @@ def test_bad_time_and_missing_column():
 
 
 def test_scanner_roles():
-    frame = pd.DataFrame({"NPI": ["1972621480", "1234567893"], "lat": [40.1, 40.2],
+    frame = pd.DataFrame({"NPI": ["1234567893", "1003000530"], "lat": [40.1, 40.2],
                           "lon": [-77.1, -77.2], "payer": ["medicare", "plan-x"]})
     prof = {p.name: p for p in profile(frame)}
     assert prof["NPI"].role == "npi"
     assert prof["lat"].dtype == "number"
-    assert "Access Gaps (locations)" in usable_for(list(prof.values()))
+    assert "Plan new clinic sites (locations)" in usable_for(list(prof.values()))
+
+
+def test_bad_duration_reports_row():
+    with pytest.raises(InputError, match="row 2"):
+        load_slots(io.StringIO("slot_id,npi,start,duration_min\nS1,1,2026-12-07T09:00,half\n"))
+
+
+def test_insurance_matching_ignores_case():
+    from healthcare_access.data_loader import load_providers
+    csv = ("npi,name,specialties,lat,lon,accepted_insurance\n"
+           "1,Clinic,Family Medicine,40,-77,Medicare; Plan-X\n")
+    (p,) = load_providers(io.StringIO(csv))
+    assert p.accepts("medicare") and p.accepts("plan-x")

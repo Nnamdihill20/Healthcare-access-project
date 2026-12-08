@@ -1,0 +1,14 @@
+# Streamlit theme for the Healthcare Access Project.
+# Public Sans is the typeface of the U.S. Web Design System, used on federal
+# health sites; the palette pairs a spruce green with a cool off-white.
+
+[theme]
+base = "light"
+primaryColor = "#1F6F5C"
+backgroundColor = "#F7F9F8"
+secondaryBackgroundColor = "#E8EFEC"
+textColor = "#1B2A33"
+font = "sans serif"
+
+[server]
+headless = true

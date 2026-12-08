@@ -5,8 +5,8 @@ Problem
 -------
 Input : patients P = {p_1..p_n}; open slots S = {s_1..s_m}; providers V;
         the cost c(p, s) from cost.py (+∞ when infeasible).
-Output: an assignment x : P → S ∪ {⊥} (⊥ = left unscheduled) such that no two
-        patients share a slot, minimising
+Output: an assignment x : P -> S ∪ {⊥} (⊥ = left unscheduled) such that no two
+        patients share a slot, minimizing
 
             Σ_{p : x(p) ≠ ⊥} c(p, x(p))  +  Σ_{p : x(p) = ⊥} π(p)
 
@@ -74,9 +74,7 @@ class ScheduleResult:
         return [a for a in self.assignments if a.slot_id is None]
 
 
-# ---------------------------------------------------------------------------
 # Shared preprocessing
-# ---------------------------------------------------------------------------
 
 def _cost_matrix(patients: Sequence[Patient], slots: Sequence[Slot],
                  providers: Dict[str, Provider]) -> List[List[Optional[float]]]:
@@ -89,6 +87,8 @@ def _penalties(patients: Sequence[Patient], slots: Sequence[Slot],
                providers: Dict[str, Provider],
                cost: List[List[Optional[float]]]) -> List[float]:
     """π(p) for every patient, from H and D over feasible pairs. O(n·m)."""
+    # H and D from the module docstring: the largest wait and distance over all
+    # feasible patient/slot pairs in this instance.
     h_max = 0.0
     d_max = 0.0
     for i, p in enumerate(patients):
@@ -118,23 +118,32 @@ def _build_result(patients, slots, providers, cost, penalties, choice) -> Schedu
     return ScheduleResult(out, total)
 
 
-# ---------------------------------------------------------------------------
 # 1. Greedy baseline
-# ---------------------------------------------------------------------------
 
 def greedy_schedule(patients: Sequence[Patient], slots: Sequence[Slot],
-                    providers: Sequence[Provider]) -> ScheduleResult:
+                    providers: Sequence[Provider],
+                    trace: Optional[List[tuple]] = None) -> ScheduleResult:
+    """Baseline: most urgent patient first, each takes their cheapest free slot.
+
+    If ``trace`` is a list, one (patient index, slot index or None, cost or
+    None) tuple is appended per decision, in the order the decisions are made.
+    The algorithm visualizer uses this to replay the run step by step.
+    """
     by_npi = provider_lookup(providers)
     cost = _cost_matrix(patients, slots, by_npi)
     penalties = _penalties(patients, slots, by_npi, cost)
 
+    # Urgency first, then whoever has been available longest, then ID so ties
+    # always break the same way.
     order = sorted(range(len(patients)),
                    key=lambda i: (-patients[i].urgency, patients[i].earliest,
                                   patients[i].patient_id))
+    # taken[j] is True once slot j has been given out.
     taken = [False] * len(slots)
     choice: List[Optional[int]] = [None] * len(patients)
 
     for i in order:
+        # Scan this patient's row for the cheapest feasible slot nobody has taken.
         best_j, best_c = None, None
         for j, c in enumerate(cost[i]):
             if c is not None and not taken[j] and (best_c is None or c < best_c):
@@ -142,13 +151,13 @@ def greedy_schedule(patients: Sequence[Patient], slots: Sequence[Slot],
         if best_j is not None:
             taken[best_j] = True
             choice[i] = best_j
+        if trace is not None:
+            trace.append((i, best_j, best_c))
 
     return _build_result(patients, slots, by_npi, cost, penalties, choice)
 
 
-# ---------------------------------------------------------------------------
 # 2. Optimal: Hungarian algorithm
-# ---------------------------------------------------------------------------
 
 def hungarian(a: List[List[float]]) -> List[int]:
     """Minimum-cost assignment of every row of an n × m matrix (n ≤ m).
@@ -170,11 +179,13 @@ def hungarian(a: List[List[float]]) -> List[int]:
     row_of_col = [0] * (m + 1)   # row_of_col[j] = row matched to column j (0 = free)
     way = [0] * (m + 1)          # predecessor column on the augmenting path
 
+    # One phase per row: add row i to the matching without breaking optimality
+    # of the rows already matched.
     for i in range(1, n + 1):
         row_of_col[0] = i        # start the search from the new row via sentinel
         j0 = 0
-        min_slack = [inf] * (m + 1)
-        used = [False] * (m + 1)
+        min_slack = [inf] * (m + 1)   # smallest reduced cost seen to reach each column
+        used = [False] * (m + 1)       # columns already in the search tree this phase
         while True:
             used[j0] = True
             i0 = row_of_col[j0]
@@ -182,6 +193,8 @@ def hungarian(a: List[List[float]]) -> List[int]:
             j1 = 0
             row = a[i0 - 1]
             ui0 = u[i0]
+            # Dijkstra-style step: relax every column not yet in the tree from row i0
+            # and pick the one with the smallest slack to add next.
             for j in range(1, m + 1):
                 if not used[j]:
                     cur = row[j - 1] - ui0 - v[j]       # reduced cost
@@ -209,6 +222,7 @@ def hungarian(a: List[List[float]]) -> List[int]:
             if j0 == 0:
                 break
 
+    # Convert to 0-indexed row -> column for the caller.
     col_of_row = [0] * n
     for j in range(1, m + 1):
         if row_of_col[j]:
@@ -218,6 +232,7 @@ def hungarian(a: List[List[float]]) -> List[int]:
 
 def optimal_schedule(patients: Sequence[Patient], slots: Sequence[Slot],
                      providers: Sequence[Provider]) -> ScheduleResult:
+    """Minimum total cost schedule via the reduction in the module docstring."""
     by_npi = provider_lookup(providers)
     n, m = len(patients), len(slots)
     if n == 0:
@@ -225,10 +240,16 @@ def optimal_schedule(patients: Sequence[Patient], slots: Sequence[Slot],
 
     cost = _cost_matrix(patients, slots, by_npi)
     penalties = _penalties(patients, slots, by_npi, cost)
+    # Infeasible cells need a finite cost for the algorithm's arithmetic. Any
+    # value above the sum of all penalties works: leaving everyone unscheduled
+    # already costs less than one infeasible cell, so none is ever chosen.
     big = sum(penalties) + 1.0   # larger than any assignment using only feasible cells
 
+    # Row i: the real slots, then n copies of patient i's penalty (the dummy
+    # "unscheduled" columns). n copies so every patient could be unscheduled at once.
     matrix = [[(c if c is not None else big) for c in cost[i]] + [penalties[i]] * n
               for i in range(n)]
     col_of_row = hungarian(matrix)
+    # Any column index past the real slots is a dummy column, i.e. unscheduled.
     choice = [j if j < m else None for j in col_of_row]
     return _build_result(patients, slots, by_npi, cost, penalties, choice)

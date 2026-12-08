@@ -1,52 +1,58 @@
 """
 Data Source Check: confirm each live public source answers from this machine.
 
-Each probe is one small query with a known answer, so the whole page runs in a
-few seconds. Results are not cached; this page is only useful if it is live.
-
 Author: Ian DeGonia
 """
 
 import sys
 from pathlib import Path
 
+# Streamlit runs this file directly, so src/ is added to the path by hand.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import streamlit as st  # noqa: E402
-from healthcare_access.ui import apply_contour_background  # noqa: E402
 
+from healthcare_access import ui  # noqa: E402
 from healthcare_access.sources import cms_local, cms_medicare, geocode, npi_registry, plannet  # noqa: E402
 from healthcare_access.sources.http import SourceError  # noqa: E402
 
-st.set_page_config(page_title="Data Source Check", layout="wide")
-st.title("Data Source Check")
-st.write("Runs one small live query against each source. Insurers that fail here "
-         "should be removed from data/payer_endpoints.json.")
-apply_contour_background()
+ui.page("Check the live data sources",
+        "Sends one small live query to each source from this computer. Remove any insurer "
+        "that fails here from data/payer_endpoints.json.")
 
-# The local CMS file needs no network, so its status is shown up front.
+# The local CMS file (made by scripts/prepare_clinicians.py) does not need the
+# network, so its status is shown before any check is run.
 files = cms_local.prepared_files()
 if files:
-    st.info("Local CMS file: " + ", ".join(f.name for f in files)
-            + ". Medicare lookups for these states work even if the CMS service is down.")
+    st.success("Local CMS file: " + ", ".join(f.name for f in files)
+               + " (Medicare lookups for these states need no network)")
+else:
+    st.info("No local CMS file. Medicare lookups will use the live CMS API.")
 
 if st.button("Run checks", type="primary"):
+    # Run one probe and show green or red. Each probe is tiny on purpose so the
+    # whole page takes a few seconds and doesn't eat into any rate limit.
     def check(label, fn):
         try:
             detail = fn()
-            st.success(f"{label}: OK, {detail}")
+            st.success(f"{label} answered: {detail}")
         except (SourceError, ValueError, KeyError) as err:
-            st.error(f"{label}: FAILED, {err}")
+            st.error(f"{label} did not answer: {err}")
 
+    # Known inputs with known answers: a State College ZIP, the White House
+    # address, and an NPI that appears in the CMS Pennsylvania file.
     check("NPI Registry", lambda: f"{len(npi_registry.search(postal_code='16802', max_results=5))} "
                                   "providers returned for ZIP 16802")
     check("Census Geocoder", lambda: f"White House at "
           f"{geocode.geocode('1600 Pennsylvania Ave NW, Washington, DC 20500')}")
-    # 1003000530 is a Pennsylvania clinician who appears in the CMS file.
     check("CMS Doctors and Clinicians",
           lambda: f"{len(cms_medicare.medicare_status(['1003000530']))} of 1 sample NPI found")
+    # Each insurer directory is asked for one Practitioner record. /metadata is
+    # not used because some directories (IBX) answer it with HTTP 400 even
+    # though their searches work.
     for payer in plannet.load_payers():
         ok = plannet.ping(payer)
-        (st.success if ok else st.error)(
-            f"{payer.name}: {'OK' if ok else 'FAILED, the directory did not answer a test search'} "
-            f"({payer.base_url})")
+        if ok:
+            st.success(f"{payer.name} directory answered ({payer.base_url})")
+        else:
+            st.error(f"{payer.name} directory did not answer a test search ({payer.base_url})")
