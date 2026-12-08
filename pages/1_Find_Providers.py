@@ -34,6 +34,7 @@ from healthcare_access.directions import directions_url  # noqa: E402
 from healthcare_access.models import MEDICARE  # noqa: E402
 from healthcare_access.sources import geocode  # noqa: E402
 from healthcare_access.sources.http import SourceError  # noqa: E402
+from healthcare_access.summary_pdf import build_summary  # noqa: E402
 
 ui.page("Find a provider",
         "Enter your home address and insurance. Results are real providers registered "
@@ -199,6 +200,15 @@ table = pd.DataFrame([{
     "driving_directions": directions_url(home_address, full_address(r.provider), "driving"),
     "transit_directions": directions_url(home_address, full_address(r.provider), "transit"),
 } for r in results])
-st.download_button("Download results (CSV)", table.to_csv(index=False), "providers.csv", "text/csv")
+# Two ways to keep the results: a CSV for spreadsheets, and a printable PDF
+# with the same details plus clickable directions, for patients and caseworkers.
+csv_col, pdf_col, _ = st.columns([1, 1, 3])
+csv_col.download_button("Download results (CSV)", table.to_csv(index=False), "providers.csv",
+                        "text/csv")
+pdf_col.download_button(
+    "Printable summary (PDF)",
+    build_summary(results, home_address, insurance, options.get(insurance, insurance),
+                  specialty, gender, max_km),
+    "providers_near_you.pdf", "application/pdf", type="primary")
 st.caption("Call the office to confirm coverage before booking; insurer directories can lag "
            "behind contract changes by up to 30 days.")
