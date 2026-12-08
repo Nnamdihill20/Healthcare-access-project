@@ -16,6 +16,8 @@ by the user in the app; none are stored here.
 1. Find the insurer's "Provider Directory API" developer page.
 2. Copy the FHIR R4 base URL (the address that `/metadata` is appended to).
 3. Add `{"key": "...", "name": "...", "base_url": "..."}` to `payer_endpoints.json`.
+   If the directory ignores searches by NPI (it returns unrelated providers),
+   add `"search": "name"` so providers are looked up by name and then matched on NPI.
 4. Confirm it on the app's Data Source Check page.
 
 ## CMS Doctors and Clinicians file

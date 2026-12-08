@@ -15,14 +15,14 @@ public data; scheduling and planning run on the clinic's own uploaded data.
 |--------|------------------|
 | Ian DeGonia | _TBD_ |
 | Nnamdi Hill | _TBD_ |
-| Ethan Hayden | _TBD_ |
+| Ethan Lawrence | _TBD_ |
 
 ## Features
 
 | Page | What it does | Algorithm |
 |------|--------------|-----------|
-| Find Providers | Real providers near an address that accept the chosen insurance | k-nearest selection with a bounded heap, O(n log k) |
-| Clinic Scheduler | Assigns a waitlist to open slots, minimising urgency-weighted wait + travel | Greedy baseline, O(n log n + n·m); optimal Hungarian assignment, O(n²(m+n)) |
+| Find Providers | Real providers near an address that accept the chosen insurance, with credential, gender, phone, and links to driving and bus/train directions | k-nearest selection with a bounded heap, O(n log k) |
+| Clinic Scheduler | Assigns a waitlist to open slots, minimizing urgency-weighted wait + travel | Greedy baseline, O(n log n + n·m); optimal Hungarian assignment, O(n²(m+n)) |
 | Access Gaps | Picks k new sites that shorten the longest trip any patient makes | Farthest-first k-center, 2-approximation, O(n(\|E\|+k)) |
 | Dataset Scanner | Profiles any healthcare CSV and shows which pages it can feed | Single-pass column profiling, O(r·c) |
 | Data Source Check | Confirms each live source answers from this machine | — |
@@ -36,9 +36,11 @@ public data; scheduling and planning run on the clinic's own uploaded data.
 | Insurer FHIR provider directories (CMS-9115-F, Da Vinci PDex Plan-Net) | Whether an insurer's network includes a provider |
 | [US Census Geocoder](https://geocoding.geo.census.gov/geocoder/) | Address → coordinates |
 
-Insurers are listed in `data/payer_endpoints.json`. Only insurers with a
-working public directory are offered; check them on the Data Source Check page.
-Plans without a public directory are not shown, rather than guessed.
+Insurers are listed in `data/payer_endpoints.json`. The current list is
+Independence Blue Cross (southeastern Pennsylvania), checked by provider name
+because its directory ignores NPI searches. Only insurers with a working public
+directory are offered; check them on the Data Source Check page. Plans without
+a public directory are not shown, rather than guessed.
 
 ## Repository layout
 

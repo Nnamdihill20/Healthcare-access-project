@@ -9,14 +9,12 @@ Author: Ian DeGonia
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-import re
 from typing import FrozenSet, Optional
 
-# ---------------------------------------------------------------------------
 # Insurance identifiers
-# ---------------------------------------------------------------------------
 # An insurance is identified by a short string key:
 #   "medicare"            Original (fee-for-service) Medicare
 #   "self-pay"            No insurance; every provider is reachable
@@ -45,6 +43,14 @@ class Provider:
         Coordinates of the practice location (None until geocoded).
     accepted_insurance : frozenset[str]
         Insurance keys confirmed to be accepted (see module header).
+    credential : str
+        Degree or license as reported to NPPES, e.g. "MD", "DO", "NP".
+        Empty for organizations.
+    first_name, last_name : str
+        Individual providers only; used for display and for insurer
+        directories that can only be searched by name.
+    gender : str
+        "Female", "Male" or "" (organizations, or not reported).
     """
 
     npi: str
@@ -59,17 +65,30 @@ class Provider:
     lat: Optional[float] = None
     lon: Optional[float] = None
     accepted_insurance: FrozenSet[str] = field(default_factory=frozenset)
+    credential: str = ""
+    gender: str = ""
+    first_name: str = ""
+    last_name: str = ""
 
     def accepts(self, insurance: str) -> bool:
         """True if a patient with ``insurance`` can be seen by this provider."""
         return insurance == SELF_PAY or insurance in self.accepted_insurance
 
     def has_specialty(self, wanted: Optional[str]) -> bool:
-        """Case-insensitive regex substring match; ``None`` matches everything."""
+        """Case-insensitive pattern match on the provider's specialties.
+
+        ``wanted`` is treated as a regular expression, so "fami" matches
+        "Family Medicine" and "pediatric|family" matches either. Text that
+        isn't a valid pattern (an unmatched "(" for example) is matched
+        literally instead of raising an error. ``None`` or "" matches everything.
+        """
         if not wanted:
             return True
-        return any(re.search(wanted, specialty, re.IGNORECASE)
-                   for specialty in self.specialties)
+        try:
+            pattern = re.compile(wanted, re.IGNORECASE)
+        except re.error:
+            pattern = re.compile(re.escape(wanted), re.IGNORECASE)
+        return any(pattern.search(specialty) for specialty in self.specialties)
 
 
 @dataclass(frozen=True)
@@ -86,7 +105,7 @@ class Patient:
     specialty : str or None
         Specialty needed (None = any).
     urgency : int
-        1 (routine) … 5 (urgent). Scales the cost of waiting.
+        1 (routine) to 5 (urgent). Scales the cost of waiting.
     earliest : datetime
         Earliest time the patient can attend.
     """

@@ -1,5 +1,5 @@
 """
-Healthcare Access Project — Streamlit entry point.
+Healthcare Access Project: Streamlit entry point (home page).
 
 Run locally:
 
@@ -31,22 +31,22 @@ col1, col2 = st.columns(2)
 with col1:
     st.subheader("For patients")
     st.markdown(
-        "- **Find Providers** — real providers near an address, filtered to those "
-        "that take your insurance, ranked by distance."
+        "- **Find Providers**: real providers near an address, filtered to those "
+        "that take your insurance, ranked by distance, with driving and bus/train directions."
     )
     st.subheader("For clinics")
     st.markdown(
-        "- **Clinic Scheduler** — assign a waitlist to open slots, minimising "
+        "- **Clinic Scheduler**: assign a waitlist to open slots, minimizing "
         "urgency-weighted wait plus travel; compares a greedy baseline with the "
         "optimal Hungarian assignment.\n"
-        "- **Access Gaps** — choose where k new or mobile clinic sites shorten the "
+        "- **Access Gaps**: choose where k new or mobile clinic sites shorten the "
         "longest trip any patient has to make."
     )
 with col2:
     st.subheader("Data")
     st.markdown(
-        "- **Dataset Scanner** — profile any healthcare CSV and see which pages it can feed.\n"
-        "- **Data Source Check** — confirm each live public source is reachable."
+        "- **Dataset Scanner**: profile any healthcare CSV and see which pages it can feed.\n"
+        "- **Data Source Check**: confirm each live public source is reachable."
     )
     st.subheader("Live sources")
     st.markdown(
