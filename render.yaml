@@ -1,0 +1,31 @@
+# Render blueprint for the Healthcare Access Project.
+#
+# One free web service runs the Streamlit app. Render builds it from this
+# repository, installs requirements.txt and starts Streamlit on the port
+# Render assigns ($PORT). The live data sources need no API keys, so there
+# are no secrets to set.
+#
+# Deploy: Render dashboard > New > Blueprint > pick this repository.
+#
+# Author: Ian DeGonia
+
+services:
+  - type: web
+    name: healthcare-access
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    # Streamlit has to listen on every interface (0.0.0.0) and on Render's
+    # port, or Render's health check never reaches it.
+    startCommand: >-
+      streamlit run app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+      --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
