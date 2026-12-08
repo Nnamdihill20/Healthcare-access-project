@@ -51,3 +51,12 @@ def test_hand_example():
     plan = farthest_first(pts, [], 2)
     assert plan.sites == [0, 2]
     assert plan.radius_after_km == pytest.approx(111.195, abs=1e-3)
+
+
+def test_history_matches_separate_runs():
+    rng = random.Random(11)
+    pts = [(40 + rng.random(), -78 + rng.random()) for _ in range(60)]
+    big = farthest_first(pts, [(40.5, -77.5)], 6)
+    for k in range(1, 7):
+        assert big.radius_history_km[k - 1] == pytest.approx(
+            farthest_first(pts, [(40.5, -77.5)], k).radius_after_km)

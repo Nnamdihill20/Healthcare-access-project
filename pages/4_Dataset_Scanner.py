@@ -1,5 +1,5 @@
 """
-Dataset Scanner — profile healthcare CSVs and show which pages they can feed.
+Dataset Scanner: profile healthcare CSVs and show which pages they can feed.
 
 Author: Ian DeGonia
 """
@@ -8,6 +8,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+# Streamlit runs this file directly, so src/ is added to the path by hand.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd  # noqa: E402

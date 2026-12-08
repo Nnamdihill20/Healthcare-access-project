@@ -25,14 +25,16 @@ COLOR_NEW_SITE = [214, 39, 40, 230]
 
 # Simple contour lines just to give the app background some flare.
 ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
-BACKGROUND_IMAGE = ASSETS_DIR / "bg-contours.png"
 
 
 @lru_cache(maxsize=None)
 def _background_data_uri() -> Optional[str]:
-    if not BACKGROUND_IMAGE.exists():
+    # The committed file is bg-contours_1.png, so match any bg-contours*.png
+    # rather than one exact name.
+    images = sorted(ASSETS_DIR.glob("bg-contours*.png"))
+    if not images:
         return None
-    return "data:image/png;base64," + base64.b64encode(BACKGROUND_IMAGE.read_bytes()).decode("ascii")
+    return "data:image/png;base64," + base64.b64encode(images[0].read_bytes()).decode("ascii")
 
 
 def apply_contour_background() -> None:

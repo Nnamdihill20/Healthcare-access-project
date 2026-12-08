@@ -46,6 +46,7 @@ from .geo import haversine_km
 
 @dataclass(frozen=True)
 class SearchResult:
+    """One ranked provider and its straight-line distance from the patient."""
     provider: Provider
     distance_km: float
 
@@ -53,11 +54,14 @@ class SearchResult:
 def rank_providers(lat: float, lon: float, providers: Iterable[Provider], *,
                    insurance: str, specialty: Optional[str] = None,
                    k: int = 10, max_km: Optional[float] = None) -> List[SearchResult]:
+    """The k nearest providers that pass the filters, nearest first."""
     if k < 1:
         raise ValueError("k must be at least 1")
 
     candidates = []
     for v in providers:
+        # Step 1: filters. Cheap checks first, so the distance is only computed for
+        # providers that could actually be shown.
         if v.lat is None or v.lon is None:
             continue
         if not (v.accepts(insurance) and v.has_specialty(specialty)):
@@ -67,5 +71,6 @@ def rank_providers(lat: float, lon: float, providers: Iterable[Provider], *,
             continue
         candidates.append((d, v.npi, v))
 
+    # Key on (distance, NPI) only; comparing Provider objects on a tie would fail.
     best = heapq.nsmallest(k, candidates, key=lambda t: (t[0], t[1]))
     return [SearchResult(v, d) for d, _, v in best]

@@ -1,5 +1,9 @@
 """
-Clinic Scheduler — assign a clinic's waitlist to its open slots.
+Clinic Scheduler: assign a clinic's waitlist to its open slots.
+
+The clinic uploads three CSVs (providers, open slots, waitlist), or ticks the
+worked example from the report. Both schedulers run on the same input so the
+page can show how much the optimal assignment saves over greedy.
 
 Author: Ian DeGonia
 """
@@ -8,6 +12,7 @@ import sys
 import time
 from pathlib import Path
 
+# Streamlit runs this file directly, so src/ is added to the path by hand.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd  # noqa: E402
@@ -24,11 +29,13 @@ st.title("Clinic Scheduler")
 st.write(
     "Upload the clinic's providers, open slots and waitlist (CSV exports from the "
     "scheduling system). Cost per booking = urgency weight × hours waited + "
-    "0.5 × km travelled, with urgency weight 2^(urgency−1)."
+    "0.5 × km traveled, with urgency weight 2^(urgency−1)."
 )
 apply_contour_background()
 
-HUNGARIAN_LIMIT = 300   # O(n²(m+n)) in pure Python; larger lists use greedy only
+# The Hungarian algorithm is O(n^2 (m + n)) in plain Python; past 300 patients
+# it takes too long for a web page, so only greedy runs.
+HUNGARIAN_LIMIT = 300
 
 with st.expander("CSV formats"):
     st.markdown(
@@ -45,6 +52,7 @@ f_slot = c2.file_uploader("slots.csv", type="csv")
 f_pat = c3.file_uploader("patients.csv", type="csv")
 use_toy = st.checkbox("Use the report's toy example instead (data/toy)")
 
+# The worked example (data/toy) is the instance traced by hand in the report.
 if use_toy:
     f_prov, f_slot, f_pat = (toy_path("providers.csv"), toy_path("slots.csv"),
                              toy_path("patients.csv"))
@@ -53,6 +61,7 @@ if not (f_prov and f_slot and f_pat):
     st.info("Upload all three files, or tick the toy example.")
     st.stop()
 
+# The loaders reject bad files with the exact row, before any algorithm runs.
 try:
     providers = load_providers(f_prov)
     slots = load_slots(f_slot)
@@ -61,6 +70,8 @@ except InputError as err:
     st.error(str(err))
     st.stop()
 
+# Slots whose provider isn't in providers.csv have no location or insurance
+# list, so they are skipped and listed instead of failing the whole upload.
 unknown = sorted({s.npi for s in slots} - {p.npi for p in providers})
 if unknown:
     st.warning(f"{len(unknown)} slot(s) reference NPIs not in providers.csv and are ignored: "
@@ -70,6 +81,7 @@ if unknown:
 st.write(f"**{len(patients)}** patients · **{len(slots)}** open slots · "
          f"**{len(providers)}** providers")
 
+# Run both methods on the same input and time each one.
 t0 = time.perf_counter()
 greedy = greedy_schedule(patients, slots, providers)
 t_greedy = time.perf_counter() - t0
