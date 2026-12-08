@@ -5,19 +5,23 @@ insurance, and helps clinics schedule waitlists and plan where new sites
 would close the largest access gaps. Every provider shown comes from live
 public data; scheduling and planning run on the clinic's own uploaded data.
 
+## Research Paper
+
+[Must be signed in to Penn State to view. Click here.](https://pennstateoffice365-my.sharepoint.com/:w:/g/personal/efl5205_psu_edu/IQDeioyZ4H0nTIs9vp0r6wu7AWp1lavfdrtwfTYTNQnN1wQ?e=rAbxPT)
+
 ## Team
 
 | Member | Responsibilities |
 |--------|------------------|
 | Ian DeGonia | _TBD_ |
 | Nnamdi Hill | _TBD_ |
-| Ethan Hayden | _TBD_ |
+| Ethan Lawrence | _TBD_ |
 
 ## Features
 
 | Page | What it does | Algorithm |
 |------|--------------|-----------|
-| Find a provider | Real providers near an address that accept the chosen insurance, on an interactive map | k-nearest selection with a bounded heap, O(n log k) |
+| Find a provider | Real providers near an address that accept the chosen insurance, with credential, gender, phone and links to driving and bus/train directions, on an interactive map | k-nearest selection with a bounded heap, O(n log k) |
 | Schedule a waitlist | Assigns a waitlist to open slots, minimizing urgency-weighted wait + travel; charts greedy against optimal and draws the schedule as a timeline | Greedy baseline, O(n log n + n·m); optimal Hungarian assignment, O(n²(m+n)) |
 | Plan new clinic sites | Picks k new sites that shorten the longest trip any patient makes, with a curve of trip length against number of sites | Farthest-first k-center, 2-approximation, O(n(\|E\|+k)) |
 | Pennsylvania's clinicians | Statewide statistics by specialty and town from the CMS file, including towns where a specialty is missing | Grouped single pass, O(r) |
@@ -35,9 +39,11 @@ The same functions are available as a REST API (see below).
 | Insurer FHIR provider directories (CMS-9115-F, Da Vinci PDex Plan-Net) | Whether an insurer's network includes a provider |
 | [US Census Geocoder](https://geocoding.geo.census.gov/geocoder/) | Address → coordinates |
 
-Insurers are listed in `data/payer_endpoints.json`. Only insurers with a
-working public directory are offered; check them on the Data Source Check page.
-Plans without a public directory are not shown, rather than guessed.
+Insurers are listed in `data/payer_endpoints.json`. The current list is
+Independence Blue Cross (southeastern Pennsylvania), checked by provider name
+because its directory ignores NPI searches. Only insurers with a working public
+directory are offered; check them on the Data Source Check page. Plans without
+a public directory are not shown, rather than guessed.
 
 ## Repository layout
 

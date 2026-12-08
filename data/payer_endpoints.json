@@ -1,7 +1,8 @@
 [
   {
-    "key": "capbluecross",
-    "name": "Capital Blue Cross (PA)",
-    "base_url": "https://providerdirectory-api.capbluecross.com/r4"
+    "key": "ibx",
+    "name": "Independence Blue Cross (PA)",
+    "base_url": "https://eapics.ibx.com/provider/v1/fhir",
+    "search": "name"
   }
 ]

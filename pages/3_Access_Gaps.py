@@ -8,6 +8,10 @@ currently farthest from any care. The page shows the result on a map and
 charts how the longest trip shrinks as more sites are added, so the user can
 see where adding another site stops being worth it.
 
+Because the planner always serves the single worst-off point, one misplaced
+location (an address geocoded into another state, for example) can use up a
+whole site, so the page can drop locations outside Pennsylvania first.
+
 Author: Ian DeGonia
 """
 
@@ -39,6 +43,18 @@ source = c2.radio("Existing care", ["Upload a CSV", "Providers from my last sear
 f_prov = c2.file_uploader("Provider locations", type="csv") if source == "Upload a CSV" else None
 # Number of new sites to place on the map.
 k = st.slider("New sites", 1, 20, 3)
+only_pa = st.checkbox("Ignore locations outside Pennsylvania",
+                      help="Drops rows whose address was placed outside the state, so a single "
+                           "stray point can't take one of the proposed sites.")
+
+# Rough bounding box of Pennsylvania: south, north, west, east.
+PA_BOX = (39.70, 42.29, -80.54, -74.67)
+
+
+def inside_pa(point):
+    lat, lon = point
+    return PA_BOX[0] <= lat <= PA_BOX[1] and PA_BOX[2] <= lon <= PA_BOX[3]
+
 
 if not f_pat:
     st.info("Upload patient locations to start planning.")
@@ -62,6 +78,13 @@ try:
 except (InputError, SourceError) as err:
     st.error(str(err))
     st.stop()
+
+if only_pa:
+    before = len(patients)
+    patients = [p for p in patients if inside_pa(p)]
+    existing = [p for p in existing if inside_pa(p)]
+    if before - len(patients):
+        st.info(f"Left out {before - len(patients):,} location(s) outside Pennsylvania.")
 
 if not patients:
     st.error("No row in that file has a usable location. Add lat and lon columns, or a full "

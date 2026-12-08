@@ -15,7 +15,11 @@ Author: Ian DeGonia
 
 from __future__ import annotations
 
-from typing import Iterable, List, Optional, Sequence
+import base64
+import math
+from functools import lru_cache
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 import pandas as pd
 import pydeck as pdk
@@ -101,12 +105,44 @@ section[data-testid="stSidebar"] { background: #E8EFEC; }
 </style>
 """
 
+# Simple contour lines just to give the app background some flare.
+ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
+
+
+@lru_cache(maxsize=None)
+def _background_data_uri() -> Optional[str]:
+    # The committed file is bg-contours_1.png, so match any bg-contours*.png
+    # rather than one exact name.
+    images = sorted(ASSETS_DIR.glob("bg-contours*.png"))
+    if not images:
+        return None
+    return "data:image/png;base64," + base64.b64encode(images[0].read_bytes()).decode("ascii")
+
+
+def apply_contour_background() -> None:
+    """contour flare background for app"""
+    uri = _background_data_uri()
+    if uri is None:
+        return
+    st.markdown(f"""
+<style>
+[data-testid="stApp"] {{
+    background-image: url("{uri}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}}
+[data-testid="stHeader"] {{ background: transparent; }}
+</style>
+""", unsafe_allow_html=True)
+
 
 def page(title: str, lede: Optional[str] = None, *, wide: bool = True) -> None:
     """Configure the page, apply the shared styling and draw the title."""
     st.set_page_config(page_title=f"{title} | Healthcare Access",
                        layout="wide" if wide else "centered")
     st.markdown(_CSS, unsafe_allow_html=True)
+    apply_contour_background()
     st.title(title)
     if lede:
         st.markdown(f'<p class="ha-lede">{lede}</p>', unsafe_allow_html=True)
@@ -115,6 +151,7 @@ def page(title: str, lede: Optional[str] = None, *, wide: bool = True) -> None:
 def styles_only() -> None:
     """Apply the shared styling without drawing a title (used by the home page)."""
     st.markdown(_CSS, unsafe_allow_html=True)
+    apply_contour_background()
 
 
 def figures(items: Sequence[tuple], columns: Optional[int] = None) -> None:
@@ -172,3 +209,36 @@ def format_phone(raw: str) -> str:
     if len(digits) == 10:
         return f"({digits[:3]}) {digits[3:6]}-{digits[6:]}"
     return raw or ""
+def map_frame(rows: List[dict]) -> pd.DataFrame:
+    """rows: dicts with lat, lon, color, size. Drops rows without coordinates."""
+    frame = pd.DataFrame(rows, columns=["lat", "lon", "color", "size"])
+    return frame.dropna(subset=["lat", "lon"])
+
+
+def clustered_marker_rows(points: Iterable[Tuple[Optional[float], Optional[float]]],
+                          color: List[int], base_size: float = 40,
+                          max_size: float = 250, precision: int = 4) -> List[dict]:
+    """
+    One map marker per location, sized by how many points share it.
+
+    Points are grouped by coordinates rounded to `precision` decimal places
+    (4 places is about 11 m, i.e. the same address). Each group becomes one
+    circle with radius base_size * sqrt(count), capped at max_size.
+    """
+    groups: Dict[Tuple[float, float], List[Tuple[float, float]]] = {}
+    for lat, lon in points:
+        if lat is None or lon is None:
+            continue
+        key = (round(lat, precision), round(lon, precision))
+        groups.setdefault(key, []).append((lat, lon))
+    rows = []
+    for members in groups.values():
+        n = len(members)
+        rows.append({
+            "lat": sum(p[0] for p in members) / n,
+            "lon": sum(p[1] for p in members) / n,
+            "color": color,
+            "size": min(base_size * math.sqrt(n), max_size),
+            "count": n,
+        })
+    return rows

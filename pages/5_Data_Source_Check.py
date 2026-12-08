@@ -47,12 +47,12 @@ if st.button("Run checks", type="primary"):
           f"{geocode.geocode('1600 Pennsylvania Ave NW, Washington, DC 20500')}")
     check("CMS Doctors and Clinicians",
           lambda: f"{len(cms_medicare.medicare_status(['1003000530']))} of 1 sample NPI found")
-    # Each insurer directory has to answer its /metadata endpoint with a FHIR
-    # CapabilityStatement; anything else means the base URL is wrong or down.
+    # Each insurer directory is asked for one Practitioner record. /metadata is
+    # not used because some directories (IBX) answer it with HTTP 400 even
+    # though their searches work.
     for payer in plannet.load_payers():
         ok = plannet.ping(payer)
         if ok:
             st.success(f"{payer.name} directory answered ({payer.base_url})")
         else:
-            st.error(f"{payer.name} directory did not answer with a FHIR CapabilityStatement "
-                     f"({payer.base_url})")
+            st.error(f"{payer.name} directory did not answer a test search ({payer.base_url})")

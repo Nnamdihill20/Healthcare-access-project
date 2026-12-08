@@ -46,6 +46,12 @@ def test_filters_and_order():
     assert [r.provider.npi for r in out] == ["1", "3"]
 
 
+def test_specialty_search_accepts_regex_substrings():
+    provider = _prov("1", 40.0, -77.0, spec=("Family Medicine",))
+
+    assert provider.has_specialty(r"family\s+med")
+
+
 def test_self_pay_sees_everyone_and_distance_limit():
     providers = [_prov("1", 40.0, -77.01, ins=()), _prov("2", 40.0, -78.0, ins=())]
     out = rank_providers(40.0, -77.0, providers, insurance=SELF_PAY, max_km=10)

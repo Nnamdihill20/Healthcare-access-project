@@ -1,6 +1,6 @@
 # Healthcare Access Project — Report
 
-**Team:** Ian DeGonia, _Member 2_, _Member 3_
+**Team:** Ian DeGonia, Ethan Lawrence, Nnamdi Hill
 **Repository:** https://github.com/Nnamdihill20/Healthcare-access-project
 
 ---
