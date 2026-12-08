@@ -63,3 +63,33 @@ def test_specialty_gaps_never_make_trips_longer():
     # Radii can only shrink as sites are added.
     h = [gaps.plan.radius_before_km] + gaps.plan.radius_history_km
     assert all(a >= b for a, b in zip(h, h[1:]))
+
+
+# ---------------------------------------------------------------------------
+# Visualizer helpers (demo.py)
+# ---------------------------------------------------------------------------
+
+from healthcare_access import demo  # noqa: E402
+
+
+def test_greedy_trace_matches_its_result():
+    p, s, v = demo.schedule_instance(7, 7, 20)
+    replay = demo.replay_schedule(p, s, v)
+    # One decision per patient, and replaying them gives greedy's assignment.
+    assert sorted(i for i, _, _ in replay.steps) == list(range(7))
+    assert [j for _, j, _ in sorted(replay.steps)] == replay.greedy
+    assert replay.optimal_total <= replay.greedy_total + 1e-9
+
+
+def test_farthest_first_is_within_twice_the_exact_optimum():
+    for seed in range(5):
+        pts = demo.random_points(12, seed)
+        for k in (1, 2, 3):
+            plan = farthest_first(pts, [], k)
+            best, _ = demo.optimal_k_center(pts, k)
+            assert best <= plan.radius_after_km + 1e-9 <= 2 * best + 1e-9
+
+
+def test_growth_exponent_recovers_a_power_law():
+    sizes = [10, 20, 40, 80]
+    assert demo.growth_exponent(sizes, [3 * n ** 2 for n in sizes]) == pytest.approx(2.0)

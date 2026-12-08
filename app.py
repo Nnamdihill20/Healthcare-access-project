@@ -26,6 +26,7 @@ pages = {
         st.Page("pages/4_Dataset_Scanner.py", title="Profile a CSV file"),
         st.Page("pages/5_Data_Source_Check.py", title="Check data sources"),
     ],
+    "Algorithms": [st.Page("pages/7_How_It_Works.py", title="How the algorithms work")],
 }
 
 st.navigation(pages).run()

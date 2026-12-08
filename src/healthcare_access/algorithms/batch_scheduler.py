@@ -121,8 +121,14 @@ def _build_result(patients, slots, providers, cost, penalties, choice) -> Schedu
 # 1. Greedy baseline
 
 def greedy_schedule(patients: Sequence[Patient], slots: Sequence[Slot],
-                    providers: Sequence[Provider]) -> ScheduleResult:
-    """Baseline: most urgent patient first, each takes their cheapest free slot."""
+                    providers: Sequence[Provider],
+                    trace: Optional[List[tuple]] = None) -> ScheduleResult:
+    """Baseline: most urgent patient first, each takes their cheapest free slot.
+
+    If ``trace`` is a list, one (patient index, slot index or None, cost or
+    None) tuple is appended per decision, in the order the decisions are made.
+    The algorithm visualizer uses this to replay the run step by step.
+    """
     by_npi = provider_lookup(providers)
     cost = _cost_matrix(patients, slots, by_npi)
     penalties = _penalties(patients, slots, by_npi, cost)
@@ -145,6 +151,8 @@ def greedy_schedule(patients: Sequence[Patient], slots: Sequence[Slot],
         if best_j is not None:
             taken[best_j] = True
             choice[i] = best_j
+        if trace is not None:
+            trace.append((i, best_j, best_c))
 
     return _build_result(patients, slots, by_npi, cost, penalties, choice)
 
