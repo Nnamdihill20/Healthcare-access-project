@@ -1,0 +1,2216 @@
+zip,type,city,county,lat,lon
+15001,STANDARD,Aliquippa,Beaver County,40.5921,-80.3197
+15003,STANDARD,Ambridge,Beaver County,40.6005,-80.2105
+15004,PO BOX,Atlasburg,Washington County,40.3413,-80.3822
+15005,STANDARD,Baden,Beaver County,40.6416,-80.1985
+15006,PO BOX,Bairdford,Allegheny County,40.6312,-79.8814
+15007,STANDARD,Bakerstown,Allegheny County,40.6478,-79.931
+15009,STANDARD,Beaver,Beaver County,40.6972,-80.3365
+15010,STANDARD,Beaver Falls,Beaver County,40.7687,-80.3592
+15012,STANDARD,Belle Vernon,Westmoreland County,40.1588,-79.8122
+15014,STANDARD,Brackenridge,Allegheny County,40.6082,-79.7414
+15015,STANDARD,Bradfordwoods,Allegheny County,40.6364,-80.0828
+15017,STANDARD,Bridgeville,Allegheny County,40.3472,-80.1153
+15018,STANDARD,Buena Vista,Allegheny County,40.2773,-79.7992
+15019,STANDARD,Bulger,Washington County,40.4051,-80.3622
+15020,PO BOX,Bunola,Allegheny County,40.2373,-79.9506
+15021,STANDARD,Burgettstown,Washington County,40.3821,-80.4044
+15022,STANDARD,Charleroi,Washington County,40.1404,-79.92
+15024,STANDARD,Cheswick,Allegheny County,40.5681,-79.841
+15025,STANDARD,Clairton,Allegheny County,40.3243,-79.9317
+15026,STANDARD,Clinton,Beaver County,40.5131,-80.3423
+15027,STANDARD,Conway,Beaver County,40.6649,-80.2349
+15028,PO BOX,Coulters,Allegheny County,40.2986,-79.802
+15030,STANDARD,Creighton,Allegheny County,40.5821,-79.7818
+15031,STANDARD,Cuddy,Allegheny County,40.3547,-80.1669
+15032,PO BOX,Curtisville,Allegheny County,40.6423,-79.8509
+15033,STANDARD,Donora,Washington County,40.1768,-79.8619
+15034,STANDARD,Dravosburg,Allegheny County,40.3527,-79.8895
+15035,STANDARD,East Mc Keesport,Allegheny County,40.3844,-79.8075
+15037,STANDARD,Elizabeth,Allegheny County,40.2656,-79.8568
+15038,PO BOX,Elrama,Washington County,40.2521,-79.9252
+15042,STANDARD,Freedom,Beaver County,40.683,-80.2147
+15043,STANDARD,Georgetown,Beaver County,40.5743,-80.49
+15044,STANDARD,Gibsonia,Allegheny County,40.6252,-79.9443
+15045,STANDARD,Glassport,Allegheny County,40.326,-79.8883
+15046,STANDARD,Crescent,Allegheny County,40.5563,-80.2286
+15047,PO BOX,Greenock,Allegheny County,40.3123,-79.8067
+15049,STANDARD,Harwick,Allegheny County,40.5574,-79.8051
+15050,STANDARD,Hookstown,Beaver County,40.5622,-80.4388
+15051,STANDARD,Indianola,Allegheny County,40.5695,-79.8637
+15052,STANDARD,Industry,Beaver County,40.6671,-80.4151
+15053,STANDARD,Joffre,Washington County,40.38,-80.3605
+15054,PO BOX,Langeloth,Washington County,40.3625,-80.4086
+15055,STANDARD,Lawrence,Washington County,40.3058,-80.1219
+15056,STANDARD,Leetsdale,Allegheny County,40.5662,-80.2099
+15057,STANDARD,Mc Donald,Allegheny County,40.3616,-80.2424
+15059,STANDARD,Midland,Beaver County,40.6793,-80.4908
+15060,PO BOX,Midway,Washington County,40.368,-80.2921
+15061,STANDARD,Monaca,Beaver County,40.6718,-80.2917
+15062,STANDARD,Monessen,Westmoreland County,40.1524,-79.8835
+15063,STANDARD,Monongahela,Washington County,40.1937,-79.9241
+15064,STANDARD,Morgan,Allegheny County,40.3542,-80.1398
+15065,STANDARD,Natrona Heights,Allegheny County,40.6421,-79.7273
+15066,STANDARD,New Brighton,Beaver County,40.7393,-80.2972
+15067,STANDARD,New Eagle,Washington County,40.2066,-79.9534
+15068,STANDARD,New Kensington,Westmoreland County,40.5616,-79.7129
+15069,UNIQUE,New Kensington,Westmoreland County,40.5698,-79.7648
+15071,STANDARD,Oakdale,Allegheny County,40.4033,-80.1842
+15072,PO BOX,Pricedale,Westmoreland County,40.1393,-79.8562
+15074,STANDARD,Rochester,Beaver County,40.7157,-80.2603
+15075,PO BOX,Rural Ridge,Allegheny County,40.5856,-79.8287
+15076,STANDARD,Russellton,Allegheny County,40.6073,-79.8347
+15077,PO BOX,Shippingport,Beaver County,40.632,-80.414
+15078,STANDARD,Slovan,Washington County,40.3584,-80.3879
+15081,PO BOX,South Heights,Beaver County,40.5763,-80.2383
+15082,PO BOX,Sturgeon,Allegheny County,40.3863,-80.2083
+15083,STANDARD,Sutersville,Westmoreland County,40.2382,-79.7922
+15084,STANDARD,Tarentum,Allegheny County,40.6187,-79.7852
+15085,STANDARD,Trafford,Westmoreland County,40.3857,-79.7223
+15086,STANDARD,Warrendale,Allegheny County,40.6534,-80.0795
+15087,PO BOX,Webster,Westmoreland County,40.1851,-79.8487
+15088,PO BOX,West Elizabeth,Allegheny County,40.2716,-79.8966
+15089,STANDARD,West Newton,Westmoreland County,40.2075,-79.758
+15090,STANDARD,Wexford,Allegheny County,40.612,-80.0649
+15091,PO BOX,Wildwood,Allegheny County,40.5942,-79.9701
+15095,PO BOX,Warrendale,Allegheny County,40.6534,-80.0795
+15096,UNIQUE,Warrendale,Allegheny County,40.6534,-80.0795
+15101,STANDARD,Allison Park,Allegheny County,40.57,-79.9665
+15102,STANDARD,Bethel Park,Allegheny County,40.321,-80.0398
+15104,STANDARD,Braddock,Allegheny County,40.4038,-79.8625
+15106,STANDARD,Carnegie,Allegheny County,40.4029,-80.0915
+15108,STANDARD,Coraopolis,Allegheny County,40.5,-80.1996
+15110,STANDARD,Duquesne,Allegheny County,40.3704,-79.8522
+15112,STANDARD,East Pittsburgh,Allegheny County,40.4036,-79.8389
+15116,STANDARD,Glenshaw,Allegheny County,40.5375,-79.9644
+15120,STANDARD,Homestead,Allegheny County,40.3926,-79.9052
+15122,STANDARD,West Mifflin,Allegheny County,40.3634,-79.8664
+15123,STANDARD,West Mifflin,Allegheny County,40.4344,-80.0248
+15126,STANDARD,Imperial,Allegheny County,40.4584,-80.2649
+15127,PO BOX,Ingomar,Allegheny County,40.5809,-80.0609
+15129,STANDARD,South Park,Allegheny County,40.2932,-79.996
+15131,STANDARD,Mckeesport,Allegheny County,40.3478,-79.8642
+15132,STANDARD,Mckeesport,Allegheny County,40.3478,-79.8642
+15133,STANDARD,Mckeesport,Allegheny County,40.3478,-79.8642
+15134,PO BOX,Mckeesport,Allegheny County,40.3478,-79.8642
+15135,STANDARD,Mckeesport,Allegheny County,40.3478,-79.8642
+15136,STANDARD,Mc Kees Rocks,Allegheny County,40.472,-80.1093
+15137,STANDARD,North Versailles,Allegheny County,40.3762,-79.8124
+15139,STANDARD,Oakmont,Allegheny County,40.5196,-79.8369
+15140,STANDARD,Pitcairn,Allegheny County,40.4048,-79.777
+15142,STANDARD,Presto,Allegheny County,40.3847,-80.1209
+15143,STANDARD,Sewickley,Allegheny County,40.557,-80.1578
+15144,STANDARD,Springdale,Allegheny County,40.544,-79.7844
+15145,STANDARD,Turtle Creek,Allegheny County,40.4113,-79.822
+15146,STANDARD,Monroeville,Allegheny County,40.429,-79.7623
+15147,STANDARD,Verona,Allegheny County,40.4927,-79.8345
+15148,STANDARD,Wilmerding,Allegheny County,40.3934,-79.7951
+15201,STANDARD,Pittsburgh,Allegheny County,40.4752,-79.9528
+15202,STANDARD,Pittsburgh,Allegheny County,40.5053,-80.0685
+15203,STANDARD,Pittsburgh,Allegheny County,40.4254,-79.9799
+15204,STANDARD,Pittsburgh,Allegheny County,40.4554,-80.0644
+15205,STANDARD,Pittsburgh,Allegheny County,40.4322,-80.1021
+15206,STANDARD,Pittsburgh,Allegheny County,40.4723,-79.9132
+15207,STANDARD,Pittsburgh,Allegheny County,40.4003,-79.9338
+15208,STANDARD,Pittsburgh,Allegheny County,40.4532,-79.8995
+15209,STANDARD,Pittsburgh,Allegheny County,40.4999,-79.9739
+15210,STANDARD,Pittsburgh,Allegheny County,40.4072,-79.9839
+15211,STANDARD,Pittsburgh,Allegheny County,40.4295,-80.0144
+15212,STANDARD,Pittsburgh,Allegheny County,40.4406,-79.9959
+15213,STANDARD,Pittsburgh,Allegheny County,40.444,-79.9552
+15214,STANDARD,Pittsburgh,Allegheny County,40.4865,-80.014
+15215,STANDARD,Pittsburgh,Allegheny County,40.5048,-79.9138
+15216,STANDARD,Pittsburgh,Allegheny County,40.4001,-80.0462
+15217,STANDARD,Pittsburgh,Allegheny County,40.4308,-79.9205
+15218,STANDARD,Pittsburgh,Allegheny County,40.4237,-79.89
+15219,STANDARD,Pittsburgh,Allegheny County,40.4423,-79.983
+15220,STANDARD,Pittsburgh,Allegheny County,40.4181,-80.0526
+15221,STANDARD,Pittsburgh,Allegheny County,40.4346,-79.8655
+15222,STANDARD,Pittsburgh,Allegheny County,40.4477,-79.9933
+15223,STANDARD,Pittsburgh,Allegheny County,40.5051,-79.9528
+15224,STANDARD,Pittsburgh,Allegheny County,40.4642,-79.9448
+15225,STANDARD,Pittsburgh,Allegheny County,40.5051,-80.1155
+15226,STANDARD,Pittsburgh,Allegheny County,40.4001,-80.0161
+15227,STANDARD,Pittsburgh,Allegheny County,40.3805,-79.9667
+15228,STANDARD,Pittsburgh,Allegheny County,40.3696,-80.0439
+15229,STANDARD,Pittsburgh,Allegheny County,40.5203,-80.037
+15230,PO BOX,Pittsburgh,Allegheny County,40.4344,-80.0248
+15231,PO BOX,Pittsburgh,Allegheny County,40.4961,-80.2466
+15232,STANDARD,Pittsburgh,Allegheny County,40.4525,-79.9319
+15233,STANDARD,Pittsburgh,Allegheny County,40.4608,-80.0348
+15234,STANDARD,Pittsburgh,Allegheny County,40.3688,-80.0224
+15235,STANDARD,Pittsburgh,Allegheny County,40.4598,-79.8224
+15236,STANDARD,Pittsburgh,Allegheny County,40.3351,-79.9832
+15237,STANDARD,Pittsburgh,Allegheny County,40.5488,-80.0474
+15238,STANDARD,Pittsburgh,Allegheny County,40.5346,-79.8805
+15239,STANDARD,Pittsburgh,Allegheny County,40.4837,-79.7381
+15240,PO BOX,Pittsburgh,Allegheny County,40.4344,-80.0248
+15241,STANDARD,Pittsburgh,Allegheny County,40.3323,-80.081
+15242,PO BOX,Pittsburgh,Allegheny County,40.4344,-80.0248
+15243,STANDARD,Pittsburgh,Allegheny County,40.3748,-80.0731
+15244,PO BOX,Pittsburgh,Allegheny County,40.4344,-80.0248
+15250,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15251,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15252,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15253,PO BOX,Pittsburgh,Allegheny County,40.4344,-80.0248
+15254,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15255,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15257,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15258,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15259,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15260,STANDARD,Pittsburgh,Allegheny County,40.4432,-79.9531
+15261,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15262,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15263,UNIQUE,Pittsburgh,Allegheny County,40.44,-79.98
+15264,PO BOX,Pittsburgh,Allegheny County,40.4344,-80.0248
+15265,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15266,UNIQUE,Pittsburgh,,40.44,-79.99
+15267,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15268,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15270,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15272,STANDARD,Pittsburgh,Allegheny County,40.4344,-80.0248
+15273,STANDARD,Pittsburgh,,40.37,-79.9
+15274,PO BOX,Pittsburgh,Allegheny County,40.4344,-80.0248
+15275,STANDARD,Pittsburgh,Allegheny County,40.4495,-80.1795
+15276,STANDARD,Pittsburgh,Allegheny County,40.4344,-80.0248
+15277,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15278,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15279,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15281,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15282,UNIQUE,Pittsburgh,Allegheny County,40.4406,-79.9959
+15283,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15285,UNIQUE,Pittsburgh,Allegheny County,40.44,-79.99
+15286,UNIQUE,Pittsburgh,Allegheny County,40.4344,-80.0248
+15288,STANDARD,Pittsburgh,,40.44,-79.94
+15289,UNIQUE,Pittsburgh,Allegheny County,40.4446,-79.9451
+15290,STANDARD,Pittsburgh,Allegheny County,40.4344,-80.0248
+15295,STANDARD,Pittsburgh,Allegheny County,40.463,-80.0108
+15301,STANDARD,Washington,Washington County,40.1717,-80.256
+15310,STANDARD,Aleppo,Greene County,39.8246,-80.4579
+15311,STANDARD,Amity,Washington County,40.0498,-80.1681
+15312,STANDARD,Avella,Washington County,40.2734,-80.4565
+15313,PO BOX,Beallsville,Washington County,40.0655,-80.0221
+15314,STANDARD,Bentleyville,Washington County,40.1187,-80.007
+15315,PO BOX,Bobtown,Greene County,39.7612,-79.9814
+15316,STANDARD,Brave,Greene County,39.7245,-80.2537
+15317,STANDARD,Canonsburg,Washington County,40.2706,-80.1668
+15320,STANDARD,Carmichaels,Greene County,39.8825,-79.971
+15321,STANDARD,Cecil,Washington County,40.3234,-80.1879
+15322,STANDARD,Clarksville,Greene County,39.9667,-80.0452
+15323,STANDARD,Claysville,Washington County,40.1179,-80.4103
+15324,PO BOX,Cokeburg,Washington County,40.1008,-80.0652
+15325,PO BOX,Crucible,Greene County,39.9502,-79.9676
+15327,STANDARD,Dilliner,Greene County,39.7555,-79.9771
+15329,STANDARD,Prosperity,Washington County,40.0224,-80.2613
+15330,STANDARD,Eighty Four,Washington County,40.1868,-80.0627
+15331,PO BOX,Ellsworth,Washington County,40.1073,-80.0204
+15332,STANDARD,Finleyville,Washington County,40.2593,-79.9753
+15333,STANDARD,Fredericktown,Washington County,40.0026,-79.9981
+15334,STANDARD,Garards Fort,Greene County,39.8083,-79.9679
+15336,PO BOX,Gastonville,Washington County,40.2601,-79.9927
+15337,STANDARD,Graysville,Greene County,39.9092,-80.3952
+15338,STANDARD,Greensboro,Greene County,39.8045,-79.9399
+15339,PO BOX,Hendersonville,Washington County,40.3018,-80.1543
+15340,STANDARD,Hickory,Washington County,40.2925,-80.3025
+15341,STANDARD,Holbrook,Greene County,39.8489,-80.3385
+15342,STANDARD,Houston,Washington County,40.2425,-80.2209
+15344,STANDARD,Jefferson,Greene County,39.9334,-80.0503
+15345,STANDARD,Marianna,Washington County,40.0331,-80.1145
+15346,PO BOX,Mather,Greene County,39.9354,-80.0753
+15347,PO BOX,Meadow Lands,Washington County,40.2174,-80.2269
+15348,PO BOX,Millsboro,Washington County,39.9867,-79.9937
+15349,STANDARD,Mount Morris,Greene County,39.774,-80.0246
+15350,PO BOX,Muse,Washington County,40.2928,-80.2003
+15351,PO BOX,Nemacolin,Greene County,39.8779,-79.9258
+15352,STANDARD,New Freeport,Greene County,39.7507,-80.4542
+15353,PO BOX,Nineveh,Greene County,39.9615,-80.3078
+15357,STANDARD,Rices Landing,Greene County,39.944,-79.9857
+15358,PO BOX,Richeyville,Washington County,40.0563,-79.9926
+15359,STANDARD,Rogersville,Greene County,39.8765,-80.2758
+15360,STANDARD,Scenery Hill,Washington County,40.0859,-80.0703
+15361,PO BOX,Southview,Washington County,40.3282,-80.2563
+15362,STANDARD,Spraggs,Greene County,39.7447,-80.2145
+15363,STANDARD,Strabane,Washington County,40.2505,-80.1984
+15364,STANDARD,Sycamore,Greene County,39.9415,-80.2906
+15365,PO BOX,Taylorstown,Washington County,40.1611,-80.3781
+15366,PO BOX,Van Voorhis,Washington County,40.1562,-79.9742
+15367,STANDARD,Venetia,Washington County,40.2755,-80.0598
+15368,PO BOX,Vestaburg,Washington County,40.0144,-79.9889
+15370,STANDARD,Waynesburg,Greene County,39.8917,-80.1795
+15376,STANDARD,West Alexander,Washington County,40.1065,-80.4978
+15377,STANDARD,West Finley,Washington County,39.9914,-80.4408
+15378,PO BOX,Westland,Washington County,40.2775,-80.2731
+15379,PO BOX,West Middletown,Washington County,40.2417,-80.4242
+15380,STANDARD,Wind Ridge,Greene County,39.8971,-80.4647
+15401,STANDARD,Uniontown,Fayette County,39.8897,-79.7282
+15410,STANDARD,Adah,Fayette County,39.8965,-79.922
+15411,STANDARD,Addison,Somerset County,39.7476,-79.3454
+15412,PO BOX,Allenport,Washington County,40.0959,-79.8499
+15413,STANDARD,Allison,Fayette County,39.9868,-79.8637
+15415,PO BOX,Brier Hill,Fayette County,39.9808,-79.8504
+15416,PO BOX,Brownfield,Fayette County,39.857,-79.712
+15417,STANDARD,Brownsville,Fayette County,40.0237,-79.8839
+15419,STANDARD,California,Washington County,40.0625,-79.8953
+15420,PO BOX,Cardale,Fayette County,39.9567,-79.8662
+15421,PO BOX,Chalk Hill,Fayette County,39.8442,-79.6168
+15422,PO BOX,Chestnut Ridge,Fayette County,39.9812,-79.8116
+15423,STANDARD,Coal Center,Washington County,40.0973,-79.8839
+15424,STANDARD,Confluence,Somerset County,39.8129,-79.3567
+15425,STANDARD,Connellsville,Fayette County,40.0265,-79.5566
+15427,STANDARD,Daisytown,Washington County,40.0743,-79.967
+15428,STANDARD,Dawson,Fayette County,40.0638,-79.6602
+15429,PO BOX,Denbo,Washington County,40.0081,-79.9392
+15430,PO BOX,Dickerson Run,Fayette County,40.0418,-79.66
+15431,STANDARD,Dunbar,Fayette County,39.9722,-79.6431
+15432,PO BOX,Dunlevy,Washington County,40.1151,-79.8627
+15433,STANDARD,East Millsboro,Fayette County,39.9822,-79.9664
+15434,PO BOX,Elco,Washington County,40.0797,-79.8758
+15435,PO BOX,Fairbank,Fayette County,39.9434,-79.8495
+15436,STANDARD,Fairchance,Fayette County,39.8229,-79.7551
+15437,STANDARD,Farmington,Fayette County,39.807,-79.5832
+15438,STANDARD,Fayette City,Fayette County,40.0988,-79.8366
+15439,PO BOX,Gans,Monongalia County,39.7429,-79.8242
+15440,STANDARD,Gibbon Glade,Fayette County,39.7364,-79.5736
+15442,STANDARD,Grindstone,Fayette County,40.0084,-79.8404
+15443,PO BOX,Hibbs,Fayette County,39.9317,-79.8825
+15444,STANDARD,Hiller,Fayette County,40.012,-79.9088
+15445,STANDARD,Hopwood,Fayette County,39.8728,-79.6568
+15446,STANDARD,Indian Head,Fayette County,40.0248,-79.395
+15447,PO BOX,Isabella,Fayette County,39.946,-79.9393
+15448,PO BOX,Jacobs Creek,Westmoreland County,40.1331,-79.7417
+15449,PO BOX,Keisterville,Fayette County,39.9636,-79.7853
+15450,STANDARD,La Belle,Fayette County,39.9983,-79.9754
+15451,STANDARD,Lake Lynn,Fayette County,39.7501,-79.8618
+15454,PO BOX,Leckrone,Fayette County,39.8615,-79.8701
+15455,PO BOX,Leisenring,Fayette County,39.9985,-79.6435
+15456,STANDARD,Lemont Furnace,Fayette County,39.9311,-79.6477
+15458,STANDARD,Mc Clellandtown,Fayette County,39.8912,-79.8631
+15459,STANDARD,Markleysburg,Fayette County,39.7597,-79.46
+15460,PO BOX,Martin,Fayette County,39.8065,-79.9098
+15461,STANDARD,Masontown,Fayette County,39.8424,-79.9003
+15462,STANDARD,Melcroft,Fayette County,40.052,-79.3892
+15463,PO BOX,Merrittstown,Fayette County,39.8825,-79.8336
+15464,STANDARD,Mill Run,Fayette County,39.968,-79.4622
+15465,PO BOX,Mount Braddock,Fayette County,39.9321,-79.6522
+15466,PO BOX,Newell,Fayette County,40.0751,-79.8943
+15467,PO BOX,New Geneva,Fayette County,39.7884,-79.9092
+15468,STANDARD,New Salem,Fayette County,39.9242,-79.8356
+15469,STANDARD,Normalville,Fayette County,40.0418,-79.4151
+15470,STANDARD,Ohiopyle,Fayette County,39.8507,-79.523
+15472,PO BOX,Oliver,Fayette County,39.9183,-79.7158
+15473,STANDARD,Perryopolis,Fayette County,40.0646,-79.7756
+15474,STANDARD,Point Marion,Fayette County,39.7351,-79.899
+15475,PO BOX,Republic,Fayette County,39.9626,-79.8767
+15476,PO BOX,Ronco,Fayette County,39.8697,-79.9206
+15477,PO BOX,Roscoe,Washington County,40.0787,-79.8656
+15478,STANDARD,Smithfield,Fayette County,39.7923,-79.8127
+15479,STANDARD,Smithton,Westmoreland County,40.1553,-79.7381
+15480,STANDARD,Smock,Fayette County,39.9961,-79.7678
+15482,PO BOX,Star Junction,Fayette County,40.0651,-79.769
+15483,PO BOX,Stockdale,Washington County,40.0826,-79.8501
+15484,PO BOX,Uledi,Fayette County,39.8936,-79.7856
+15485,PO BOX,Ursina,Somerset County,39.8173,-79.3306
+15486,STANDARD,Vanderbilt,Fayette County,40.0246,-79.6955
+15488,STANDARD,Waltersburg,Fayette County,39.9763,-79.7689
+15489,PO BOX,West Leisenring,Fayette County,39.9561,-79.7007
+15490,STANDARD,White,Fayette County,40.0726,-79.4251
+15492,PO BOX,Wickhaven,Fayette County,40.1194,-79.7623
+15501,STANDARD,Somerset,Somerset County,40.0248,-79.0808
+15502,PO BOX,Hidden Valley,Somerset County,40.0083,-79.0802
+15510,UNIQUE,Somerset,Somerset County,39.9633,-79.0409
+15520,PO BOX,Acosta,Somerset County,40.1104,-79.0689
+15521,STANDARD,Alum Bank,Bedford County,40.1858,-78.6206
+15522,STANDARD,Bedford,Bedford County,39.9908,-78.5261
+15530,STANDARD,Berlin,Somerset County,39.9188,-78.9637
+15531,STANDARD,Boswell,Somerset County,40.1918,-79.0362
+15532,PO BOX,Boynton,Somerset County,39.7673,-79.062
+15533,STANDARD,Breezewood,Bedford County,39.9905,-78.2453
+15534,STANDARD,Buffalo Mills,Bedford County,39.922,-78.6996
+15535,STANDARD,Clearville,Bedford County,39.8533,-78.4392
+15536,STANDARD,Crystal Spring,Fulton County,39.92,-78.2258
+15537,STANDARD,Everett,Bedford County,40.0098,-78.3713
+15538,STANDARD,Fairhope,Somerset County,39.868,-78.8362
+15539,STANDARD,Fishertown,Bedford County,40.1217,-78.5856
+15540,STANDARD,Fort Hill,Somerset County,39.7961,-79.2472
+15541,STANDARD,Friedens,Somerset County,40.011,-78.9033
+15542,STANDARD,Garrett,Somerset County,39.8646,-79.0616
+15544,PO BOX,Gray,Somerset County,40.1377,-79.0926
+15545,STANDARD,Hyndman,Bedford County,39.8049,-78.7335
+15546,STANDARD,Jenners,Somerset County,40.1431,-79.0428
+15547,PO BOX,Jennerstown,Somerset County,40.1595,-79.0616
+15548,STANDARD,Kantner,Somerset County,40.1011,-78.9387
+15549,PO BOX,Listie,Somerset County,40.0208,-79.0123
+15550,STANDARD,Manns Choice,Bedford County,39.9808,-78.6423
+15551,STANDARD,Markleton,Somerset County,39.8691,-79.2879
+15552,STANDARD,Meyersdale,Somerset County,39.7905,-79.0261
+15553,PO BOX,New Baltimore,Somerset County,39.9828,-78.7719
+15554,STANDARD,New Paris,Bedford County,40.1254,-78.6184
+15555,PO BOX,Quecreek,Somerset County,40.0914,-79.0872
+15557,STANDARD,Rockwood,Somerset County,39.9373,-79.1865
+15558,STANDARD,Salisbury,Somerset County,39.7531,-79.0835
+15559,STANDARD,Schellsburg,Bedford County,40.0487,-78.6482
+15560,PO BOX,Shanksville,Somerset County,40.0171,-78.9077
+15561,PO BOX,Sipesville,Somerset County,40.0964,-79.0902
+15562,STANDARD,Springs,Somerset County,39.748,-79.1237
+15563,STANDARD,Stoystown,Somerset County,40.0948,-78.9658
+15564,STANDARD,Wellersburg,Somerset County,39.7299,-78.8441
+15565,STANDARD,West Salisbury,Somerset County,39.7542,-79.095
+15601,STANDARD,Greensburg,Westmoreland County,40.3074,-79.5424
+15605,UNIQUE,Greensburg,Westmoreland County,40.3602,-79.4398
+15606,UNIQUE,Greensburg,Westmoreland County,40.3015,-79.5389
+15610,STANDARD,Acme,Westmoreland County,40.1201,-79.4051
+15611,STANDARD,Adamsburg,Westmoreland County,40.3126,-79.6565
+15612,STANDARD,Alverton,Westmoreland County,40.1373,-79.5997
+15613,STANDARD,Apollo,Westmoreland County,40.5565,-79.5772
+15615,STANDARD,Ardara,Westmoreland County,40.3578,-79.735
+15616,PO BOX,Armbrust,Westmoreland County,40.2237,-79.5512
+15617,PO BOX,Arona,Westmoreland County,40.268,-79.6591
+15618,STANDARD,Avonmore,Westmoreland County,40.5221,-79.4853
+15619,PO BOX,Bovard,Westmoreland County,40.3198,-79.5034
+15620,STANDARD,Bradenville,Westmoreland County,40.3238,-79.3434
+15621,PO BOX,Calumet,Westmoreland County,40.2109,-79.4853
+15622,STANDARD,Champion,Fayette County,40.044,-79.3247
+15623,STANDARD,Claridge,Westmoreland County,40.3692,-79.619
+15624,PO BOX,Crabtree,Westmoreland County,40.3623,-79.4706
+15625,PO BOX,Darragh,Westmoreland County,40.2665,-79.6787
+15626,STANDARD,Delmont,Westmoreland County,40.4139,-79.5764
+15627,STANDARD,Derry,Westmoreland County,40.3349,-79.3326
+15628,STANDARD,Donegal,Westmoreland County,40.0996,-79.381
+15629,PO BOX,East Vandergrift,Westmoreland County,40.598,-79.5624
+15631,PO BOX,Everson,Fayette County,40.0911,-79.5873
+15632,STANDARD,Export,Westmoreland County,40.4252,-79.611
+15633,PO BOX,Forbes Road,Westmoreland County,40.354,-79.5217
+15634,STANDARD,Grapeville,Westmoreland County,40.3239,-79.6049
+15635,PO BOX,Hannastown,Westmoreland County,40.352,-79.4979
+15636,STANDARD,Harrison City,Westmoreland County,40.366,-79.6565
+15637,STANDARD,Herminie,Westmoreland County,40.2455,-79.7172
+15638,PO BOX,Hostetter,Westmoreland County,40.2662,-79.3984
+15639,STANDARD,Hunker,Westmoreland County,40.2149,-79.5824
+15640,PO BOX,Hutchinson,Westmoreland County,40.2251,-79.7328
+15641,STANDARD,Hyde Park,Westmoreland County,40.6311,-79.5899
+15642,STANDARD,Irwin,Westmoreland County,40.3191,-79.7205
+15644,STANDARD,Jeannette,Westmoreland County,40.3295,-79.6144
+15646,STANDARD,Jones Mills,Westmoreland County,40.0889,-79.3427
+15647,STANDARD,Larimer,Westmoreland County,40.3453,-79.7264
+15650,STANDARD,Latrobe,Westmoreland County,40.2926,-79.4103
+15655,STANDARD,Laughlintown,Westmoreland County,40.212,-79.1978
+15656,STANDARD,Leechburg,Westmoreland County,40.6344,-79.6201
+15658,STANDARD,Ligonier,Westmoreland County,40.2431,-79.2375
+15660,PO BOX,Lowber,Westmoreland County,40.2459,-79.7709
+15661,STANDARD,Loyalhanna,Westmoreland County,40.3222,-79.3601
+15662,PO BOX,Luxor,Westmoreland County,40.3342,-79.4781
+15663,PO BOX,Madison,Westmoreland County,40.2467,-79.676
+15664,PO BOX,Mammoth,Westmoreland County,40.3108,-79.6172
+15665,STANDARD,Manor,Westmoreland County,40.334,-79.67
+15666,STANDARD,Mount Pleasant,Westmoreland County,40.1742,-79.5134
+15668,STANDARD,Murrysville,Westmoreland County,40.4467,-79.6842
+15670,STANDARD,New Alexandria,Westmoreland County,40.3987,-79.422
+15671,STANDARD,New Derry,Westmoreland County,40.3494,-79.3225
+15672,STANDARD,New Stanton,Westmoreland County,40.2192,-79.6095
+15673,PO BOX,North Apollo,Armstrong County,40.593,-79.5581
+15674,PO BOX,Norvelt,Westmoreland County,40.216,-79.4872
+15675,STANDARD,Penn,Westmoreland County,40.3301,-79.6413
+15676,PO BOX,Pleasant Unity,Westmoreland County,40.2424,-79.4542
+15677,STANDARD,Rector,Westmoreland County,40.1864,-79.2473
+15678,STANDARD,Rillton,Westmoreland County,40.2872,-79.7262
+15679,STANDARD,Ruffs Dale,Westmoreland County,40.1585,-79.6277
+15680,PO BOX,Salina,Westmoreland County,40.5189,-79.4959
+15681,STANDARD,Saltsburg,Indiana County,40.5429,-79.3978
+15682,PO BOX,Schenley,Armstrong County,40.6845,-79.6617
+15683,STANDARD,Scottdale,Westmoreland County,40.1029,-79.593
+15684,STANDARD,Slickville,Westmoreland County,40.4653,-79.5067
+15685,PO BOX,Southwest,Westmoreland County,40.3602,-79.4398
+15686,STANDARD,Spring Church,Armstrong County,40.6153,-79.4545
+15687,STANDARD,Stahlstown,Westmoreland County,40.1386,-79.3445
+15688,STANDARD,Tarrs,Westmoreland County,40.1686,-79.5848
+15689,PO BOX,United,Westmoreland County,40.2184,-79.4878
+15690,STANDARD,Vandergrift,Westmoreland County,40.6418,-79.5399
+15691,PO BOX,Wendel,Westmoreland County,40.294,-79.6866
+15692,STANDARD,Westmoreland City,Westmoreland County,40.3294,-79.6806
+15693,PO BOX,Whitney,Westmoreland County,40.2534,-79.4103
+15695,PO BOX,Wyano,Westmoreland County,40.1962,-79.6942
+15696,PO BOX,Youngstown,Westmoreland County,40.2793,-79.3661
+15697,STANDARD,Youngwood,Westmoreland County,40.2395,-79.5823
+15698,STANDARD,Yukon,Westmoreland County,40.2155,-79.6849
+15701,STANDARD,Indiana,Indiana County,40.6196,-79.1596
+15705,UNIQUE,Indiana,Indiana County,40.6215,-79.1525
+15710,PO BOX,Alverda,Indiana County,40.6303,-78.857
+15711,STANDARD,Anita,Jefferson County,41.0018,-78.9666
+15712,PO BOX,Arcadia,Indiana County,40.7817,-78.8536
+15713,STANDARD,Aultman,Indiana County,40.5698,-79.2617
+15714,STANDARD,Northern Cambria,Cambria County,40.6661,-78.792
+15715,PO BOX,Big Run,Jefferson County,40.9704,-78.8758
+15716,PO BOX,Black Lick,Indiana County,40.4725,-79.1869
+15717,STANDARD,Blairsville,Indiana County,40.4413,-79.2533
+15720,PO BOX,Brush Valley,Indiana County,40.5292,-79.0846
+15721,PO BOX,Burnside,Clearfield County,40.8134,-78.7865
+15722,STANDARD,Carrolltown,Cambria County,40.5891,-78.7037
+15723,PO BOX,Chambersville,Indiana County,40.7056,-79.1615
+15724,STANDARD,Cherry Tree,Indiana County,40.7554,-78.8474
+15725,STANDARD,Clarksburg,Indiana County,40.5039,-79.3677
+15727,PO BOX,Clune,Indiana County,40.5626,-79.2898
+15728,STANDARD,Clymer,Indiana County,40.6688,-79.0119
+15729,STANDARD,Commodore,Indiana County,40.7016,-78.9134
+15730,STANDARD,Coolspring,Jefferson County,41.0431,-79.0836
+15731,PO BOX,Coral,Indiana County,40.4992,-79.1739
+15732,STANDARD,Creekside,Indiana County,40.7199,-79.2014
+15733,PO BOX,De Lancey,Jefferson County,40.9867,-78.9614
+15734,PO BOX,Dixonville,Indiana County,40.7165,-79.007
+15736,PO BOX,Elderton,Armstrong County,40.6922,-79.3422
+15737,PO BOX,Elmora,Cambria County,40.6076,-78.7524
+15738,PO BOX,Emeigh,Cambria County,40.6948,-78.787
+15739,PO BOX,Ernest,Indiana County,40.678,-79.1657
+15740,STANDARD,Frostburg,Jefferson County,40.96,-79.03
+15741,PO BOX,Gipsy,Indiana County,40.8073,-78.8764
+15742,STANDARD,Glen Campbell,Indiana County,40.8508,-78.8555
+15744,STANDARD,Hamilton,Jefferson County,40.9233,-79.0831
+15745,PO BOX,Heilwood,Indiana County,40.6207,-78.9186
+15746,PO BOX,Hillsdale,Indiana County,40.7517,-78.885
+15747,STANDARD,Home,Indiana County,40.7834,-79.1641
+15748,STANDARD,Homer City,Indiana County,40.5245,-79.0843
+15750,STANDARD,Josephine,Indiana County,40.4828,-79.185
+15752,PO BOX,Kent,Indiana County,40.5474,-79.2804
+15753,STANDARD,La Jose,Clearfield County,40.8105,-78.6534
+15754,PO BOX,Lucernemines,Indiana County,40.5593,-79.1494
+15756,PO BOX,Mc Intyre,Indiana County,40.5676,-79.2945
+15757,STANDARD,Mahaffey,Clearfield County,40.8875,-78.7353
+15758,STANDARD,Marchand,Indiana County,40.8576,-79.0228
+15759,STANDARD,Marion Center,Indiana County,40.7814,-79.0252
+15760,STANDARD,Marsteller,Cambria County,40.6522,-78.8054
+15761,STANDARD,Mentcle,Indiana County,40.6373,-78.8823
+15762,STANDARD,Nicktown,Cambria County,40.6016,-78.8114
+15763,STANDARD,Northpoint,Indiana County,40.9092,-79.1296
+15764,STANDARD,Oliveburg,Jefferson County,40.9926,-79.0291
+15765,STANDARD,Penn Run,Indiana County,40.6213,-78.9943
+15767,STANDARD,Punxsutawney,Jefferson County,40.9479,-78.9681
+15770,STANDARD,Ringgold,Jefferson County,40.9997,-79.1766
+15771,STANDARD,Rochester Mills,Indiana County,40.8308,-78.9892
+15772,STANDARD,Rossiter,Indiana County,40.8846,-78.9414
+15773,STANDARD,Saint Benedict,Cambria County,40.6298,-78.7329
+15774,STANDARD,Shelocta,Armstrong County,40.6388,-79.3191
+15775,STANDARD,Spangler,Cambria County,40.6351,-78.7692
+15776,STANDARD,Sprankle Mills,Jefferson County,41.0133,-79.114
+15777,STANDARD,Starford,Indiana County,40.7027,-78.9588
+15778,STANDARD,Timblin,Jefferson County,40.9684,-79.2014
+15779,PO BOX,Torrance,Westmoreland County,40.3992,-79.2177
+15780,STANDARD,Valier,Jefferson County,40.9159,-79.0448
+15781,PO BOX,Walston,Jefferson County,40.9651,-78.9948
+15783,PO BOX,West Lebanon,Indiana County,40.6026,-79.3537
+15784,STANDARD,Worthville,Jefferson County,41.0238,-79.1387
+15801,STANDARD,Du Bois,Clearfield County,41.1249,-78.7026
+15821,STANDARD,Benezett,Elk County,41.3178,-78.3432
+15822,STANDARD,Brandy Camp,Elk County,41.3209,-78.6875
+15823,STANDARD,Brockport,Elk County,41.2822,-78.7128
+15824,STANDARD,Brockway,Jefferson County,41.2406,-78.8116
+15825,STANDARD,Brookville,Jefferson County,41.1627,-79.0816
+15827,STANDARD,Byrnedale,Elk County,41.2865,-78.5051
+15828,STANDARD,Clarington,Jefferson County,41.3233,-79.1466
+15829,STANDARD,Corsica,Jefferson County,41.1762,-79.1976
+15831,PO BOX,Dagus Mines,Elk County,41.3539,-78.6056
+15832,STANDARD,Driftwood,Cameron County,41.3764,-78.1632
+15834,STANDARD,Emporium,Cameron County,41.5177,-78.2536
+15840,STANDARD,Falls Creek,Jefferson County,41.1455,-78.8128
+15841,PO BOX,Force,Elk County,41.2629,-78.5298
+15845,STANDARD,Johnsonburg,Elk County,41.4928,-78.6783
+15846,STANDARD,Kersey,Elk County,41.3563,-78.6015
+15847,PO BOX,Knox Dale,Jefferson County,41.0862,-79.0264
+15848,STANDARD,Luthersburg,Clearfield County,41.0532,-78.7428
+15849,STANDARD,Penfield,Clearfield County,41.2085,-78.5791
+15851,STANDARD,Reynoldsville,Jefferson County,41.097,-78.8886
+15853,STANDARD,Ridgway,Elk County,41.3621,-78.7262
+15856,STANDARD,Rockton,Clearfield County,41.0806,-78.6577
+15857,STANDARD,Saint Marys,Elk County,41.4289,-78.5505
+15860,STANDARD,Sigel,Jefferson County,41.3099,-79.054
+15861,STANDARD,Sinnamahoning,Cameron County,41.3671,-78.0435
+15863,PO BOX,Stump Creek,Jefferson County,41.0126,-78.8373
+15864,STANDARD,Summerville,Jefferson County,41.1058,-79.1726
+15865,STANDARD,Sykesville,Jefferson County,41.0514,-78.8195
+15866,STANDARD,Troutville,Clearfield County,41.0256,-78.7853
+15868,STANDARD,Weedville,Elk County,41.2685,-78.4952
+15870,STANDARD,Wilcox,Elk County,41.5735,-78.6823
+15901,STANDARD,Johnstown,Cambria County,40.326,-78.9141
+15902,STANDARD,Johnstown,Cambria County,40.3078,-78.8969
+15904,STANDARD,Johnstown,Cambria County,40.285,-78.8654
+15905,STANDARD,Johnstown,Cambria County,40.3072,-78.943
+15906,STANDARD,Johnstown,Cambria County,40.3522,-78.9383
+15907,PO BOX,Johnstown,Cambria County,40.3254,-78.9151
+15909,STANDARD,Johnstown,Cambria County,40.4096,-78.8712
+15915,STANDARD,Johnstown,Cambria County,40.3267,-78.922
+15920,STANDARD,Armagh,Indiana County,40.4603,-79.0097
+15921,PO BOX,Beaverdale,Cambria County,40.3173,-78.7009
+15922,PO BOX,Belsano,Cambria County,40.5176,-78.8767
+15923,STANDARD,Bolivar,Westmoreland County,40.3673,-79.1605
+15924,STANDARD,Cairnbrook,Somerset County,40.1149,-78.7851
+15925,PO BOX,Cassandra,Cambria County,40.4085,-78.6407
+15926,STANDARD,Central City,Somerset County,40.0913,-78.8448
+15927,STANDARD,Colver,Cambria County,40.5383,-78.7865
+15928,STANDARD,Davidsville,Somerset County,40.2245,-78.9363
+15929,PO BOX,Dilltown,Indiana County,40.4665,-79.0025
+15930,PO BOX,Dunlo,Cambria County,40.2939,-78.7192
+15931,STANDARD,Ebensburg,Cambria County,40.4801,-78.7263
+15934,PO BOX,Elton,Cambria County,40.2799,-78.8032
+15935,STANDARD,Hollsopple,Somerset County,40.2343,-78.9515
+15936,STANDARD,Hooversville,Somerset County,40.1488,-78.9141
+15937,PO BOX,Jerome,Somerset County,40.2084,-78.9873
+15938,STANDARD,Lilly,Cambria County,40.4238,-78.6231
+15940,STANDARD,Loretto,Cambria County,40.5105,-78.6294
+15942,STANDARD,Mineral Point,Cambria County,40.3793,-78.8352
+15943,STANDARD,Nanty Glo,Cambria County,40.4704,-78.8375
+15944,STANDARD,New Florence,Westmoreland County,40.3823,-79.0968
+15945,STANDARD,Parkhill,Cambria County,40.3612,-78.8709
+15946,STANDARD,Portage,Cambria County,40.3724,-78.6328
+15948,PO BOX,Revloc,Cambria County,40.49,-78.7646
+15949,STANDARD,Robinson,Indiana County,40.4042,-79.1395
+15951,PO BOX,Saint Michael,Cambria County,40.337,-78.7709
+15952,STANDARD,Salix,Cambria County,40.2986,-78.7816
+15953,STANDARD,Seanor,Somerset County,40.212,-78.8984
+15954,STANDARD,Seward,Indiana County,40.4099,-79.0232
+15955,STANDARD,Sidman,Cambria County,40.3299,-78.746
+15956,STANDARD,South Fork,Cambria County,40.3629,-78.7887
+15957,STANDARD,Strongstown,Indiana County,40.5727,-78.9
+15958,STANDARD,Summerhill,Cambria County,40.389,-78.756
+15959,PO BOX,Tire Hill,Somerset County,40.268,-78.9156
+15960,PO BOX,Twin Rocks,Cambria County,40.4967,-78.8659
+15961,STANDARD,Vintondale,Cambria County,40.4939,-78.9427
+15962,PO BOX,Wilmore,Cambria County,40.3887,-78.7186
+15963,STANDARD,Windber,Somerset County,40.2287,-78.8303
+16001,STANDARD,Butler,Butler County,40.8859,-79.934
+16002,STANDARD,Butler,Butler County,40.8409,-79.8592
+16003,PO BOX,Butler,Butler County,40.8612,-79.8953
+16016,UNIQUE,Boyers,Butler County,41.1084,-79.8989
+16017,UNIQUE,Boyers,Butler County,40.9211,-79.9276
+16018,UNIQUE,Boyers,Butler County,40.9211,-79.9276
+16020,STANDARD,Boyers,Butler County,41.1092,-79.9047
+16021,STANDARD,Branchton,Butler County,41.0726,-79.9856
+16022,PO BOX,Bruin,Butler County,41.0571,-79.7291
+16023,STANDARD,Cabot,Butler County,40.7924,-79.76
+16024,PO BOX,Callery,Butler County,40.7406,-80.0364
+16025,STANDARD,Chicora,Butler County,40.9458,-79.7462
+16027,PO BOX,Connoquenessing,Butler County,40.8178,-80.0142
+16028,STANDARD,East Brady,Armstrong County,40.9744,-79.6302
+16029,PO BOX,East Butler,Butler County,40.8778,-79.8464
+16030,PO BOX,Eau Claire,Butler County,41.1348,-79.7981
+16033,STANDARD,Evans City,Butler County,40.7808,-80.0592
+16034,STANDARD,Fenelton,Butler County,40.8555,-79.7372
+16035,PO BOX,Forestville,Butler County,41.1068,-80.007
+16036,PO BOX,Foxburg,Clarion County,41.1431,-79.6798
+16037,STANDARD,Harmony,Butler County,40.8496,-80.1381
+16038,STANDARD,Harrisville,Butler County,41.1631,-79.9796
+16039,PO BOX,Herman,Butler County,40.8301,-79.8112
+16040,STANDARD,Hilliards,Butler County,41.1009,-79.8215
+16041,STANDARD,Karns City,Butler County,41.0022,-79.716
+16045,STANDARD,Lyndora,Butler County,40.8528,-79.9167
+16046,STANDARD,Mars,Butler County,40.7005,-80.0358
+16048,PO BOX,North Washington,Butler County,41.0472,-79.8089
+16049,STANDARD,Parker,Clarion County,41.1009,-79.6889
+16050,STANDARD,Petrolia,Butler County,41.0442,-79.7711
+16051,STANDARD,Portersville,Butler County,40.9468,-80.139
+16052,STANDARD,Prospect,Butler County,40.9049,-80.0679
+16053,STANDARD,Renfrew,Butler County,40.81,-79.977
+16054,PO BOX,Saint Petersburg,Clarion County,41.1617,-79.6528
+16055,STANDARD,Sarver,Butler County,40.7143,-79.7424
+16056,STANDARD,Saxonburg,Butler County,40.7361,-79.8352
+16057,STANDARD,Slippery Rock,Butler County,41.0454,-80.0468
+16058,PO BOX,Turkey City,Clarion County,41.1853,-79.6134
+16059,STANDARD,Valencia,Butler County,40.7018,-79.9235
+16061,STANDARD,West Sunbury,Butler County,41.0026,-79.8751
+16063,STANDARD,Zelienople,Butler County,40.7609,-80.1094
+16066,STANDARD,Cranberry Township,Butler County,40.685,-80.1071
+16101,STANDARD,New Castle,Lawrence County,40.9922,-80.3284
+16102,STANDARD,New Castle,Lawrence County,40.9677,-80.3907
+16103,PO BOX,New Castle,Lawrence County,40.9897,-80.3084
+16105,STANDARD,New Castle,Lawrence County,41.0241,-80.3454
+16107,PO BOX,New Castle,Lawrence County,40.9897,-80.3084
+16108,STANDARD,New Castle,Lawrence County,40.9897,-80.3084
+16110,STANDARD,Adamsville,Crawford County,41.5067,-80.3765
+16111,STANDARD,Atlantic,Crawford County,41.5333,-80.2863
+16112,STANDARD,Bessemer,Lawrence County,40.9755,-80.4937
+16113,PO BOX,Clark,Mercer County,41.2866,-80.4237
+16114,STANDARD,Clarks Mills,Mercer County,41.3931,-80.1837
+16115,STANDARD,Darlington,Beaver County,40.7968,-80.4556
+16116,STANDARD,Edinburg,Lawrence County,41.0276,-80.4632
+16117,STANDARD,Ellwood City,Lawrence County,40.8729,-80.2559
+16120,STANDARD,Enon Valley,Lawrence County,40.8721,-80.4612
+16121,STANDARD,Farrell,Mercer County,41.211,-80.4944
+16123,STANDARD,Fombell,Beaver County,40.8125,-80.2073
+16124,STANDARD,Fredonia,Mercer County,41.3241,-80.2699
+16125,STANDARD,Greenville,Mercer County,41.4057,-80.3739
+16127,STANDARD,Grove City,Mercer County,41.1607,-80.0841
+16130,STANDARD,Hadley,Mercer County,41.4432,-80.2153
+16131,STANDARD,Hartstown,Crawford County,41.5509,-80.3813
+16132,PO BOX,Hillsville,Lawrence County,41.0113,-80.4975
+16133,STANDARD,Jackson Center,Mercer County,41.2801,-80.1037
+16134,STANDARD,Jamestown,Crawford County,41.4566,-80.4492
+16136,PO BOX,Koppel,Beaver County,40.8348,-80.328
+16137,STANDARD,Mercer,Mercer County,41.2325,-80.234
+16140,PO BOX,New Bedford,Lawrence County,41.0973,-80.5048
+16141,STANDARD,New Galilee,Lawrence County,40.8569,-80.3939
+16142,STANDARD,New Wilmington,Lawrence County,41.1382,-80.3245
+16143,STANDARD,Pulaski,Lawrence County,41.0942,-80.4685
+16145,STANDARD,Sandy Lake,Mercer County,41.3383,-80.0497
+16146,STANDARD,Sharon,Mercer County,41.2316,-80.4993
+16148,STANDARD,Hermitage,Mercer County,41.2326,-80.453
+16150,STANDARD,Sharpsville,Mercer County,41.2676,-80.4656
+16151,PO BOX,Sheakleyville,Mercer County,41.4435,-80.2055
+16153,STANDARD,Stoneboro,Mercer County,41.3439,-80.0976
+16154,STANDARD,Transfer,Mercer County,41.3244,-80.4197
+16155,PO BOX,Villa Maria,Lawrence County,41.0737,-80.5073
+16156,STANDARD,Volant,Lawrence County,41.0938,-80.2441
+16157,STANDARD,Wampum,Lawrence County,40.8819,-80.3392
+16159,STANDARD,West Middlesex,Mercer County,41.1741,-80.4528
+16160,PO BOX,West Pittsburg,Lawrence County,40.9301,-80.3611
+16161,PO BOX,Wheatland,Mercer County,41.2009,-80.4978
+16172,UNIQUE,New Wilmington,Lawrence County,41.12,-80.3332
+16201,STANDARD,Kittanning,Armstrong County,40.8155,-79.5107
+16210,STANDARD,Adrian,Armstrong County,40.9049,-79.5074
+16211,PO BOX,Beyer,Indiana County,40.7865,-79.2011
+16212,PO BOX,Cadogan,Armstrong County,40.7539,-79.5798
+16213,PO BOX,Callensburg,Clarion County,41.1259,-79.5584
+16214,STANDARD,Clarion,Clarion County,41.2123,-79.3773
+16215,UNIQUE,Kittanning,Armstrong County,40.81,-79.52
+16217,STANDARD,Cooksburg,Forest County,41.3384,-79.1971
+16218,STANDARD,Cowansville,Armstrong County,40.923,-79.5946
+16220,PO BOX,Crown,Clarion County,41.3898,-79.2709
+16221,PO BOX,Curllsville,Clarion County,41.2023,-79.4538
+16222,STANDARD,Dayton,Armstrong County,40.8741,-79.2686
+16223,PO BOX,Distant,Armstrong County,40.9695,-79.3567
+16224,STANDARD,Fairmount City,Clarion County,41.0607,-79.2818
+16225,PO BOX,Fisher,Clarion County,41.2665,-79.2425
+16226,STANDARD,Ford City,Armstrong County,40.7384,-79.5122
+16228,STANDARD,Ford Cliff,Armstrong County,40.7608,-79.5358
+16229,STANDARD,Freeport,Armstrong County,40.7033,-79.663
+16230,PO BOX,Hawthorn,Clarion County,41.0178,-79.2799
+16232,STANDARD,Knox,Clarion County,41.2245,-79.5194
+16233,STANDARD,Leeper,Clarion County,41.3671,-79.3022
+16234,PO BOX,Limestone,Clarion County,41.2023,-79.4538
+16235,STANDARD,Lucinda,Clarion County,41.3124,-79.3754
+16236,PO BOX,Mc Grann,Armstrong County,40.7854,-79.5213
+16238,PO BOX,Manorville,Armstrong County,40.7863,-79.5213
+16239,STANDARD,Marienville,Forest County,41.4622,-79.1306
+16240,STANDARD,Mayport,Clarion County,40.9906,-79.2617
+16242,STANDARD,New Bethlehem,Clarion County,40.9999,-79.3527
+16244,PO BOX,Nu Mine,Armstrong County,40.8016,-79.2721
+16245,PO BOX,Oak Ridge,Armstrong County,41.0076,-79.2959
+16246,PO BOX,Plumville,Indiana County,40.7931,-79.1806
+16248,STANDARD,Rimersburg,Clarion County,41.0411,-79.5017
+16249,STANDARD,Rural Valley,Armstrong County,40.7885,-79.2991
+16250,PO BOX,Sagamore,Armstrong County,40.7774,-79.2336
+16253,STANDARD,Seminole,Armstrong County,40.9548,-79.3428
+16254,STANDARD,Shippenville,Clarion County,41.2475,-79.4332
+16255,STANDARD,Sligo,Clarion County,41.1139,-79.4805
+16256,STANDARD,Smicksburg,Indiana County,40.8372,-79.1614
+16257,STANDARD,Snydersburg,Clarion County,41.3328,-79.3556
+16258,STANDARD,Strattanville,Clarion County,41.1955,-79.3082
+16259,STANDARD,Templeton,Armstrong County,40.9419,-79.4499
+16260,STANDARD,Vowinckel,Clarion County,41.3957,-79.2266
+16261,STANDARD,Widnoon,Armstrong County,40.9612,-79.4673
+16262,STANDARD,Worthington,Armstrong County,40.8378,-79.6298
+16263,PO BOX,Yatesboro,Armstrong County,40.8001,-79.3342
+16301,STANDARD,Oil City,Venango County,41.4319,-79.6916
+16311,STANDARD,Carlton,Mercer County,41.4815,-80.0203
+16312,PO BOX,Chandlers Valley,Warren County,41.9358,-79.3097
+16313,STANDARD,Clarendon,Warren County,41.7302,-79.1719
+16314,STANDARD,Cochranton,Crawford County,41.5205,-80.0573
+16316,STANDARD,Conneaut Lake,Crawford County,41.6189,-80.3086
+16317,STANDARD,Cooperstown,Venango County,41.498,-79.8757
+16319,STANDARD,Cranberry,Venango County,41.3197,-79.6317
+16321,PO BOX,East Hickory,Forest County,41.584,-79.4017
+16322,PO BOX,Endeavor,Forest County,41.5895,-79.385
+16323,STANDARD,Franklin,Venango County,41.4048,-79.8309
+16326,STANDARD,Fryburg,Clarion County,41.3717,-79.4134
+16327,STANDARD,Guys Mills,Crawford County,41.6333,-79.9714
+16328,PO BOX,Hydetown,Crawford County,41.6526,-79.727
+16329,STANDARD,Irvine,Warren County,41.8117,-79.2643
+16331,STANDARD,Kossuth,Clarion County,41.2926,-79.5655
+16332,STANDARD,Lickingville,Clarion County,41.3789,-79.3715
+16333,PO BOX,Ludlow,McKean County,41.7284,-78.9434
+16334,STANDARD,Marble,Clarion County,41.3261,-79.4459
+16335,STANDARD,Meadville,Crawford County,41.6338,-80.1488
+16340,STANDARD,Pittsfield,Warren County,41.8366,-79.4196
+16341,STANDARD,Pleasantville,Venango County,41.5867,-79.5685
+16342,STANDARD,Polk,Venango County,41.3583,-79.9346
+16343,PO BOX,Reno,Venango County,41.411,-79.7493
+16344,PO BOX,Rouseville,Venango County,41.4717,-79.6881
+16345,STANDARD,Russell,Warren County,41.9461,-79.1271
+16346,STANDARD,Seneca,Venango County,41.3744,-79.6759
+16347,STANDARD,Sheffield,Warren County,41.7005,-79.0348
+16350,STANDARD,Sugar Grove,Warren County,41.9475,-79.3186
+16351,STANDARD,Tidioute,Warren County,41.703,-79.3752
+16352,PO BOX,Tiona,Warren County,41.7434,-79.0528
+16353,STANDARD,Tionesta,Forest County,41.5116,-79.3663
+16354,STANDARD,Titusville,Crawford County,41.6382,-79.6855
+16360,STANDARD,Townville,Crawford County,41.6856,-79.8767
+16361,PO BOX,Tylersburg,Clarion County,41.3848,-79.3223
+16362,STANDARD,Utica,Venango County,41.4798,-79.9403
+16364,STANDARD,Venus,Venango County,41.3761,-79.5048
+16365,STANDARD,Warren,Warren County,41.8436,-79.1726
+16366,UNIQUE,Warren,Warren County,41.8439,-79.145
+16367,UNIQUE,Warren,Warren County,41.8439,-79.145
+16368,UNIQUE,Warren,Warren County,41.8117,-79.2643
+16369,UNIQUE,Warren,Warren County,41.8117,-79.2643
+16370,PO BOX,West Hickory,Forest County,41.5687,-79.4081
+16371,STANDARD,Youngsville,Warren County,41.8537,-79.3187
+16372,PO BOX,Clintonville,Venango County,41.2002,-79.8734
+16373,STANDARD,Emlenton,Venango County,41.2028,-79.747
+16374,STANDARD,Kennerdell,Venango County,41.2848,-79.7393
+16375,PO BOX,Lamartine,Clarion County,41.2226,-79.6339
+16388,UNIQUE,Meadville,Crawford County,41.6596,-80.1576
+16401,STANDARD,Albion,Erie County,41.8947,-80.3111
+16402,STANDARD,Bear Lake,Warren County,41.9701,-79.4614
+16403,STANDARD,Cambridge Springs,Crawford County,41.8034,-80.0594
+16404,STANDARD,Centerville,Crawford County,41.7243,-79.79
+16405,STANDARD,Columbus,Warren County,41.9382,-79.5731
+16406,STANDARD,Conneautville,Crawford County,41.7455,-80.3445
+16407,STANDARD,Corry,Erie County,41.9226,-79.6567
+16410,STANDARD,Cranesville,Erie County,41.9162,-80.3085
+16411,STANDARD,East Springfield,Erie County,41.9794,-80.4303
+16412,STANDARD,Edinboro,Erie County,41.8756,-80.1356
+16413,PO BOX,Elgin,Erie County,41.9031,-79.7437
+16415,STANDARD,Fairview,Erie County,42.0407,-80.2395
+16416,PO BOX,Garland,Warren County,41.8188,-79.4463
+16417,STANDARD,Girard,Erie County,41.9896,-80.3178
+16420,STANDARD,Grand Valley,Warren County,41.6963,-79.5473
+16421,STANDARD,Harborcreek,Erie County,42.1767,-79.9416
+16422,PO BOX,Harmonsburg,Crawford County,41.6609,-80.3178
+16423,STANDARD,Lake City,Erie County,42.0204,-80.3388
+16424,STANDARD,Linesville,Crawford County,41.6244,-80.4523
+16426,STANDARD,Mc Kean,Erie County,41.9776,-80.1371
+16427,PO BOX,Mill Village,Erie County,41.8773,-79.9692
+16428,STANDARD,North East,Erie County,42.2008,-79.8332
+16430,STANDARD,North Springfield,Erie County,41.9999,-80.4258
+16432,STANDARD,Riceville,Crawford County,41.7776,-79.8028
+16433,STANDARD,Saegertown,Crawford County,41.7268,-80.1479
+16434,STANDARD,Spartansburg,Crawford County,41.7936,-79.6849
+16435,STANDARD,Springboro,Crawford County,41.8113,-80.3753
+16436,STANDARD,Spring Creek,Warren County,41.92,-79.4482
+16438,STANDARD,Union City,Erie County,41.8939,-79.8455
+16440,STANDARD,Venango,Crawford County,41.764,-80.0982
+16441,STANDARD,Waterford,Erie County,41.9603,-79.9996
+16442,STANDARD,Wattsburg,Erie County,42.0391,-79.8363
+16443,STANDARD,West Springfield,Erie County,41.9465,-80.465
+16444,UNIQUE,Edinboro,Erie County,41.8707,-80.1218
+16475,UNIQUE,Albion,Erie County,41.8906,-80.3665
+16501,STANDARD,Erie,Erie County,42.126,-80.086
+16502,STANDARD,Erie,Erie County,42.1133,-80.0976
+16503,STANDARD,Erie,Erie County,42.1265,-80.064
+16504,STANDARD,Erie,Erie County,42.1108,-80.0521
+16505,STANDARD,Erie,Erie County,42.1109,-80.1534
+16506,STANDARD,Erie,Erie County,42.0738,-80.1484
+16507,STANDARD,Erie,Erie County,42.1316,-80.0864
+16508,STANDARD,Erie,Erie County,42.0976,-80.0935
+16509,STANDARD,Erie,Erie County,42.0763,-80.0668
+16510,STANDARD,Erie,Erie County,42.1087,-79.9535
+16511,STANDARD,Erie,Erie County,42.1553,-80.0177
+16512,PO BOX,Erie,Erie County,42.1292,-80.0851
+16514,PO BOX,Erie,Erie County,42.1827,-80.0649
+16515,STANDARD,Erie,Erie County,42.1827,-80.0649
+16522,UNIQUE,Erie,Erie County,42.1292,-80.0851
+16530,UNIQUE,Erie,Erie County,42.1292,-80.0851
+16531,UNIQUE,Erie,Erie County,42.1827,-80.0649
+16532,UNIQUE,Erie,Erie County,42.11,-80.02
+16533,UNIQUE,Erie,Erie County,42.11,-80.02
+16534,UNIQUE,Erie,Erie County,42.1292,-80.0851
+16538,UNIQUE,Erie,Erie County,42.1292,-80.0851
+16541,UNIQUE,Erie,Erie County,42.1292,-80.0851
+16544,UNIQUE,Erie,Erie County,42.1827,-80.0649
+16546,UNIQUE,Erie,Erie County,42.1827,-80.0649
+16550,UNIQUE,Erie,Erie County,42.1292,-80.0851
+16553,UNIQUE,Erie,Erie County,42.1292,-80.0851
+16554,UNIQUE,Erie,Erie County,42.11,-80.02
+16563,UNIQUE,Erie,Erie County,42.1192,-79.9865
+16565,STANDARD,Erie,Erie County,42.1827,-80.0649
+16601,STANDARD,Altoona,Blair County,40.5209,-78.4089
+16602,STANDARD,Altoona,Blair County,40.5052,-78.3905
+16603,PO BOX,Altoona,Blair County,40.5018,-78.41
+16611,STANDARD,Alexandria,Huntingdon County,40.5485,-78.0951
+16613,STANDARD,Ashville,Cambria County,40.5513,-78.5346
+16616,STANDARD,Beccaria,Clearfield County,40.7683,-78.4455
+16617,STANDARD,Bellwood,Blair County,40.6039,-78.3372
+16619,PO BOX,Blandburg,Cambria County,40.6847,-78.4137
+16620,PO BOX,Brisbin,Clearfield County,40.8387,-78.3526
+16621,STANDARD,Broad Top,Huntingdon County,40.2019,-78.1406
+16622,STANDARD,Calvin,Huntingdon County,40.3367,-78.0272
+16623,STANDARD,Cassville,Huntingdon County,40.294,-78.0272
+16624,PO BOX,Chest Springs,Cambria County,40.5702,-78.5991
+16625,STANDARD,Claysburg,Blair County,40.2821,-78.5083
+16627,STANDARD,Coalport,Clearfield County,40.7503,-78.5352
+16629,STANDARD,Coupon,Cambria County,40.5218,-78.5263
+16630,STANDARD,Cresson,Cambria County,40.4608,-78.5861
+16631,PO BOX,Curryville,Blair County,40.2759,-78.3383
+16633,PO BOX,Defiance,Bedford County,40.1601,-78.2346
+16634,PO BOX,Dudley,Huntingdon County,40.2054,-78.1814
+16635,STANDARD,Duncansville,Blair County,40.4262,-78.4383
+16636,STANDARD,Dysart,Cambria County,40.6088,-78.5271
+16637,STANDARD,East Freedom,Blair County,40.3282,-78.4475
+16638,STANDARD,Entriken,Huntingdon County,40.334,-78.1989
+16639,STANDARD,Fallentimber,Cambria County,40.6867,-78.4992
+16640,STANDARD,Flinton,Cambria County,40.6876,-78.5523
+16641,STANDARD,Gallitzin,Cambria County,40.4823,-78.5517
+16644,PO BOX,Glasgow,Cambria County,40.7178,-78.4637
+16645,STANDARD,Glen Hope,Clearfield County,40.7984,-78.4999
+16646,STANDARD,Hastings,Cambria County,40.6659,-78.7029
+16647,STANDARD,Hesston,Huntingdon County,40.4121,-78.1281
+16648,STANDARD,Hollidaysburg,Blair County,40.4387,-78.3686
+16650,STANDARD,Hopewell,Bedford County,40.1192,-78.3129
+16651,STANDARD,Houtzdale,Clearfield County,40.8305,-78.3618
+16652,STANDARD,Huntingdon,Huntingdon County,40.5023,-78.005
+16654,UNIQUE,Huntingdon,Huntingdon County,40.4848,-78.0103
+16655,STANDARD,Imler,Bedford County,40.2067,-78.5228
+16656,STANDARD,Irvona,Clearfield County,40.8017,-78.5602
+16657,STANDARD,James Creek,Huntingdon County,40.3424,-78.1726
+16659,STANDARD,Loysburg,Bedford County,40.1609,-78.375
+16660,PO BOX,Mc Connellstown,Huntingdon County,40.4547,-78.0835
+16661,STANDARD,Madera,Clearfield County,40.8271,-78.4275
+16662,STANDARD,Martinsburg,Blair County,40.2951,-78.3244
+16663,PO BOX,Morann,Clearfield County,40.7864,-78.367
+16664,STANDARD,New Enterprise,Bedford County,40.2,-78.4259
+16665,PO BOX,Newry,Blair County,40.3937,-78.4356
+16666,STANDARD,Osceola Mills,Clearfield County,40.8722,-78.2757
+16667,STANDARD,Osterburg,Bedford County,40.1695,-78.5203
+16668,STANDARD,Patton,Cambria County,40.623,-78.635
+16669,STANDARD,Petersburg,Huntingdon County,40.603,-77.9984
+16670,STANDARD,Queen,Bedford County,40.2592,-78.5075
+16671,PO BOX,Ramey,Clearfield County,40.8015,-78.3998
+16672,PO BOX,Riddlesburg,Bedford County,40.162,-78.2545
+16673,STANDARD,Roaring Spring,Blair County,40.3277,-78.3928
+16674,STANDARD,Robertsdale,Huntingdon County,40.1787,-78.1117
+16675,PO BOX,Saint Boniface,Cambria County,40.6712,-78.6755
+16677,PO BOX,Sandy Ridge,Centre County,40.8136,-78.239
+16678,STANDARD,Saxton,Bedford County,40.2233,-78.2471
+16679,STANDARD,Six Mile Run,Bedford County,40.1608,-78.1937
+16680,STANDARD,Smithmill,Clearfield County,40.7586,-78.3989
+16681,PO BOX,Smokerun,Clearfield County,40.8016,-78.4273
+16682,STANDARD,Sproul,Blair County,40.2711,-78.4588
+16683,STANDARD,Spruce Creek,Huntingdon County,40.6218,-78.1361
+16684,PO BOX,Tipton,Blair County,40.6367,-78.3036
+16685,STANDARD,Todd,Huntingdon County,40.271,-78.0772
+16686,STANDARD,Tyrone,Blair County,40.6619,-78.2419
+16689,STANDARD,Waterfall,Fulton County,40.1276,-78.0628
+16691,STANDARD,Wells Tannery,Fulton County,40.101,-78.1403
+16692,STANDARD,Westover,Clearfield County,40.7615,-78.7355
+16693,STANDARD,Williamsburg,Blair County,40.4025,-78.2558
+16694,PO BOX,Wood,Huntingdon County,40.166,-78.1381
+16695,STANDARD,Woodbury,Bedford County,40.2185,-78.3666
+16698,UNIQUE,Houtzdale,Clearfield County,40.8251,-78.3511
+16699,UNIQUE,Cresson,Cambria County,40.4845,-78.7022
+16701,STANDARD,Bradford,McKean County,41.9547,-78.654
+16720,STANDARD,Austin,Potter County,41.6296,-78.0908
+16724,PO BOX,Crosby,McKean County,41.7451,-78.3903
+16725,PO BOX,Custer City,McKean County,41.9059,-78.6517
+16726,STANDARD,Cyclone,McKean County,41.8186,-78.5957
+16727,STANDARD,Derrick City,McKean County,41.9726,-78.5626
+16728,STANDARD,De Young,Elk County,41.5748,-78.9114
+16729,STANDARD,Duke Center,McKean County,41.954,-78.4923
+16730,PO BOX,East Smethport,McKean County,41.8087,-78.4195
+16731,STANDARD,Eldred,McKean County,41.9489,-78.3884
+16732,STANDARD,Gifford,McKean County,41.8581,-78.5964
+16733,PO BOX,Hazel Hurst,McKean County,41.7059,-78.5825
+16734,PO BOX,James City,Elk County,41.6192,-78.8394
+16735,STANDARD,Kane,McKean County,41.6619,-78.7978
+16738,STANDARD,Lewis Run,McKean County,41.8211,-78.6805
+16740,STANDARD,Mount Jewett,McKean County,41.7247,-78.6446
+16743,STANDARD,Port Allegany,McKean County,41.8169,-78.2799
+16744,STANDARD,Rew,McKean County,41.9015,-78.5392
+16745,STANDARD,Rixford,McKean County,41.9262,-78.4942
+16746,STANDARD,Roulette,Potter County,41.7738,-78.1538
+16748,STANDARD,Shinglehouse,Potter County,41.9572,-78.1906
+16749,STANDARD,Smethport,McKean County,41.8021,-78.4702
+16750,STANDARD,Turtlepoint,McKean County,41.8847,-78.3308
+16801,STANDARD,State College,Centre County,40.7925,-77.8523
+16802,STANDARD,University Park,Centre County,40.7997,-77.8623
+16803,STANDARD,State College,Centre County,40.8082,-77.8926
+16804,PO BOX,State College,Centre County,40.7934,-77.86
+16805,PO BOX,State College,Centre County,40.7934,-77.86
+16820,STANDARD,Aaronsburg,Centre County,40.8987,-77.4562
+16821,STANDARD,Allport,Clearfield County,40.967,-78.2014
+16822,STANDARD,Beech Creek,Clinton County,41.0845,-77.5851
+16823,STANDARD,Bellefonte,Centre County,40.8978,-77.7732
+16825,PO BOX,Bigler,Clearfield County,40.9848,-78.3064
+16826,PO BOX,Blanchard,Centre County,41.0642,-77.5978
+16827,STANDARD,Boalsburg,Centre County,40.7793,-77.7822
+16828,STANDARD,Centre Hall,Centre County,40.8254,-77.6742
+16829,STANDARD,Clarence,Centre County,41.0585,-77.9312
+16830,STANDARD,Clearfield,Clearfield County,41.021,-78.4435
+16832,STANDARD,Coburn,Centre County,40.8383,-77.4509
+16833,STANDARD,Curwensville,Clearfield County,40.966,-78.5272
+16834,PO BOX,Drifting,Clearfield County,41.0242,-78.1083
+16835,PO BOX,Fleming,Centre County,40.9046,-77.8752
+16836,STANDARD,Frenchville,Clearfield County,41.1038,-78.2345
+16837,STANDARD,Glen Richey,Clearfield County,40.9458,-78.475
+16838,STANDARD,Grampian,Clearfield County,40.9818,-78.5949
+16839,STANDARD,Grassflat,Clearfield County,41.0036,-78.1104
+16840,STANDARD,Hawk Run,Clearfield County,40.923,-78.2037
+16841,STANDARD,Howard,Centre County,41.0203,-77.6702
+16843,PO BOX,Hyde,Clearfield County,41.003,-78.4642
+16844,STANDARD,Julian,Centre County,40.8917,-77.9332
+16845,STANDARD,Karthaus,Clearfield County,41.1136,-78.0875
+16847,PO BOX,Kylertown,Clearfield County,40.9934,-78.1672
+16848,PO BOX,Lamar,Clinton County,41.0162,-77.5311
+16849,PO BOX,Lanse,Clearfield County,40.9605,-78.1144
+16850,STANDARD,Lecontes Mills,Clearfield County,41.0831,-78.2833
+16851,PO BOX,Lemont,Centre County,40.8082,-77.8125
+16852,STANDARD,Madisonburg,Centre County,40.9334,-77.495
+16853,PO BOX,Milesburg,Centre County,40.9417,-77.785
+16854,STANDARD,Millheim,Centre County,40.8935,-77.4733
+16855,PO BOX,Mineral Springs,Clearfield County,40.9981,-78.3636
+16856,PO BOX,Mingoville,Centre County,40.9299,-77.6389
+16858,STANDARD,Morrisdale,Clearfield County,41.0001,-78.2357
+16859,STANDARD,Moshannon,Centre County,41.0342,-78.0095
+16860,STANDARD,Munson,Clearfield County,40.9468,-78.1718
+16861,STANDARD,New Millport,Clearfield County,40.8652,-78.5237
+16863,STANDARD,Olanta,Clearfield County,40.9056,-78.5001
+16864,STANDARD,Orviston,Centre County,40.9722,-77.7602
+16865,STANDARD,Pennsylvania Furnace,Centre County,40.71,-77.996
+16866,STANDARD,Philipsburg,Centre County,40.8863,-78.219
+16868,PO BOX,Pine Grove Mills,Centre County,40.7337,-77.8856
+16870,STANDARD,Port Matilda,Centre County,40.8018,-78.0788
+16871,STANDARD,Pottersdale,Clearfield County,41.1868,-78.0341
+16872,STANDARD,Rebersburg,Centre County,40.9549,-77.4053
+16873,PO BOX,Shawville,Clearfield County,41.0692,-78.3581
+16874,STANDARD,Snow Shoe,Centre County,41.0376,-77.9523
+16875,STANDARD,Spring Mills,Centre County,40.8578,-77.574
+16876,PO BOX,Wallaceton,Clearfield County,40.9616,-78.2926
+16877,STANDARD,Warriors Mark,Huntingdon County,40.7414,-78.0775
+16878,STANDARD,West Decatur,Clearfield County,40.9493,-78.3129
+16879,STANDARD,Winburne,Clearfield County,40.9696,-78.1508
+16881,STANDARD,Woodland,Clearfield County,41.0098,-78.3214
+16882,STANDARD,Woodward,Centre County,40.9116,-77.3483
+16901,STANDARD,Wellsboro,Tioga County,41.7373,-77.308
+16910,STANDARD,Alba,Bradford County,41.7051,-76.8283
+16911,PO BOX,Arnot,Tioga County,41.6626,-77.123
+16912,STANDARD,Blossburg,Tioga County,41.6698,-77.0797
+16914,STANDARD,Columbia Cross Roads,Bradford County,41.8638,-76.7825
+16915,STANDARD,Coudersport,Potter County,41.7762,-77.9567
+16917,STANDARD,Covington,Tioga County,41.7448,-77.0772
+16918,STANDARD,Cowanesque,Tioga County,41.93,-77.49
+16920,STANDARD,Elkland,Tioga County,41.9882,-77.3134
+16921,STANDARD,Gaines,Tioga County,41.7471,-77.568
+16922,STANDARD,Galeton,Potter County,41.723,-77.6548
+16923,STANDARD,Genesee,Potter County,41.9401,-77.8725
+16925,STANDARD,Gillett,Bradford County,41.9568,-76.7713
+16926,STANDARD,Granville Summit,Bradford County,41.6973,-76.7218
+16927,STANDARD,Harrison Valley,Potter County,41.9587,-77.6587
+16928,STANDARD,Knoxville,Tioga County,41.9596,-77.4357
+16929,STANDARD,Lawrenceville,Tioga County,41.9783,-77.1136
+16930,STANDARD,Liberty,Tioga County,41.5656,-77.1195
+16932,STANDARD,Mainesburg,Tioga County,41.784,-76.9983
+16933,STANDARD,Mansfield,Tioga County,41.8123,-77.0716
+16935,STANDARD,Middlebury Center,Tioga County,41.8664,-77.3128
+16936,STANDARD,Millerton,Tioga County,41.9625,-76.9748
+16937,STANDARD,Mills,Potter County,41.9656,-77.7111
+16938,STANDARD,Morris,Tioga County,41.5475,-77.292
+16939,PO BOX,Morris Run,Tioga County,41.6775,-77.0152
+16940,PO BOX,Nelson,Tioga County,41.9787,-77.2419
+16941,STANDARD,Genesee,Potter County,41.9883,-77.758
+16942,STANDARD,Osceola,Tioga County,41.9848,-77.354
+16943,STANDARD,Sabinsville,Tioga County,41.8408,-77.6155
+16945,PO BOX,Sylvania,Bradford County,41.8051,-76.8569
+16946,STANDARD,Tioga,Tioga County,41.9125,-77.1393
+16947,STANDARD,Troy,Bradford County,41.7781,-76.7711
+16948,STANDARD,Ulysses,Potter County,41.8459,-77.7126
+16950,STANDARD,Westfield,Tioga County,41.9193,-77.523
+17001,PO BOX,Camp Hill,Cumberland County,40.216,-76.925
+17002,STANDARD,Allensville,Mifflin County,40.5075,-77.8392
+17003,STANDARD,Annville,Lebanon County,40.3456,-76.5447
+17004,STANDARD,Belleville,Mifflin County,40.6016,-77.7358
+17005,PO BOX,Berrysburg,Dauphin County,40.601,-76.8117
+17006,STANDARD,Blain,Perry County,40.3293,-77.5117
+17007,STANDARD,Boiling Springs,Cumberland County,40.1449,-77.1195
+17008,PO BOX,Bowmansdale,Cumberland County,40.23,-77.02
+17009,STANDARD,Burnham,Mifflin County,40.6361,-77.5625
+17010,PO BOX,Campbelltown,Lebanon County,40.2776,-76.5852
+17011,STANDARD,Camp Hill,Cumberland County,40.2352,-76.9291
+17012,UNIQUE,Camp Hill,Cumberland County,40.2398,-76.92
+17013,STANDARD,Carlisle,Cumberland County,40.2417,-77.1983
+17014,STANDARD,Cocolamus,Juniata County,40.6479,-77.2125
+17015,STANDARD,Carlisle,Cumberland County,40.1772,-77.2312
+17016,PO BOX,Cornwall,Lebanon County,40.2755,-76.4053
+17017,STANDARD,Dalmatia,Northumberland County,40.6483,-76.8797
+17018,STANDARD,Dauphin,Dauphin County,40.3846,-76.9283
+17019,STANDARD,Dillsburg,York County,40.0964,-77.0339
+17020,STANDARD,Duncannon,Perry County,40.4087,-77.0473
+17021,STANDARD,East Waterford,Juniata County,40.3542,-77.6528
+17022,STANDARD,Elizabethtown,Lancaster County,40.1553,-76.6025
+17023,STANDARD,Elizabethville,Dauphin County,40.555,-76.8355
+17024,STANDARD,Elliottsburg,Perry County,40.4096,-77.3121
+17025,STANDARD,Enola,Cumberland County,40.2922,-76.9432
+17026,STANDARD,Fredericksburg,Lebanon County,40.4524,-76.4267
+17027,PO BOX,Grantham,Cumberland County,40.158,-76.9964
+17028,STANDARD,Grantville,Dauphin County,40.3606,-76.6713
+17029,STANDARD,Granville,Mifflin County,40.5537,-77.6255
+17030,STANDARD,Gratz,Dauphin County,40.6082,-76.7375
+17032,STANDARD,Halifax,Dauphin County,40.476,-76.894
+17033,STANDARD,Hershey,Dauphin County,40.2638,-76.6545
+17034,STANDARD,Highspire,Dauphin County,40.2083,-76.7853
+17035,STANDARD,Honey Grove,Juniata County,40.4309,-77.5761
+17036,STANDARD,Hummelstown,Dauphin County,40.2782,-76.7094
+17037,STANDARD,Ickesburg,Perry County,40.4363,-77.397
+17038,STANDARD,Jonestown,Lebanon County,40.4361,-76.5038
+17039,PO BOX,Kleinfeltersville,Lebanon County,40.3005,-76.2584
+17040,STANDARD,Landisburg,Perry County,40.3326,-77.3191
+17041,PO BOX,Lawn,Lebanon County,40.2236,-76.538
+17042,STANDARD,Lebanon,Lebanon County,40.3316,-76.3976
+17043,STANDARD,Lemoyne,Cumberland County,40.2469,-76.9001
+17044,STANDARD,Lewistown,Mifflin County,40.5994,-77.5756
+17045,STANDARD,Liverpool,Perry County,40.5753,-77.0083
+17046,STANDARD,Lebanon,Lebanon County,40.3812,-76.4368
+17047,STANDARD,Loysville,Perry County,40.3658,-77.4138
+17048,STANDARD,Lykens,Dauphin County,40.5909,-76.7074
+17049,STANDARD,Mc Alisterville,Juniata County,40.6509,-77.2758
+17050,STANDARD,Mechanicsburg,Cumberland County,40.2122,-77.0265
+17051,STANDARD,Mc Veytown,Mifflin County,40.4737,-77.7534
+17052,STANDARD,Mapleton Depot,Huntingdon County,40.3834,-77.9778
+17053,STANDARD,Marysville,Perry County,40.3351,-76.9722
+17054,PO BOX,Mattawana,Mifflin County,40.496,-77.7237
+17055,STANDARD,Mechanicsburg,Cumberland County,40.179,-77.0036
+17056,PO BOX,Mexico,Juniata County,40.5373,-77.3543
+17057,STANDARD,Middletown,Dauphin County,40.2041,-76.7331
+17058,STANDARD,Mifflin,Juniata County,40.5695,-77.4028
+17059,STANDARD,Mifflintown,Juniata County,40.5727,-77.3761
+17060,STANDARD,Mill Creek,Huntingdon County,40.4679,-77.8967
+17061,STANDARD,Millersburg,Dauphin County,40.5587,-76.9305
+17062,STANDARD,Millerstown,Perry County,40.5505,-77.1298
+17063,STANDARD,Milroy,Mifflin County,40.7203,-77.5567
+17064,PO BOX,Mount Gretna,Lebanon County,40.2476,-76.4711
+17065,STANDARD,Mount Holly Springs,Cumberland County,40.1115,-77.1902
+17066,STANDARD,Mount Union,Huntingdon County,40.3901,-77.8637
+17067,STANDARD,Myerstown,Lebanon County,40.3789,-76.3143
+17068,STANDARD,New Bloomfield,Perry County,40.4193,-77.1938
+17069,PO BOX,New Buffalo,Perry County,40.4543,-76.9697
+17070,STANDARD,New Cumberland,Cumberland County,40.2151,-76.8689
+17071,PO BOX,New Germantown,Perry County,40.309,-77.5697
+17072,PO BOX,New Kingstown,Cumberland County,40.2306,-77.0794
+17073,STANDARD,Newmanstown,Lebanon County,40.3495,-76.2133
+17074,STANDARD,Newport,Perry County,40.4827,-77.1659
+17075,PO BOX,Newton Hamilton,Mifflin County,40.3931,-77.8316
+17076,STANDARD,Oakland Mills,Juniata County,40.6147,-77.3192
+17077,PO BOX,Ono,Lebanon County,40.4029,-76.5347
+17078,STANDARD,Palmyra,Lebanon County,40.3011,-76.5886
+17080,PO BOX,Pillow,Dauphin County,40.6392,-76.8029
+17081,PO BOX,Plainfield,Cumberland County,40.203,-77.2848
+17082,STANDARD,Port Royal,Juniata County,40.5107,-77.431
+17083,PO BOX,Quentin,Lebanon County,40.2796,-76.4397
+17084,STANDARD,Reedsville,Mifflin County,40.6722,-77.6116
+17085,PO BOX,Rexmont,Lebanon County,40.2771,-76.3857
+17086,STANDARD,Richfield,Juniata County,40.6884,-77.1223
+17087,STANDARD,Richland,Lebanon County,40.3806,-76.2654
+17088,PO BOX,Schaefferstown,Lebanon County,40.2984,-76.2944
+17089,UNIQUE,Camp Hill,Cumberland County,40.2697,-76.936
+17090,STANDARD,Shermans Dale,Perry County,40.3299,-77.1809
+17091,UNIQUE,Lebanon,Lebanon County,40.23,-76.92
+17093,PO BOX,Summerdale,Cumberland County,40.3078,-76.9312
+17094,STANDARD,Thompsontown,Juniata County,40.5908,-77.2076
+17097,PO BOX,Wiconisco,Dauphin County,40.5734,-76.6914
+17098,STANDARD,Williamstown,Dauphin County,40.5808,-76.6223
+17099,STANDARD,Yeagertown,Mifflin County,40.6431,-77.5805
+17101,STANDARD,Harrisburg,Dauphin County,40.2618,-76.8831
+17102,STANDARD,Harrisburg,Dauphin County,40.2728,-76.891
+17103,STANDARD,Harrisburg,Dauphin County,40.2724,-76.861
+17104,STANDARD,Harrisburg,Dauphin County,40.2597,-76.8594
+17105,PO BOX,Harrisburg,Dauphin County,40.2785,-76.8752
+17106,PO BOX,Harrisburg,Dauphin County,40.2927,-76.8501
+17107,UNIQUE,Harrisburg,Dauphin County,40.297,-76.8764
+17108,PO BOX,Harrisburg,Dauphin County,40.3086,-76.8017
+17109,STANDARD,Harrisburg,Dauphin County,40.291,-76.8203
+17110,STANDARD,Harrisburg,Dauphin County,40.303,-76.8862
+17111,STANDARD,Harrisburg,Dauphin County,40.2721,-76.8017
+17112,STANDARD,Harrisburg,Dauphin County,40.3352,-76.7914
+17113,STANDARD,Harrisburg,Dauphin County,40.239,-76.8416
+17120,UNIQUE,Harrisburg,Dauphin County,40.2657,-76.8827
+17121,UNIQUE,Harrisburg,Dauphin County,40.2944,-76.8938
+17122,UNIQUE,Harrisburg,Dauphin County,40.2498,-76.8712
+17123,UNIQUE,Harrisburg,Dauphin County,40.2675,-76.8837
+17124,UNIQUE,Harrisburg,Dauphin County,40.2675,-76.886
+17125,UNIQUE,Harrisburg,Dauphin County,40.2662,-76.8829
+17126,UNIQUE,Harrisburg,Dauphin County,40.2618,-76.88
+17127,UNIQUE,Harrisburg,Dauphin County,40.2615,-76.8809
+17128,UNIQUE,Harrisburg,Dauphin County,40.2737,-76.8844
+17129,STANDARD,Harrisburg,Dauphin County,40.2615,-76.8809
+17130,UNIQUE,Harrisburg,Dauphin County,40.2702,-76.8829
+17140,UNIQUE,Harrisburg,Dauphin County,40.3086,-76.8464
+17177,UNIQUE,Harrisburg,Dauphin County,40.299,-76.8472
+17201,STANDARD,Chambersburg,Franklin County,39.9313,-77.6579
+17202,STANDARD,Chambersburg,Franklin County,39.9072,-77.636
+17210,PO BOX,Amberson,Franklin County,40.1704,-77.6772
+17211,STANDARD,Artemas,Bedford County,39.7575,-78.4031
+17212,STANDARD,Big Cove Tannery,Fulton County,39.8127,-78.0645
+17213,STANDARD,Blairs Mills,Huntingdon County,40.2548,-77.7695
+17214,STANDARD,Blue Ridge Summit,Franklin County,39.7399,-77.4707
+17215,STANDARD,Burnt Cabins,Fulton County,40.0753,-77.9017
+17217,STANDARD,Concord,Franklin County,40.2252,-77.725
+17219,STANDARD,Doylesburg,Franklin County,40.2184,-77.6797
+17220,STANDARD,Dry Run,Franklin County,40.1781,-77.7353
+17221,STANDARD,Fannettsburg,Franklin County,40.0717,-77.821
+17222,STANDARD,Fayetteville,Franklin County,39.9065,-77.531
+17223,STANDARD,Fort Littleton,Fulton County,40.078,-77.9532
+17224,STANDARD,Fort Loudon,Franklin County,39.9547,-77.8984
+17225,STANDARD,Greencastle,Franklin County,39.7818,-77.747
+17228,STANDARD,Harrisonville,Fulton County,39.9761,-78.0841
+17229,STANDARD,Hustontown,Fulton County,40.0441,-78.0148
+17231,PO BOX,Lemasters,Franklin County,39.8594,-77.8579
+17232,STANDARD,Lurgan,Franklin County,40.1055,-77.6405
+17233,STANDARD,Mc Connellsburg,Fulton County,39.9507,-77.9895
+17235,PO BOX,Marion,Franklin County,39.8587,-77.6981
+17236,STANDARD,Mercersburg,Franklin County,39.8195,-77.9073
+17237,STANDARD,Mont Alto,Franklin County,39.8417,-77.5537
+17238,STANDARD,Needmore,Fulton County,39.8713,-78.1439
+17239,STANDARD,Neelyton,Huntingdon County,40.1371,-77.858
+17240,STANDARD,Newburg,Cumberland County,40.1333,-77.5669
+17241,STANDARD,Newville,Cumberland County,40.1855,-77.4114
+17243,STANDARD,Orbisonia,Huntingdon County,40.2389,-77.9069
+17244,STANDARD,Orrstown,Franklin County,40.0731,-77.6398
+17246,STANDARD,Pleasant Hall,Franklin County,40.0531,-77.6539
+17247,PO BOX,Quincy,Franklin County,39.7995,-77.5811
+17249,PO BOX,Rockhill Furnace,Huntingdon County,40.2407,-77.8992
+17250,PO BOX,Rouzerville,Franklin County,39.7364,-77.5247
+17251,PO BOX,Roxbury,Franklin County,40.1104,-77.6619
+17252,STANDARD,Saint Thomas,Franklin County,39.9241,-77.7908
+17253,PO BOX,Saltillo,Huntingdon County,40.2133,-78.0069
+17254,PO BOX,Scotland,Franklin County,39.9696,-77.5848
+17255,STANDARD,Shade Gap,Huntingdon County,40.173,-77.868
+17256,PO BOX,Shady Grove,Franklin County,39.7834,-77.6749
+17257,STANDARD,Shippensburg,Cumberland County,40.0514,-77.5195
+17260,STANDARD,Shirleysburg,Huntingdon County,40.2979,-77.8742
+17261,PO BOX,South Mountain,Franklin County,39.8465,-77.4878
+17262,STANDARD,Spring Run,Franklin County,40.1734,-77.7092
+17263,PO BOX,State Line,Franklin County,39.7248,-77.7186
+17264,STANDARD,Three Springs,Huntingdon County,40.1834,-77.9941
+17265,STANDARD,Upperstrasburg,Franklin County,40.0345,-77.7863
+17266,STANDARD,Walnut Bottom,Cumberland County,40.086,-77.409
+17267,STANDARD,Warfordsburg,Fulton County,39.7698,-78.1986
+17268,STANDARD,Waynesboro,Franklin County,39.7635,-77.5674
+17270,PO BOX,Williamson,Franklin County,39.85,-77.8
+17271,STANDARD,Willow Hill,Franklin County,40.1137,-77.7969
+17272,PO BOX,Zullinger,Franklin County,39.7714,-77.627
+17301,STANDARD,Abbottstown,Adams County,39.8881,-76.9931
+17302,STANDARD,Airville,York County,39.821,-76.4012
+17303,PO BOX,Arendtsville,Adams County,39.9236,-77.3001
+17304,STANDARD,Aspers,Adams County,39.9765,-77.2287
+17306,PO BOX,Bendersville,Adams County,39.9792,-77.2496
+17307,STANDARD,Biglerville,Adams County,39.9281,-77.2885
+17309,STANDARD,Brogue,York County,39.8608,-76.4673
+17310,PO BOX,Cashtown,Adams County,39.8906,-77.3566
+17311,PO BOX,Codorus,York County,39.8718,-76.7599
+17312,PO BOX,Craley,York County,39.9467,-76.5066
+17313,STANDARD,Dallastown,York County,39.9124,-76.6535
+17314,STANDARD,Delta,York County,39.7518,-76.3441
+17315,STANDARD,Dover,York County,40.0062,-76.8555
+17316,STANDARD,East Berlin,Adams County,39.9645,-77.0073
+17317,PO BOX,East Prospect,York County,39.9701,-76.5217
+17318,PO BOX,Emigsville,York County,40.0215,-76.7266
+17319,STANDARD,Etters,York County,40.1545,-76.8019
+17320,STANDARD,Fairfield,Adams County,39.7808,-77.3619
+17321,STANDARD,Fawn Grove,York County,39.751,-76.4392
+17322,STANDARD,Felton,York County,39.836,-76.5937
+17323,PO BOX,Franklintown,York County,40.075,-77.0279
+17324,STANDARD,Gardners,Cumberland County,40.0428,-77.1877
+17325,STANDARD,Gettysburg,Adams County,39.832,-77.2223
+17326,UNIQUE,Gettysburg,Adams County,39.83,-77.23
+17327,STANDARD,Glen Rock,York County,39.7813,-76.7477
+17329,STANDARD,Glenville,York County,39.757,-76.8153
+17331,STANDARD,Hanover,York County,39.7943,-76.9812
+17332,UNIQUE,Hanover,York County,39.8007,-76.983
+17333,UNIQUE,Hanover,York County,39.8007,-76.983
+17334,UNIQUE,Hanover,York County,39.805,-76.9736
+17335,UNIQUE,Hanover,York County,39.8084,-76.967
+17337,PO BOX,Idaville,Adams County,40.0157,-77.2001
+17339,STANDARD,Lewisberry,York County,40.1463,-76.87
+17340,STANDARD,Littlestown,Adams County,39.7495,-77.1003
+17342,PO BOX,Loganville,York County,39.8536,-76.708
+17343,PO BOX,Mc Knightstown,Adams County,39.8724,-77.329
+17344,STANDARD,Mc Sherrystown,Adams County,39.8081,-77.0182
+17345,STANDARD,Manchester,York County,40.0695,-76.7332
+17347,STANDARD,Mount Wolf,York County,40.0711,-76.6966
+17349,STANDARD,New Freedom,York County,39.7423,-76.6841
+17350,STANDARD,New Oxford,Adams County,39.8775,-77.0643
+17352,STANDARD,New Park,York County,39.76,-76.5042
+17353,STANDARD,Orrtanna,Adams County,39.881,-77.3806
+17354,STANDARD,Porters Sideling,York County,39.8246,-76.8993
+17355,PO BOX,Railroad,York County,39.7573,-76.6994
+17356,STANDARD,Red Lion,York County,39.9026,-76.6081
+17358,PO BOX,Rossville,York County,40.0638,-76.9146
+17360,STANDARD,Seven Valleys,York County,39.8556,-76.7383
+17361,STANDARD,Shrewsbury,York County,39.7601,-76.6748
+17362,STANDARD,Spring Grove,York County,39.8572,-76.8774
+17363,STANDARD,Stewartstown,York County,39.772,-76.597
+17364,STANDARD,Thomasville,York County,39.9346,-76.8822
+17365,STANDARD,Wellsville,York County,40.0557,-76.9443
+17366,STANDARD,Windsor,York County,39.9233,-76.5591
+17368,STANDARD,Wrightsville,York County,39.9966,-76.527
+17370,STANDARD,York Haven,York County,40.1222,-76.7737
+17371,PO BOX,York New Salem,York County,39.9006,-76.7896
+17372,STANDARD,York Springs,Adams County,40.0084,-77.1061
+17375,UNIQUE,Peach Glen,Adams County,39.8948,-77.2135
+17401,STANDARD,York,York County,39.9635,-76.7269
+17402,STANDARD,York,York County,39.959,-76.6592
+17403,STANDARD,York,York County,39.9494,-76.713
+17404,STANDARD,York,York County,40.0023,-76.7712
+17405,PO BOX,York,York County,40.0086,-76.5972
+17406,STANDARD,York,York County,40.0046,-76.5947
+17407,STANDARD,York,York County,39.8833,-76.712
+17408,STANDARD,York,York County,39.9492,-76.8018
+17415,UNIQUE,York,York County,39.96,-76.73
+17501,STANDARD,Akron,Lancaster County,40.1573,-76.2042
+17502,STANDARD,Bainbridge,Lancaster County,40.1086,-76.6726
+17503,PO BOX,Bart,Lancaster County,39.9397,-76.1149
+17504,PO BOX,Bausman,Lancaster County,40.024,-76.3281
+17505,STANDARD,Bird In Hand,Lancaster County,40.0561,-76.183
+17506,PO BOX,Blue Ball,Lancaster County,40.1173,-76.0524
+17507,PO BOX,Bowmansville,Lancaster County,40.1966,-76.016
+17508,PO BOX,Brownstown,Lancaster County,40.124,-76.2176
+17509,STANDARD,Christiana,Lancaster County,39.904,-76.0401
+17512,STANDARD,Columbia,Lancaster County,40.0391,-76.4862
+17516,STANDARD,Conestoga,Lancaster County,39.9403,-76.3575
+17517,STANDARD,Denver,Lancaster County,40.2297,-76.1157
+17518,STANDARD,Drumore,Lancaster County,39.8183,-76.2499
+17519,STANDARD,East Earl,Lancaster County,40.1395,-76.0276
+17520,STANDARD,East Petersburg,Lancaster County,40.1008,-76.3512
+17521,PO BOX,Elm,Lancaster County,40.2044,-76.3464
+17522,STANDARD,Ephrata,Lancaster County,40.1756,-76.1821
+17527,STANDARD,Gap,Lancaster County,40.002,-75.9978
+17528,PO BOX,Goodville,Lancaster County,40.1257,-76.0033
+17529,STANDARD,Gordonville,Lancaster County,40.0353,-76.1106
+17532,STANDARD,Holtwood,Lancaster County,39.8631,-76.3008
+17533,PO BOX,Hopeland,Lancaster County,40.2339,-76.2607
+17534,PO BOX,Intercourse,Lancaster County,40.0367,-76.1069
+17535,STANDARD,Kinzers,Lancaster County,40.0053,-76.0493
+17536,STANDARD,Kirkwood,Lancaster County,39.8257,-76.0933
+17537,PO BOX,Lampeter,Lancaster County,39.9885,-76.2387
+17538,STANDARD,Landisville,Lancaster County,40.0892,-76.4156
+17540,STANDARD,Leola,Lancaster County,40.0964,-76.1921
+17543,STANDARD,Lititz,Lancaster County,40.1846,-76.3015
+17545,STANDARD,Manheim,Lancaster County,40.1702,-76.4168
+17547,STANDARD,Marietta,Lancaster County,40.0664,-76.5645
+17549,PO BOX,Martindale,Lancaster County,40.1545,-76.0876
+17550,PO BOX,Maytown,Lancaster County,40.0754,-76.5822
+17551,STANDARD,Millersville,Lancaster County,39.9982,-76.3566
+17552,STANDARD,Mount Joy,Lancaster County,40.1083,-76.5103
+17554,STANDARD,Mountville,Lancaster County,40.0427,-76.4277
+17555,STANDARD,Narvon,Lancaster County,40.1252,-75.9756
+17557,STANDARD,New Holland,Lancaster County,40.1005,-76.0801
+17560,STANDARD,New Providence,Lancaster County,39.9098,-76.2243
+17562,STANDARD,Paradise,Lancaster County,39.9852,-76.1081
+17563,STANDARD,Peach Bottom,Lancaster County,39.7705,-76.1791
+17564,PO BOX,Penryn,Lancaster County,40.0185,-76.2976
+17565,STANDARD,Pequea,Lancaster County,39.9058,-76.3209
+17566,STANDARD,Quarryville,Lancaster County,39.8949,-76.1465
+17567,PO BOX,Reamstown,Lancaster County,40.2099,-76.1164
+17568,PO BOX,Refton,Lancaster County,39.9469,-76.2322
+17569,STANDARD,Reinholds,Lancaster County,40.2688,-76.1013
+17570,PO BOX,Rheems,Lancaster County,40.1301,-76.5705
+17572,STANDARD,Ronks,Lancaster County,40.0208,-76.1661
+17573,UNIQUE,Lancaster,Lancaster County,40.0262,-76.1686
+17575,PO BOX,Silver Spring,Lancaster County,40.0647,-76.4343
+17576,STANDARD,Smoketown,Lancaster County,40.0376,-76.1969
+17578,STANDARD,Stevens,Lancaster County,40.2194,-76.1626
+17579,STANDARD,Strasburg,Lancaster County,39.9701,-76.1848
+17580,PO BOX,Talmage,Lancaster County,40.1168,-76.2131
+17581,STANDARD,Terre Hill,Lancaster County,40.1585,-76.0511
+17582,STANDARD,Washington Boro,Lancaster County,39.9881,-76.4402
+17583,PO BOX,West Willow,Lancaster County,39.9723,-76.2873
+17584,STANDARD,Willow Street,Lancaster County,39.967,-76.2752
+17585,PO BOX,Witmer,Lancaster County,40.0484,-76.2114
+17601,STANDARD,Lancaster,Lancaster County,40.0766,-76.3107
+17602,STANDARD,Lancaster,Lancaster County,40.0335,-76.2844
+17603,STANDARD,Lancaster,Lancaster County,40.0091,-76.3671
+17604,PO BOX,Lancaster,Lancaster County,40.0651,-76.3356
+17605,PO BOX,Lancaster,Lancaster County,40.0185,-76.2976
+17606,PO BOX,Lancaster,Lancaster County,40.1102,-76.3054
+17607,PO BOX,Lancaster,Lancaster County,40.0185,-76.2976
+17608,PO BOX,Lancaster,Lancaster County,40.0185,-76.2976
+17611,STANDARD,Lancaster,Lancaster County,40.0379,-76.3055
+17622,UNIQUE,Lancaster,Lancaster County,40.0418,-76.3012
+17699,UNIQUE,Lancaster,Lancaster County,40.0185,-76.2976
+17701,STANDARD,Williamsport,Lycoming County,41.2412,-77.0011
+17702,STANDARD,Williamsport,Lycoming County,41.1943,-77.0547
+17703,PO BOX,Williamsport,Lycoming County,41.2412,-77.0011
+17705,UNIQUE,Williamsport,Lycoming County,41.3327,-77.0236
+17720,PO BOX,Antes Fort,Lycoming County,41.1865,-77.2184
+17721,PO BOX,Avis,Clinton County,41.186,-77.3162
+17723,STANDARD,Cammal,Lycoming County,41.432,-77.4562
+17724,STANDARD,Canton,Bradford County,41.6538,-76.8582
+17726,PO BOX,Castanea,Clinton County,41.1227,-77.4317
+17727,STANDARD,Cedar Run,Lycoming County,41.5299,-77.4917
+17728,STANDARD,Cogan Station,Lycoming County,41.3354,-77.0604
+17729,STANDARD,Cross Fork,Potter County,41.4737,-77.8095
+17730,PO BOX,Dewart,Northumberland County,41.1092,-76.8766
+17731,PO BOX,Eagles Mere,Sullivan County,41.4109,-76.5819
+17735,PO BOX,Grover,Bradford County,41.6145,-76.8672
+17737,STANDARD,Hughesville,Lycoming County,41.256,-76.7141
+17738,STANDARD,North Bend,Clinton County,41.33,-77.64
+17739,STANDARD,Jersey Mills,Lycoming County,41.3573,-77.4066
+17740,STANDARD,Jersey Shore,Lycoming County,41.247,-77.2706
+17742,STANDARD,Lairdsville,Lycoming County,41.2359,-76.605
+17744,STANDARD,Linden,Lycoming County,41.2472,-77.1527
+17745,STANDARD,Lock Haven,Clinton County,41.1425,-77.4436
+17747,STANDARD,Loganton,Clinton County,41.0283,-77.3204
+17748,PO BOX,Mc Elhattan,Clinton County,41.129,-77.3675
+17749,PO BOX,Mc Ewensville,Northumberland County,41.0723,-76.8184
+17750,PO BOX,Mackeyville,Clinton County,41.0545,-77.4614
+17751,STANDARD,Mill Hall,Clinton County,41.0867,-77.4836
+17752,STANDARD,Montgomery,Lycoming County,41.1788,-76.8839
+17754,STANDARD,Montoursville,Lycoming County,41.2663,-76.903
+17756,STANDARD,Muncy,Lycoming County,41.2137,-76.7633
+17758,STANDARD,Muncy Valley,Sullivan County,41.3426,-76.5852
+17760,STANDARD,North Bend,Clinton County,41.4083,-77.6641
+17762,PO BOX,Picture Rocks,Lycoming County,41.2798,-76.713
+17763,PO BOX,Ralston,Lycoming County,41.5038,-76.9583
+17764,STANDARD,Renovo,Clinton County,41.3334,-77.7448
+17765,STANDARD,Roaring Branch,Tioga County,41.5692,-76.9421
+17767,PO BOX,Salona,Clinton County,41.08,-77.46
+17768,STANDARD,Shunk,Sullivan County,41.5536,-76.7455
+17769,STANDARD,Slate Run,Lycoming County,41.4728,-77.5016
+17771,STANDARD,Trout Run,Lycoming County,41.4125,-77.0098
+17772,STANDARD,Turbotville,Northumberland County,41.1119,-76.7425
+17773,PO BOX,Tylersville,Clinton County,40.99,-77.42
+17774,STANDARD,Unityville,Lycoming County,41.2436,-76.5183
+17776,STANDARD,Waterville,Lycoming County,41.3114,-77.3604
+17777,STANDARD,Watsontown,Northumberland County,41.102,-76.8532
+17778,STANDARD,Westport,Clinton County,41.2745,-77.9315
+17779,PO BOX,Woolrich,Clinton County,41.1948,-77.3764
+17801,STANDARD,Sunbury,Northumberland County,40.8551,-76.7776
+17810,STANDARD,Allenwood,Union County,41.1264,-76.9724
+17812,STANDARD,Beaver Springs,Snyder County,40.7528,-77.2318
+17813,STANDARD,Beavertown,Snyder County,40.7774,-77.1691
+17814,STANDARD,Benton,Columbia County,41.2231,-76.3406
+17815,STANDARD,Bloomsburg,Columbia County,41.0115,-76.4384
+17820,STANDARD,Catawissa,Columbia County,40.918,-76.4416
+17821,STANDARD,Danville,Montour County,40.9799,-76.6229
+17822,UNIQUE,Danville,Montour County,40.9674,-76.6049
+17823,STANDARD,Dornsife,Northumberland County,40.7571,-76.7626
+17824,STANDARD,Elysburg,Northumberland County,40.8639,-76.5569
+17827,STANDARD,Freeburg,Snyder County,40.765,-76.9395
+17829,PO BOX,Hartleton,Union County,40.9005,-77.1558
+17830,STANDARD,Herndon,Northumberland County,40.6918,-76.8008
+17831,PO BOX,Hummels Wharf,Snyder County,40.8344,-76.8354
+17832,PO BOX,Marion Heights,Northumberland County,40.8046,-76.4651
+17833,PO BOX,Kreamer,Snyder County,40.8031,-76.9639
+17834,STANDARD,Kulpmont,Northumberland County,40.7933,-76.4744
+17835,PO BOX,Laurelton,Union County,40.8831,-77.1986
+17836,STANDARD,Leck Kill,Northumberland County,40.7101,-76.6271
+17837,STANDARD,Lewisburg,Union County,40.9702,-76.9099
+17839,PO BOX,Lightstreet,Columbia County,41.03,-76.41
+17840,STANDARD,Locust Gap,Northumberland County,40.7727,-76.4383
+17841,STANDARD,Mc Clure,Mifflin County,40.692,-77.4004
+17842,STANDARD,Middleburg,Snyder County,40.7977,-77.0468
+17843,STANDARD,Beaver Springs,Snyder County,40.7462,-77.2094
+17844,STANDARD,Mifflinburg,Union County,40.9218,-77.0505
+17845,STANDARD,Millmont,Union County,40.8803,-77.1941
+17846,STANDARD,Millville,Columbia County,41.1261,-76.5208
+17847,STANDARD,Milton,Northumberland County,41.0168,-76.8398
+17850,PO BOX,Montandon,Northumberland County,40.9661,-76.8575
+17851,STANDARD,Mount Carmel,Northumberland County,40.7955,-76.4195
+17853,STANDARD,Mount Pleasant Mills,Snyder County,40.7237,-77.0135
+17855,STANDARD,New Berlin,Union County,40.8802,-76.9861
+17856,STANDARD,New Columbia,Union County,41.0541,-76.9019
+17857,STANDARD,Northumberland,Northumberland County,40.9044,-76.7908
+17858,PO BOX,Numidia,Columbia County,40.8806,-76.4022
+17859,STANDARD,Orangeville,Columbia County,41.1016,-76.381
+17860,STANDARD,Paxinos,Northumberland County,40.8448,-76.635
+17861,PO BOX,Paxtonville,Snyder County,40.7725,-77.0833
+17862,PO BOX,Penns Creek,Snyder County,40.8598,-77.0553
+17864,STANDARD,Port Trevorton,Snyder County,40.6996,-76.9082
+17865,PO BOX,Potts Grove,Northumberland County,40.9937,-76.7891
+17866,STANDARD,Coal Township,Northumberland County,40.792,-76.5577
+17867,STANDARD,Rebuck,Northumberland County,40.7141,-76.6886
+17868,PO BOX,Riverside,Northumberland County,40.9529,-76.6311
+17870,STANDARD,Selinsgrove,Snyder County,40.8224,-76.8683
+17872,STANDARD,Shamokin,Northumberland County,40.789,-76.5588
+17876,STANDARD,Shamokin Dam,Snyder County,40.8459,-76.8224
+17877,PO BOX,Snydertown,Northumberland County,40.879,-76.6673
+17878,STANDARD,Stillwater,Columbia County,41.1515,-76.3696
+17880,PO BOX,Swengel,Union County,40.8923,-77.1266
+17881,STANDARD,Trevorton,Northumberland County,40.7819,-76.6702
+17882,PO BOX,Troxelville,Snyder County,40.8031,-77.2053
+17883,PO BOX,Vicksburg,Union County,40.9387,-76.988
+17884,PO BOX,Washingtonville,Montour County,41.0518,-76.6747
+17885,PO BOX,Weikert,Union County,40.8584,-77.2953
+17886,STANDARD,West Milton,Union County,41.0179,-76.8708
+17887,PO BOX,White Deer,Union County,41.0759,-76.8747
+17888,STANDARD,Wilburton,Columbia County,40.8121,-76.3929
+17889,STANDARD,Winfield,Union County,40.8908,-76.8718
+17901,STANDARD,Pottsville,Schuylkill County,40.684,-76.2123
+17920,PO BOX,Aristes,Columbia County,40.8167,-76.3503
+17921,STANDARD,Ashland,Schuylkill County,40.7732,-76.343
+17922,STANDARD,Auburn,Schuylkill County,40.5962,-76.1344
+17923,PO BOX,Branchdale,Schuylkill County,40.6643,-76.3328
+17925,STANDARD,Brockton,Schuylkill County,40.7508,-76.0629
+17929,STANDARD,Cressona,Schuylkill County,40.6284,-76.195
+17930,PO BOX,Cumbola,Schuylkill County,40.7114,-76.1392
+17931,STANDARD,Frackville,Schuylkill County,40.7825,-76.2311
+17932,UNIQUE,Frackville,Schuylkill County,40.784,-76.2302
+17933,PO BOX,Friedensburg,Schuylkill County,40.6026,-76.2408
+17934,STANDARD,Gilberton,Schuylkill County,40.7986,-76.2155
+17935,STANDARD,Girardville,Schuylkill County,40.7922,-76.2858
+17936,PO BOX,Gordon,Schuylkill County,40.7489,-76.3355
+17938,STANDARD,Hegins,Schuylkill County,40.6669,-76.4732
+17941,STANDARD,Klingerstown,Schuylkill County,40.6676,-76.6507
+17942,PO BOX,Landingville,Schuylkill County,40.62,-76.12
+17943,PO BOX,Lavelle,Schuylkill County,40.7634,-76.3827
+17944,PO BOX,Llewellyn,Schuylkill County,40.6729,-76.2791
+17945,PO BOX,Locustdale,Columbia County,40.7773,-76.3761
+17946,PO BOX,Lost Creek,Schuylkill County,40.8081,-76.2407
+17948,STANDARD,Mahanoy City,Schuylkill County,40.8123,-76.1396
+17949,PO BOX,Mahanoy Plane,Schuylkill County,40.794,-76.2433
+17951,PO BOX,Mar Lin,Schuylkill County,40.683,-76.2387
+17952,STANDARD,Mary D,Schuylkill County,40.7632,-76.0632
+17953,STANDARD,Middleport,Schuylkill County,40.7331,-76.0858
+17954,STANDARD,Minersville,Schuylkill County,40.6904,-76.2597
+17957,STANDARD,Muir,Schuylkill County,40.5926,-76.5161
+17959,STANDARD,New Philadelphia,Schuylkill County,40.7195,-76.1158
+17960,STANDARD,New Ringgold,Schuylkill County,40.7149,-75.9484
+17961,STANDARD,Orwigsburg,Schuylkill County,40.6431,-76.084
+17963,STANDARD,Pine Grove,Schuylkill County,40.5671,-76.3269
+17964,STANDARD,Pitman,Schuylkill County,40.7049,-76.5233
+17965,STANDARD,Port Carbon,Schuylkill County,40.6977,-76.166
+17966,PO BOX,Ravine,Schuylkill County,40.5745,-76.4038
+17967,STANDARD,Ringtown,Schuylkill County,40.8559,-76.2349
+17968,STANDARD,Sacramento,Schuylkill County,40.6352,-76.6128
+17970,STANDARD,Saint Clair,Schuylkill County,40.7193,-76.1924
+17972,STANDARD,Schuylkill Haven,Schuylkill County,40.6306,-76.17
+17974,PO BOX,Seltzer,Schuylkill County,40.6954,-76.2338
+17976,STANDARD,Shenandoah,Schuylkill County,40.8167,-76.2035
+17978,STANDARD,Spring Glen,Dauphin County,40.6258,-76.6218
+17979,PO BOX,Summit Station,Schuylkill County,40.5545,-76.2038
+17980,STANDARD,Tower City,Schuylkill County,40.5845,-76.55
+17981,STANDARD,Tremont,Schuylkill County,40.6343,-76.3905
+17982,STANDARD,Tuscarora,Schuylkill County,40.7815,-76.0134
+17983,STANDARD,Valley View,Schuylkill County,40.6445,-76.5448
+17985,STANDARD,Zion Grove,Schuylkill County,40.9141,-76.1931
+18001,PO BOX,Lehigh Valley,Lehigh County,40.6445,-75.4328
+18002,PO BOX,Lehigh Valley,Lehigh County,40.6428,-75.4328
+18003,UNIQUE,Lehigh Valley,Lehigh County,40.6428,-75.4328
+18005,PO BOX,Lehigh Valley,,0.0,0.0
+18010,PO BOX,Ackermanville,Northampton County,40.84,-75.17
+18011,STANDARD,Alburtis,Lehigh County,40.5145,-75.6029
+18012,PO BOX,Aquashicola,Carbon County,40.8133,-75.592
+18013,STANDARD,Bangor,Northampton County,40.853,-75.1718
+18014,STANDARD,Bath,Northampton County,40.7551,-75.4086
+18015,STANDARD,Bethlehem,Northampton County,40.6002,-75.3805
+18016,STANDARD,Bethlehem,Lehigh County,40.6934,-75.4712
+18017,STANDARD,Bethlehem,Northampton County,40.6622,-75.3903
+18018,STANDARD,Bethlehem,Lehigh County,40.6278,-75.3928
+18020,STANDARD,Bethlehem,Northampton County,40.6693,-75.3349
+18025,UNIQUE,Bethlehem,Northampton County,40.6013,-75.46
+18030,PO BOX,Bowmanstown,Carbon County,40.8011,-75.6614
+18031,STANDARD,Breinigsville,Lehigh County,40.5526,-75.6553
+18032,STANDARD,Catasauqua,Lehigh County,40.6557,-75.4693
+18034,STANDARD,Center Valley,Lehigh County,40.5396,-75.4242
+18035,STANDARD,Cherryville,Northampton County,40.751,-75.5394
+18036,STANDARD,Coopersburg,Lehigh County,40.5076,-75.3888
+18037,STANDARD,Coplay,Lehigh County,40.6701,-75.4955
+18038,STANDARD,Danielsville,Northampton County,40.7866,-75.5186
+18039,PO BOX,Durham,Bucks County,40.5757,-75.2232
+18040,STANDARD,Easton,Northampton County,40.7449,-75.2217
+18041,STANDARD,East Greenville,Montgomery County,40.4119,-75.5056
+18042,STANDARD,Easton,Northampton County,40.6516,-75.224
+18043,PO BOX,Easton,Northampton County,40.6884,-75.2207
+18044,PO BOX,Easton,Northampton County,40.6884,-75.2207
+18045,STANDARD,Easton,Northampton County,40.6957,-75.2865
+18046,PO BOX,East Texas,Lehigh County,40.5476,-75.5613
+18049,STANDARD,Emmaus,Lehigh County,40.5293,-75.501
+18050,PO BOX,Flicksville,Northampton County,40.84,-75.17
+18051,STANDARD,Fogelsville,Lehigh County,40.593,-75.6568
+18052,STANDARD,Whitehall,Lehigh County,40.6567,-75.5041
+18053,STANDARD,Germansville,Lehigh County,40.7118,-75.7147
+18054,STANDARD,Green Lane,Montgomery County,40.3534,-75.4351
+18055,STANDARD,Hellertown,Northampton County,40.5817,-75.3255
+18056,STANDARD,Hereford,Berks County,40.4491,-75.5491
+18058,STANDARD,Kunkletown,Monroe County,40.8999,-75.476
+18059,STANDARD,Laurys Station,Lehigh County,40.7177,-75.5335
+18060,PO BOX,Limeport,Lehigh County,40.509,-75.4471
+18062,STANDARD,Macungie,Lehigh County,40.5285,-75.5666
+18063,PO BOX,Martins Creek,Northampton County,40.7825,-75.1735
+18064,STANDARD,Nazareth,Northampton County,40.745,-75.3199
+18065,PO BOX,Neffs,Lehigh County,40.6967,-75.6116
+18066,STANDARD,New Tripoli,Lehigh County,40.6545,-75.7417
+18067,STANDARD,Northampton,Northampton County,40.6998,-75.4874
+18068,PO BOX,Old Zionsville,Lehigh County,40.4865,-75.5202
+18069,STANDARD,Orefield,Lehigh County,40.6248,-75.5974
+18070,STANDARD,Palm,Montgomery County,40.4317,-75.5331
+18071,STANDARD,Palmerton,Carbon County,40.817,-75.6011
+18072,STANDARD,Pen Argyl,Northampton County,40.8518,-75.2701
+18073,STANDARD,Pennsburg,Montgomery County,40.3911,-75.4866
+18074,STANDARD,Perkiomenville,Montgomery County,40.3157,-75.5022
+18076,STANDARD,Red Hill,Montgomery County,40.3758,-75.4846
+18077,STANDARD,Riegelsville,Bucks County,40.5782,-75.2191
+18078,STANDARD,Schnecksville,Lehigh County,40.6819,-75.6239
+18079,PO BOX,Slatedale,Lehigh County,40.7455,-75.6592
+18080,STANDARD,Slatington,Lehigh County,40.7345,-75.6186
+18081,PO BOX,Springtown,Bucks County,40.5565,-75.2893
+18083,PO BOX,Stockertown,Northampton County,40.754,-75.2621
+18084,PO BOX,Sumneytown,Montgomery County,40.3278,-75.454
+18085,PO BOX,Tatamy,Northampton County,40.7406,-75.2549
+18086,PO BOX,Treichlers,Northampton County,40.7361,-75.5449
+18087,STANDARD,Trexlertown,Lehigh County,40.5482,-75.5961
+18088,STANDARD,Walnutport,Northampton County,40.7615,-75.5657
+18091,STANDARD,Wind Gap,Northampton County,40.8169,-75.3264
+18092,STANDARD,Zionsville,Lehigh County,40.4734,-75.5261
+18098,UNIQUE,Emmaus,Lehigh County,40.5395,-75.4969
+18099,UNIQUE,Emmaus,Lehigh County,40.5395,-75.4969
+18101,STANDARD,Allentown,Lehigh County,40.6026,-75.4691
+18102,STANDARD,Allentown,Lehigh County,40.6068,-75.4781
+18103,STANDARD,Allentown,Lehigh County,40.5891,-75.4645
+18104,STANDARD,Allentown,Lehigh County,40.6018,-75.5225
+18105,PO BOX,Allentown,Lehigh County,40.6084,-75.4902
+18106,STANDARD,Allentown,Lehigh County,40.5824,-75.5911
+18109,STANDARD,Allentown,Lehigh County,40.6366,-75.4405
+18175,UNIQUE,Allentown,Lehigh County,40.6,-75.46
+18195,STANDARD,Allentown,Lehigh County,40.5843,-75.6248
+18201,STANDARD,Hazleton,Luzerne County,40.9488,-75.9563
+18202,STANDARD,Hazleton,Luzerne County,40.9506,-76.0487
+18210,STANDARD,Albrightsville,Carbon County,40.9748,-75.5842
+18211,STANDARD,Andreas,Schuylkill County,40.7465,-75.8342
+18212,PO BOX,Ashfield,Carbon County,40.7841,-75.7083
+18214,STANDARD,Barnesville,Schuylkill County,40.8138,-76.0611
+18216,STANDARD,Beaver Meadows,Carbon County,40.9281,-75.9146
+18218,STANDARD,Coaldale,Schuylkill County,40.8219,-75.9104
+18219,PO BOX,Conyngham,Luzerne County,40.9907,-76.0564
+18220,PO BOX,Delano,Schuylkill County,40.8389,-76.0694
+18221,PO BOX,Drifton,Luzerne County,41.0016,-75.9057
+18222,STANDARD,Drums,Luzerne County,41.0255,-75.9768
+18223,PO BOX,Ebervale,Luzerne County,40.9862,-75.9413
+18224,STANDARD,Freeland,Luzerne County,41.0196,-75.888
+18225,PO BOX,Harleigh,Luzerne County,40.9806,-75.9713
+18229,STANDARD,Jim Thorpe,Carbon County,40.87,-75.7397
+18230,PO BOX,Junedale,Carbon County,40.9234,-75.9416
+18231,PO BOX,Kelayres,Schuylkill County,40.9002,-76.0054
+18232,STANDARD,Lansford,Carbon County,40.8314,-75.8828
+18234,PO BOX,Lattimer Mines,Luzerne County,40.9918,-75.9644
+18235,STANDARD,Lehighton,Carbon County,40.8299,-75.6974
+18237,STANDARD,Mcadoo,Schuylkill County,40.8979,-75.9971
+18239,PO BOX,Milnesville,Luzerne County,40.9961,-75.9815
+18240,STANDARD,Nesquehoning,Carbon County,40.8626,-75.8239
+18241,STANDARD,Nuremberg,Luzerne County,40.9395,-76.1716
+18242,PO BOX,Oneida,Schuylkill County,40.911,-76.1223
+18244,PO BOX,Parryville,Carbon County,40.8181,-75.6727
+18245,PO BOX,Quakake,Schuylkill County,40.8518,-76.036
+18246,PO BOX,Rock Glen,Luzerne County,40.9654,-76.1844
+18247,PO BOX,Saint Johns,Luzerne County,41.0281,-76.006
+18248,PO BOX,Sheppton,Schuylkill County,40.902,-76.1188
+18249,STANDARD,Sugarloaf,Luzerne County,40.9859,-76.0993
+18250,STANDARD,Summit Hill,Carbon County,40.8255,-75.8693
+18251,PO BOX,Sybertsville,Luzerne County,41.0015,-76.0763
+18252,STANDARD,Tamaqua,Schuylkill County,40.7983,-75.9735
+18254,PO BOX,Tresckow,Carbon County,40.9159,-75.9657
+18255,STANDARD,Weatherly,Carbon County,40.9411,-75.8306
+18256,PO BOX,Weston,Luzerne County,40.9448,-76.1452
+18301,STANDARD,East Stroudsburg,Monroe County,41.0367,-75.1735
+18302,STANDARD,East Stroudsburg,Monroe County,41.0936,-75.1187
+18320,PO BOX,Analomink,Monroe County,41.0712,-75.2364
+18321,STANDARD,Bartonsville,Monroe County,41.008,-75.2967
+18322,STANDARD,Brodheadsville,Monroe County,40.9309,-75.4104
+18323,PO BOX,Buck Hill Falls,Monroe County,41.1879,-75.2657
+18324,STANDARD,Bushkill,Pike County,41.1285,-75.0132
+18325,STANDARD,Canadensis,Monroe County,41.2338,-75.2573
+18326,STANDARD,Cresco,Monroe County,41.154,-75.2805
+18327,PO BOX,Delaware Water Gap,Monroe County,40.9793,-75.143
+18328,STANDARD,Dingmans Ferry,Pike County,41.24,-74.938
+18330,STANDARD,Effort,Monroe County,40.9669,-75.4523
+18331,STANDARD,Gilbert,Monroe County,40.9089,-75.4314
+18332,STANDARD,Henryville,Monroe County,41.0889,-75.2798
+18333,STANDARD,Kresgeville,Monroe County,40.8982,-75.5074
+18334,STANDARD,Long Pond,Monroe County,41.0677,-75.4482
+18335,PO BOX,Marshalls Creek,Monroe County,41.0508,-75.2083
+18336,STANDARD,Matamoras,Pike County,41.3674,-74.7154
+18337,STANDARD,Milford,Pike County,41.3228,-74.8824
+18340,PO BOX,Millrift,Pike County,41.4093,-74.7432
+18341,PO BOX,Minisink Hills,Monroe County,41.0004,-75.1371
+18342,PO BOX,Mountainhome,Monroe County,41.1737,-75.271
+18343,STANDARD,Mount Bethel,Northampton County,40.9008,-75.1115
+18344,STANDARD,Mount Pocono,Monroe County,41.1216,-75.3529
+18346,STANDARD,Pocono Summit,Monroe County,41.1353,-75.4079
+18347,STANDARD,Pocono Lake,Monroe County,41.1187,-75.5559
+18348,PO BOX,Pocono Lake Preserve,Monroe County,41.1055,-75.4767
+18349,PO BOX,Pocono Manor,Monroe County,41.1001,-75.3588
+18350,STANDARD,Pocono Pines,Monroe County,41.1054,-75.476
+18351,PO BOX,Portland,Northampton County,40.9214,-75.097
+18352,STANDARD,Reeders,Monroe County,41.019,-75.336
+18353,STANDARD,Saylorsburg,Monroe County,40.8965,-75.367
+18354,STANDARD,Sciota,Monroe County,40.9257,-75.325
+18355,STANDARD,Scotrun,Monroe County,41.0751,-75.3265
+18356,PO BOX,Shawnee On Delaware,Monroe County,41.0123,-75.1107
+18357,PO BOX,Skytop,Monroe County,41.2336,-75.2389
+18360,STANDARD,Stroudsburg,Monroe County,40.9877,-75.2485
+18370,STANDARD,Swiftwater,Monroe County,41.0879,-75.3483
+18371,STANDARD,Tamiment,Pike County,41.1423,-75.0271
+18372,STANDARD,Tannersville,Monroe County,41.0472,-75.3244
+18373,PO BOX,Unity House,Pike County,41.14,-75.0
+18403,STANDARD,Archbald,Lackawanna County,41.4876,-75.5334
+18405,STANDARD,Beach Lake,Wayne County,41.6034,-75.1165
+18407,STANDARD,Carbondale,Lackawanna County,41.5831,-75.5056
+18410,PO BOX,Chinchilla,Lackawanna County,41.4865,-75.6933
+18411,STANDARD,Clarks Summit,Lackawanna County,41.4878,-75.7057
+18413,PO BOX,Clifford,Susquehanna County,41.649,-75.5988
+18414,STANDARD,Dalton,Lackawanna County,41.5395,-75.7037
+18415,STANDARD,Damascus,Wayne County,41.7366,-75.1312
+18416,PO BOX,Elmhurst,Lackawanna County,41.3756,-75.548
+18417,STANDARD,Equinunk,Wayne County,41.8117,-75.1891
+18419,STANDARD,Factoryville,Wyoming County,41.5762,-75.7652
+18420,PO BOX,Fleetville,Lackawanna County,41.5981,-75.7146
+18421,STANDARD,Forest City,Susquehanna County,41.6515,-75.4666
+18424,STANDARD,Gouldsboro,Lackawanna County,41.2448,-75.5037
+18425,STANDARD,Greeley,Pike County,41.4372,-75.0125
+18426,STANDARD,Greentown,Pike County,41.3321,-75.2819
+18427,PO BOX,Hamlin,Wayne County,41.4047,-75.4069
+18428,STANDARD,Hawley,Pike County,41.4787,-75.1978
+18430,STANDARD,Herrick Center,Susquehanna County,41.742,-75.4894
+18431,STANDARD,Honesdale,Wayne County,41.5792,-75.2528
+18433,STANDARD,Jermyn,Lackawanna County,41.5744,-75.5881
+18434,STANDARD,Jessup,Lackawanna County,41.4724,-75.5689
+18435,STANDARD,Lackawaxen,Pike County,41.482,-74.986
+18436,STANDARD,Lake Ariel,Wayne County,41.4395,-75.4313
+18437,STANDARD,Lake Como,Wayne County,41.8666,-75.3231
+18438,STANDARD,Lakeville,Wayne County,41.4223,-75.2607
+18439,STANDARD,Lakewood,Wayne County,41.8171,-75.3838
+18440,PO BOX,La Plume,Lackawanna County,41.5516,-75.7676
+18441,STANDARD,Lenoxville,Susquehanna County,41.6595,-75.6282
+18443,STANDARD,Milanville,Wayne County,41.667,-75.1185
+18444,STANDARD,Moscow,Lackawanna County,41.3432,-75.5301
+18445,STANDARD,Newfoundland,Wayne County,41.3041,-75.3384
+18446,STANDARD,Nicholson,Wyoming County,41.6412,-75.7641
+18447,STANDARD,Olyphant,Lackawanna County,41.4677,-75.6015
+18448,UNIQUE,Olyphant,Lackawanna County,41.4649,-75.5962
+18449,PO BOX,Orson,Wayne County,41.8137,-75.448
+18451,STANDARD,Paupack,Pike County,41.3962,-75.1963
+18452,STANDARD,Peckville,Lackawanna County,41.4821,-75.5899
+18453,STANDARD,Pleasant Mount,Wayne County,41.7322,-75.3989
+18454,PO BOX,Poyntelle,Wayne County,41.8206,-75.4199
+18455,STANDARD,Preston Park,Wayne County,41.8867,-75.356
+18456,STANDARD,Prompton,Wayne County,41.582,-75.3207
+18457,PO BOX,Rowland,Pike County,41.4719,-75.0485
+18458,STANDARD,Shohola,Pike County,41.4182,-74.918
+18459,PO BOX,South Canaan,Wayne County,41.616,-75.2747
+18460,STANDARD,South Sterling,Wayne County,41.2643,-75.348
+18461,STANDARD,Starlight,Wayne County,41.9251,-75.3212
+18462,STANDARD,Starrucca,Wayne County,41.8907,-75.449
+18463,STANDARD,Sterling,Wayne County,41.3412,-75.3899
+18464,STANDARD,Tafton,Pike County,41.4045,-75.183
+18465,STANDARD,Thompson,Susquehanna County,41.834,-75.5342
+18466,STANDARD,Tobyhanna,Monroe County,41.1836,-75.3918
+18469,STANDARD,Tyler Hill,Wayne County,41.7011,-75.1422
+18470,STANDARD,Union Dale,Susquehanna County,41.7079,-75.5465
+18471,PO BOX,Waverly,Lackawanna County,41.5238,-75.6906
+18472,STANDARD,Waymart,Wayne County,41.5703,-75.4065
+18473,PO BOX,White Mills,Wayne County,41.5262,-75.2035
+18501,PO BOX,Scranton,Lackawanna County,41.4019,-75.6376
+18502,PO BOX,Scranton,Lackawanna County,41.4092,-75.6649
+18503,STANDARD,Scranton,Lackawanna County,41.4095,-75.6642
+18504,STANDARD,Scranton,Lackawanna County,41.4128,-75.6861
+18505,STANDARD,Scranton,Lackawanna County,41.3914,-75.6657
+18507,STANDARD,Moosic,Lackawanna County,41.3554,-75.6805
+18508,STANDARD,Scranton,Lackawanna County,41.4389,-75.6625
+18509,STANDARD,Scranton,Lackawanna County,41.4274,-75.6465
+18510,STANDARD,Scranton,Lackawanna County,41.408,-75.6484
+18512,STANDARD,Scranton,Lackawanna County,41.435,-75.6103
+18514,UNIQUE,Scranton,Lackawanna County,41.37,-75.68
+18515,STANDARD,Scranton,Lackawanna County,41.4035,-75.7065
+18517,STANDARD,Taylor,Lackawanna County,41.3904,-75.7158
+18518,STANDARD,Old Forge,Lackawanna County,41.3701,-75.7391
+18519,STANDARD,Scranton,Lackawanna County,41.4092,-75.6649
+18522,UNIQUE,Scranton,Lackawanna County,41.43,-75.64
+18540,UNIQUE,Scranton,Lackawanna County,41.4019,-75.6376
+18577,UNIQUE,Scranton,Lackawanna County,41.4019,-75.6376
+18601,PO BOX,Beach Haven,Luzerne County,41.0684,-76.1758
+18602,PO BOX,Bear Creek,Luzerne County,41.185,-75.7544
+18603,STANDARD,Berwick,Columbia County,41.0665,-76.2443
+18610,STANDARD,Blakeslee,Monroe County,41.0485,-75.5343
+18611,PO BOX,Cambra,Luzerne County,41.1981,-76.3058
+18612,STANDARD,Dallas,Luzerne County,41.3494,-75.9834
+18614,STANDARD,Dushore,Sullivan County,41.5232,-76.4021
+18615,STANDARD,Falls,Wyoming County,41.4667,-75.856
+18616,STANDARD,Forksville,Sullivan County,41.5269,-76.6008
+18617,STANDARD,Glen Lyon,Luzerne County,41.1746,-76.0746
+18618,STANDARD,Harveys Lake,Luzerne County,41.3592,-76.0451
+18619,STANDARD,Hillsgrove,Sullivan County,41.4482,-76.6979
+18621,STANDARD,Hunlock Creek,Luzerne County,41.2459,-76.0879
+18622,STANDARD,Huntington Mills,Luzerne County,41.1906,-76.2335
+18623,STANDARD,Laceyville,Wyoming County,41.6662,-76.1426
+18624,PO BOX,Lake Harmony,Carbon County,41.0542,-75.6331
+18625,PO BOX,Lake Winola,Wyoming County,41.5096,-75.8508
+18626,PO BOX,Laporte,Sullivan County,41.4329,-76.5169
+18627,PO BOX,Lehman,Luzerne County,41.3166,-76.021
+18628,STANDARD,Lopez,Sullivan County,41.418,-76.3002
+18629,STANDARD,Mehoopany,Wyoming County,41.5587,-76.1035
+18630,STANDARD,Meshoppen,Wyoming County,41.6392,-76.0155
+18631,PO BOX,Mifflinville,Columbia County,41.0323,-76.308
+18632,STANDARD,Mildred,Sullivan County,41.4792,-76.3831
+18634,STANDARD,Nanticoke,Luzerne County,41.1963,-76.0044
+18635,STANDARD,Nescopeck,Luzerne County,41.0469,-76.1981
+18636,STANDARD,Noxen,Wyoming County,41.4181,-76.046
+18640,STANDARD,Pittston,Luzerne County,41.3175,-75.7885
+18641,STANDARD,Pittston,Luzerne County,41.3361,-75.7304
+18642,STANDARD,Duryea,Luzerne County,41.3486,-75.7611
+18643,STANDARD,Pittston,Luzerne County,41.3665,-75.8362
+18644,STANDARD,Wyoming,Luzerne County,41.3197,-75.8541
+18651,STANDARD,Plymouth,Luzerne County,41.2458,-75.9481
+18653,PO BOX,Ransom,Lackawanna County,41.3945,-75.8242
+18654,PO BOX,Shawanese,Luzerne County,41.3501,-76.0319
+18655,STANDARD,Shickshinny,Luzerne County,41.1513,-76.1081
+18656,STANDARD,Sweet Valley,Luzerne County,41.3066,-76.1339
+18657,STANDARD,Tunkhannock,Wyoming County,41.5387,-75.9466
+18660,STANDARD,Wapwallopen,Luzerne County,41.068,-76.0857
+18661,STANDARD,White Haven,Luzerne County,41.079,-75.7715
+18690,UNIQUE,Dallas,Luzerne County,41.3362,-75.9633
+18701,STANDARD,Wilkes Barre,Luzerne County,41.2436,-75.885
+18702,STANDARD,Wilkes Barre,Luzerne County,41.2208,-75.7736
+18703,PO BOX,Wilkes Barre,Luzerne County,41.2421,-75.8857
+18704,STANDARD,Kingston,Luzerne County,41.2742,-75.8903
+18705,STANDARD,Wilkes Barre,Luzerne County,41.2689,-75.8453
+18706,STANDARD,Wilkes Barre,Luzerne County,41.2044,-75.9113
+18707,STANDARD,Mountain Top,Luzerne County,41.135,-75.9376
+18708,STANDARD,Shavertown,Luzerne County,41.2998,-75.9711
+18709,STANDARD,Luzerne,Luzerne County,41.2843,-75.8935
+18710,PO BOX,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18711,STANDARD,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18762,UNIQUE,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18764,UNIQUE,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18765,UNIQUE,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18766,UNIQUE,Wilkes Barre,Luzerne County,41.2448,-75.8896
+18767,UNIQUE,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18768,UNIQUE,Wilkes Barre Pa S&Dc,,0.0,0.0
+18769,UNIQUE,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18773,PO BOX,Wilkes Barre,Luzerne County,41.2722,-75.8801
+18801,STANDARD,Montrose,Susquehanna County,41.8396,-75.8821
+18810,STANDARD,Athens,Bradford County,41.949,-76.4889
+18812,STANDARD,Brackney,Susquehanna County,41.9666,-75.9375
+18813,PO BOX,Brooklyn,Susquehanna County,41.7512,-75.8069
+18814,PO BOX,Burlington,Bradford County,41.7817,-76.6056
+18815,PO BOX,Camptown,Bradford County,41.7312,-76.2347
+18816,PO BOX,Dimock,Susquehanna County,41.7465,-75.8983
+18817,STANDARD,East Smithfield,Bradford County,41.8645,-76.6255
+18818,STANDARD,Friendsville,Susquehanna County,41.9164,-76.0257
+18820,PO BOX,Gibson,Susquehanna County,41.8034,-75.6441
+18821,STANDARD,Great Bend,Susquehanna County,41.9717,-75.7432
+18822,STANDARD,Hallstead,Susquehanna County,41.9598,-75.7826
+18823,STANDARD,Harford,Susquehanna County,41.7761,-75.6935
+18824,STANDARD,Hop Bottom,Susquehanna County,41.6932,-75.7897
+18825,STANDARD,Jackson,Susquehanna County,41.8203,-75.8046
+18826,STANDARD,Kingsley,Susquehanna County,41.7659,-75.7831
+18827,PO BOX,Lanesboro,Susquehanna County,41.957,-75.5849
+18828,STANDARD,Lawton,Susquehanna County,41.7573,-76.0912
+18829,STANDARD,Le Raysville,Bradford County,41.8434,-76.1796
+18830,STANDARD,Little Meadows,Susquehanna County,41.9766,-76.1185
+18831,STANDARD,Milan,Bradford County,41.8966,-76.5328
+18832,STANDARD,Monroeton,Bradford County,41.7135,-76.4872
+18833,STANDARD,New Albany,Bradford County,41.5987,-76.4398
+18834,STANDARD,New Milford,Susquehanna County,41.8664,-75.7171
+18837,STANDARD,Rome,Bradford County,41.8634,-76.3015
+18840,STANDARD,Sayre,Bradford County,41.9842,-76.5218
+18842,STANDARD,South Gibson,Susquehanna County,41.7342,-75.6302
+18843,PO BOX,South Montrose,Susquehanna County,41.7973,-75.8913
+18844,STANDARD,Springville,Susquehanna County,41.7147,-75.9025
+18845,STANDARD,Stevensville,Bradford County,41.7718,-76.1717
+18846,STANDARD,Sugar Run,Bradford County,41.6041,-76.2598
+18847,STANDARD,Susquehanna,Susquehanna County,41.9487,-75.5862
+18848,STANDARD,Towanda,Bradford County,41.7638,-76.4645
+18850,STANDARD,Ulster,Bradford County,41.8408,-76.4876
+18851,STANDARD,Warren Center,Bradford County,41.9394,-76.1964
+18853,STANDARD,Wyalusing,Bradford County,41.7015,-76.2754
+18854,STANDARD,Wysox,Bradford County,41.7826,-76.3834
+18901,STANDARD,Doylestown,Bucks County,40.3054,-75.1489
+18902,STANDARD,Doylestown,Bucks County,40.3477,-75.0968
+18910,PO BOX,Bedminster,Bucks County,40.4259,-75.1791
+18911,PO BOX,Blooming Glen,Bucks County,40.3695,-75.2482
+18912,PO BOX,Buckingham,Bucks County,40.3237,-75.0599
+18913,STANDARD,Carversville,Bucks County,40.3865,-75.0627
+18914,STANDARD,Chalfont,Bucks County,40.2892,-75.2149
+18915,STANDARD,Colmar,Montgomery County,40.2728,-75.2563
+18916,PO BOX,Danboro,Bucks County,40.3545,-75.1327
+18917,STANDARD,Dublin,Bucks County,40.375,-75.2045
+18918,PO BOX,Earlington,Montgomery County,40.32,-75.3742
+18920,STANDARD,Erwinna,Bucks County,40.5087,-75.0804
+18921,PO BOX,Ferndale,Bucks County,40.5337,-75.1788
+18922,PO BOX,Forest Grove,Bucks County,40.2923,-75.0591
+18923,STANDARD,Fountainville,Bucks County,40.3578,-75.1711
+18924,PO BOX,Franconia,Montgomery County,40.3081,-75.3586
+18925,STANDARD,Furlong,Bucks County,40.2945,-75.0649
+18926,PO BOX,Gardenville,Bucks County,40.37,-75.1
+18927,STANDARD,Hilltown,Bucks County,40.3235,-75.2548
+18928,PO BOX,Holicong,Bucks County,40.336,-75.0429
+18929,STANDARD,Jamison,Bucks County,40.2566,-75.0961
+18930,STANDARD,Kintnersville,Bucks County,40.531,-75.2117
+18931,PO BOX,Lahaska,Bucks County,40.3286,-75.1028
+18932,STANDARD,Line Lexington,Bucks County,40.2888,-75.2555
+18933,STANDARD,Lumberville,Bucks County,40.3286,-75.1028
+18934,STANDARD,Mechanicsville,Bucks County,40.3494,-75.0676
+18935,PO BOX,Milford Square,Bucks County,40.437,-75.3988
+18936,STANDARD,Montgomeryville,Montgomery County,40.2241,-75.231
+18938,STANDARD,New Hope,Bucks County,40.3556,-74.9839
+18940,STANDARD,Newtown,Bucks County,40.263,-74.9555
+18942,STANDARD,Ottsville,Bucks County,40.4592,-75.157
+18943,PO BOX,Penns Park,Bucks County,40.269,-75.0094
+18944,STANDARD,Perkasie,Bucks County,40.3765,-75.2648
+18946,PO BOX,Pineville,Bucks County,40.2962,-75.0057
+18947,STANDARD,Pipersville,Bucks County,40.4262,-75.1074
+18949,PO BOX,Plumsteadville,Bucks County,40.388,-75.1425
+18950,PO BOX,Point Pleasant,Bucks County,40.4226,-75.0663
+18951,STANDARD,Quakertown,Bucks County,40.4411,-75.3507
+18953,PO BOX,Revere,Bucks County,40.5154,-75.161
+18954,STANDARD,Richboro,Bucks County,40.2167,-75.0029
+18955,STANDARD,Richlandtown,Bucks County,40.4796,-75.3146
+18956,PO BOX,Rushland,Bucks County,40.2628,-75.0157
+18957,PO BOX,Salford,Montgomery County,40.3029,-75.4486
+18958,PO BOX,Salfordville,Montgomery County,40.2904,-75.4355
+18960,STANDARD,Sellersville,Bucks County,40.362,-75.319
+18962,PO BOX,Silverdale,Bucks County,40.3445,-75.2687
+18963,PO BOX,Solebury,Bucks County,40.3807,-75.0082
+18964,STANDARD,Souderton,Montgomery County,40.2884,-75.341
+18966,STANDARD,Southampton,Bucks County,40.1868,-75.0071
+18968,PO BOX,Spinnerstown,Bucks County,40.439,-75.4371
+18969,STANDARD,Telford,Montgomery County,40.3205,-75.352
+18970,PO BOX,Trumbauersville,Bucks County,40.4107,-75.3782
+18971,PO BOX,Tylersport,Montgomery County,40.347,-75.377
+18972,STANDARD,Upper Black Eddy,Bucks County,40.5411,-75.1259
+18974,STANDARD,Warminster,Bucks County,40.2067,-75.0905
+18976,STANDARD,Warrington,Bucks County,40.2464,-75.1354
+18977,STANDARD,Washington Crossing,Bucks County,40.2849,-74.8778
+18979,PO BOX,Woxall,Montgomery County,40.3107,-75.4488
+18980,PO BOX,Wycombe,Bucks County,40.2742,-75.0205
+18981,PO BOX,Zionhill,Bucks County,40.4843,-75.3938
+18991,UNIQUE,Warminster,Bucks County,40.3286,-75.1028
+19001,STANDARD,Abington,Montgomery County,40.1238,-75.1148
+19002,STANDARD,Ambler,Montgomery County,40.1809,-75.2156
+19003,STANDARD,Ardmore,Montgomery County,40.002,-75.2966
+19004,STANDARD,Bala Cynwyd,Montgomery County,40.0118,-75.2342
+19006,STANDARD,Huntingdon Valley,Montgomery County,40.1284,-75.0607
+19007,STANDARD,Bristol,Bucks County,40.1159,-74.8536
+19008,STANDARD,Broomall,Delaware County,39.9747,-75.3602
+19009,PO BOX,Bryn Athyn,Montgomery County,40.135,-75.0623
+19010,STANDARD,Bryn Mawr,Delaware County,40.0236,-75.3295
+19012,STANDARD,Cheltenham,Montgomery County,40.0603,-75.1048
+19013,STANDARD,Chester,Delaware County,39.8498,-75.3747
+19014,STANDARD,Aston,Delaware County,39.8645,-75.4315
+19015,STANDARD,Brookhaven,Delaware County,39.8654,-75.3885
+19016,PO BOX,Chester,Delaware County,39.934,-75.406
+19017,PO BOX,Chester Heights,Delaware County,39.8901,-75.4755
+19018,STANDARD,Clifton Heights,Delaware County,39.9218,-75.2876
+19019,PO BOX,Philadelphia,Philadelphia County,40.0018,-75.1179
+19020,STANDARD,Bensalem,Bucks County,40.1109,-74.9378
+19021,STANDARD,Croydon,Bucks County,40.0933,-74.8991
+19022,STANDARD,Crum Lynne,Delaware County,39.8685,-75.3374
+19023,STANDARD,Darby,Delaware County,39.9176,-75.2696
+19025,STANDARD,Dresher,Montgomery County,40.1431,-75.1624
+19026,STANDARD,Drexel Hill,Delaware County,39.9503,-75.304
+19027,STANDARD,Elkins Park,Montgomery County,40.075,-75.1315
+19028,PO BOX,Edgemont,Delaware County,39.9748,-75.4505
+19029,STANDARD,Essington,Delaware County,39.8621,-75.2971
+19030,STANDARD,Fairless Hills,Bucks County,40.1748,-74.8519
+19031,STANDARD,Flourtown,Montgomery County,40.1068,-75.2115
+19032,STANDARD,Folcroft,Delaware County,39.8905,-75.2821
+19033,STANDARD,Folsom,Delaware County,39.8901,-75.3296
+19034,STANDARD,Fort Washington,Montgomery County,40.1386,-75.2022
+19035,STANDARD,Gladwyne,Montgomery County,40.0451,-75.2821
+19036,STANDARD,Glenolden,Delaware County,39.9048,-75.2946
+19037,PO BOX,Glen Riddle Lima,Delaware County,39.9164,-75.3884
+19038,STANDARD,Glenside,Montgomery County,40.1096,-75.155
+19039,PO BOX,Gradyville,Delaware County,39.9432,-75.4694
+19040,STANDARD,Hatboro,Montgomery County,40.1785,-75.1072
+19041,STANDARD,Haverford,Delaware County,40.0097,-75.3121
+19043,STANDARD,Holmes,Delaware County,39.9003,-75.3087
+19044,STANDARD,Horsham,Montgomery County,40.1821,-75.1479
+19046,STANDARD,Jenkintown,Montgomery County,40.098,-75.1078
+19047,STANDARD,Langhorne,Bucks County,40.1813,-74.9104
+19048,UNIQUE,Fort Washington,Montgomery County,40.1735,-74.9246
+19049,UNIQUE,Fort Washington,Montgomery County,40.1746,-74.9227
+19050,STANDARD,Lansdowne,Delaware County,39.9375,-75.2637
+19052,PO BOX,Lenni,Delaware County,39.8942,-75.4456
+19053,STANDARD,Feasterville Trevose,Bucks County,40.1547,-74.9904
+19054,STANDARD,Levittown,Bucks County,40.1681,-74.8231
+19055,STANDARD,Levittown,Bucks County,40.1483,-74.8371
+19056,STANDARD,Levittown,Bucks County,40.1519,-74.8826
+19057,STANDARD,Levittown,Bucks County,40.1434,-74.8614
+19058,PO BOX,Levittown,Bucks County,40.1551,-74.8288
+19060,STANDARD,Garnet Valley,Delaware County,39.852,-75.5007
+19061,STANDARD,Marcus Hook,Delaware County,39.8295,-75.4354
+19063,STANDARD,Media,Delaware County,39.9188,-75.3991
+19064,STANDARD,Springfield,Delaware County,39.9296,-75.3338
+19065,PO BOX,Media,Delaware County,39.9211,-75.3861
+19066,STANDARD,Merion Station,Montgomery County,40.0036,-75.249
+19067,STANDARD,Morrisville,Bucks County,40.2084,-74.8291
+19070,STANDARD,Morton,Delaware County,39.9063,-75.3238
+19072,STANDARD,Narberth,Montgomery County,40.0177,-75.2594
+19073,STANDARD,Newtown Square,Delaware County,39.9863,-75.407
+19074,STANDARD,Norwood,Delaware County,39.887,-75.2972
+19075,STANDARD,Oreland,Montgomery County,40.1132,-75.1869
+19076,STANDARD,Prospect Park,Delaware County,39.8857,-75.3082
+19078,STANDARD,Ridley Park,Delaware County,39.8784,-75.3215
+19079,STANDARD,Sharon Hill,Delaware County,39.9035,-75.2695
+19080,UNIQUE,Wayne,Delaware County,40.044,-75.3877
+19081,STANDARD,Swarthmore,Delaware County,39.8967,-75.3474
+19082,STANDARD,Upper Darby,Delaware County,39.9579,-75.2681
+19083,STANDARD,Havertown,Delaware County,39.9774,-75.3106
+19085,STANDARD,Villanova,Delaware County,40.0399,-75.3459
+19086,STANDARD,Wallingford,Delaware County,39.8871,-75.3721
+19087,STANDARD,Wayne,Chester County,40.0612,-75.3999
+19088,UNIQUE,Wayne,Delaware County,39.934,-75.406
+19089,UNIQUE,Wayne,Delaware County,40.044,-75.3877
+19090,STANDARD,Willow Grove,Montgomery County,40.1567,-75.1269
+19091,UNIQUE,Media,Delaware County,39.934,-75.406
+19092,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19093,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19094,STANDARD,Woodlyn,Delaware County,39.876,-75.3463
+19095,STANDARD,Wyncote,Montgomery County,40.0867,-75.1524
+19096,STANDARD,Wynnewood,Montgomery County,40.0,-75.276
+19098,UNIQUE,Holmes,Delaware County,39.8954,-75.3107
+19099,UNIQUE,Philadelphia,Philadelphia County,39.9523,-75.1638
+19101,PO BOX,Philadelphia,Philadelphia County,40.0018,-75.1179
+19102,STANDARD,Philadelphia,Philadelphia County,39.9489,-75.1661
+19103,STANDARD,Philadelphia,Philadelphia County,39.9513,-75.1741
+19104,STANDARD,Philadelphia,Philadelphia County,39.9597,-75.2024
+19105,PO BOX,Philadelphia,Philadelphia County,39.9523,-75.1638
+19106,STANDARD,Philadelphia,Philadelphia County,39.9474,-75.1473
+19107,STANDARD,Philadelphia,Philadelphia County,39.9487,-75.1593
+19108,PO BOX,Philadelphia,Philadelphia County,39.9598,-75.1616
+19109,STANDARD,Philadelphia,Philadelphia County,39.9496,-75.1637
+19110,STANDARD,Philadelphia,Philadelphia County,39.9502,-75.1636
+19111,STANDARD,Philadelphia,Philadelphia County,40.0596,-75.0818
+19112,STANDARD,Philadelphia,Philadelphia County,39.8893,-75.1782
+19113,STANDARD,Philadelphia,Delaware County,39.865,-75.2752
+19114,STANDARD,Philadelphia,Philadelphia County,40.0634,-74.999
+19115,STANDARD,Philadelphia,Philadelphia County,40.0903,-75.041
+19116,STANDARD,Philadelphia,Philadelphia County,40.1166,-75.0198
+19118,STANDARD,Philadelphia,Philadelphia County,40.0723,-75.2034
+19119,STANDARD,Philadelphia,Philadelphia County,40.0547,-75.1866
+19120,STANDARD,Philadelphia,Philadelphia County,40.0343,-75.1213
+19121,STANDARD,Philadelphia,Philadelphia County,39.9811,-75.174
+19122,STANDARD,Philadelphia,Philadelphia County,39.978,-75.1459
+19123,STANDARD,Philadelphia,Philadelphia County,39.966,-75.151
+19124,STANDARD,Philadelphia,Philadelphia County,40.0178,-75.0895
+19125,STANDARD,Philadelphia,Philadelphia County,39.9788,-75.1262
+19126,STANDARD,Philadelphia,Philadelphia County,40.0568,-75.1379
+19127,STANDARD,Philadelphia,Philadelphia County,40.0275,-75.2242
+19128,STANDARD,Philadelphia,Philadelphia County,40.0402,-75.2231
+19129,STANDARD,Philadelphia,Philadelphia County,40.0118,-75.1861
+19130,STANDARD,Philadelphia,Philadelphia County,39.9677,-75.1735
+19131,STANDARD,Philadelphia,Philadelphia County,39.9845,-75.2282
+19132,STANDARD,Philadelphia,Philadelphia County,39.9954,-75.1698
+19133,STANDARD,Philadelphia,Philadelphia County,39.9925,-75.1415
+19134,STANDARD,Philadelphia,Philadelphia County,39.9925,-75.1133
+19135,STANDARD,Philadelphia,Philadelphia County,40.0247,-75.0518
+19136,STANDARD,Philadelphia,Philadelphia County,40.0422,-75.0244
+19137,STANDARD,Philadelphia,Philadelphia County,40.0008,-75.0727
+19138,STANDARD,Philadelphia,Philadelphia County,40.0568,-75.1569
+19139,STANDARD,Philadelphia,Philadelphia County,39.9612,-75.2303
+19140,STANDARD,Philadelphia,Philadelphia County,40.0118,-75.1456
+19141,STANDARD,Philadelphia,Philadelphia County,40.0365,-75.1451
+19142,STANDARD,Philadelphia,Philadelphia County,39.9223,-75.2338
+19143,STANDARD,Philadelphia,Philadelphia County,39.9448,-75.2288
+19144,STANDARD,Philadelphia,Philadelphia County,40.0338,-75.1731
+19145,STANDARD,Philadelphia,Philadelphia County,39.9227,-75.1812
+19146,STANDARD,Philadelphia,Philadelphia County,39.9379,-75.1794
+19147,STANDARD,Philadelphia,Philadelphia County,39.9362,-75.1563
+19148,STANDARD,Philadelphia,Philadelphia County,39.9207,-75.1595
+19149,STANDARD,Philadelphia,Philadelphia County,40.0369,-75.0664
+19150,STANDARD,Philadelphia,Philadelphia County,40.0726,-75.1706
+19151,STANDARD,Philadelphia,Philadelphia County,39.9772,-75.2545
+19152,STANDARD,Philadelphia,Philadelphia County,40.0606,-75.0471
+19153,STANDARD,Philadelphia,Philadelphia County,39.9055,-75.2444
+19154,STANDARD,Philadelphia,Philadelphia County,40.0897,-74.9781
+19155,PO BOX,Philadelphia,Philadelphia County,40.0018,-75.1179
+19160,PO BOX,Philadelphia,Philadelphia County,40.0018,-75.1179
+19161,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19162,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19170,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19171,UNIQUE,Philadelphia,Philadelphia County,39.9523,-75.1638
+19172,UNIQUE,Philadelphia,Philadelphia County,39.9473,-75.15
+19173,UNIQUE,Philadelphia,Philadelphia County,39.9523,-75.1638
+19175,UNIQUE,Philadelphia,Philadelphia County,39.9906,-75.1296
+19176,PO BOX,Philadelphia,Philadelphia County,39.9522,-75.1642
+19177,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19178,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19179,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19181,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19182,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19183,UNIQUE,Philadelphia,Philadelphia County,39.9523,-75.1638
+19184,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19185,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19187,UNIQUE,Philadelphia,Philadelphia County,39.9523,-75.1638
+19188,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19190,UNIQUE,Philadelphia,Philadelphia County,39.9484,-75.1442
+19191,UNIQUE,Philadelphia,Philadelphia County,39.9523,-75.1638
+19192,UNIQUE,Philadelphia,Philadelphia County,39.9511,-75.1676
+19193,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19194,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19195,UNIQUE,Philadelphia,Philadelphia County,39.9525,-75.1645
+19196,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19197,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19244,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19255,UNIQUE,Philadelphia,Philadelphia County,40.0018,-75.1179
+19301,STANDARD,Paoli,Chester County,40.0426,-75.4827
+19310,STANDARD,Atglen,Chester County,39.9458,-75.9703
+19311,STANDARD,Avondale,Chester County,39.8219,-75.7687
+19312,STANDARD,Berwyn,Chester County,40.0412,-75.4475
+19316,PO BOX,Brandamore,Chester County,40.055,-75.8378
+19317,STANDARD,Chadds Ford,Delaware County,39.8648,-75.5885
+19318,PO BOX,Chatham,Chester County,39.8524,-75.8118
+19319,STANDARD,Cheyney,Delaware County,39.9209,-75.5222
+19320,STANDARD,Coatesville,Chester County,39.9843,-75.8253
+19330,STANDARD,Cochranville,Chester County,39.8757,-75.9214
+19331,PO BOX,Concordville,Delaware County,39.8823,-75.5165
+19333,STANDARD,Devon,Chester County,40.0452,-75.4227
+19335,STANDARD,Downingtown,Chester County,40.0161,-75.7183
+19339,UNIQUE,Concordville,Delaware County,39.934,-75.406
+19340,UNIQUE,Concordville,Delaware County,39.8851,-75.5202
+19341,STANDARD,Exton,Chester County,40.0468,-75.6432
+19342,STANDARD,Glen Mills,Delaware County,39.9015,-75.5049
+19343,STANDARD,Glenmoore,Chester County,40.0846,-75.7711
+19344,STANDARD,Honey Brook,Chester County,40.0832,-75.8843
+19345,PO BOX,Immaculata,Chester County,40.0295,-75.5645
+19346,PO BOX,Kelton,Chester County,39.8087,-75.878
+19347,PO BOX,Kemblesville,Chester County,39.749,-75.8241
+19348,STANDARD,Kennett Square,Chester County,39.855,-75.7
+19350,STANDARD,Landenberg,Chester County,39.7696,-75.7807
+19351,PO BOX,Lewisville,Chester County,39.7226,-75.8749
+19352,STANDARD,Lincoln University,Chester County,39.7816,-75.8878
+19353,PO BOX,Lionville,Chester County,40.0132,-75.499
+19354,PO BOX,Lyndell,Chester County,40.0582,-75.7433
+19355,STANDARD,Malvern,Chester County,40.0468,-75.531
+19357,PO BOX,Mendenhall,Chester County,39.854,-75.6413
+19358,PO BOX,Modena,Chester County,39.9621,-75.8025
+19360,PO BOX,New London,Chester County,39.7261,-75.7857
+19362,STANDARD,Nottingham,Chester County,39.7441,-76.0356
+19363,STANDARD,Oxford,Chester County,39.7827,-75.9815
+19365,STANDARD,Parkesburg,Chester County,39.9654,-75.926
+19366,PO BOX,Pocopson,Chester County,39.9004,-75.6258
+19367,PO BOX,Pomeroy,Chester County,39.9643,-75.8866
+19369,PO BOX,Sadsburyville,Chester County,39.9903,-75.8936
+19371,PO BOX,Suplee,Chester County,40.0995,-75.8791
+19372,STANDARD,Thorndale,Chester County,39.9984,-75.759
+19373,STANDARD,Thornton,Delaware County,39.9041,-75.5313
+19374,STANDARD,Toughkenamon,Chester County,39.8315,-75.7574
+19375,PO BOX,Unionville,Chester County,39.8954,-75.7344
+19376,PO BOX,Wagontown,Chester County,39.9832,-75.7481
+19380,STANDARD,West Chester,Chester County,39.9845,-75.5962
+19381,PO BOX,West Chester,Chester County,39.961,-75.608
+19382,STANDARD,West Chester,Chester County,39.9441,-75.5882
+19383,UNIQUE,West Chester,Chester County,39.961,-75.608
+19388,UNIQUE,West Chester,Chester County,39.96,-75.61
+19390,STANDARD,West Grove,Chester County,39.8253,-75.8374
+19395,PO BOX,Westtown,Chester County,39.9328,-75.5448
+19397,PO BOX,Southeastern,Chester County,39.9833,-75.5125
+19398,PO BOX,Southeastern,Chester County,39.9833,-75.5125
+19399,PO BOX,Southeastern,Chester County,39.9833,-75.5125
+19401,STANDARD,Norristown,Montgomery County,40.1245,-75.3304
+19403,STANDARD,Norristown,Montgomery County,40.1496,-75.3796
+19404,PO BOX,Norristown,Montgomery County,40.2119,-75.3559
+19405,STANDARD,Bridgeport,Montgomery County,40.103,-75.3402
+19406,STANDARD,King Of Prussia,Montgomery County,40.0956,-75.3737
+19407,PO BOX,Audubon,Montgomery County,40.2119,-75.3559
+19408,PO BOX,Eagleville,Montgomery County,40.1566,-75.4131
+19409,PO BOX,Fairview Village,Montgomery County,40.1579,-75.3871
+19415,UNIQUE,Eagleville,Montgomery County,40.1572,-75.406
+19420,PO BOX,Arcola,Montgomery County,40.18,-75.44
+19421,PO BOX,Birchrunville,Chester County,39.9832,-75.7481
+19422,STANDARD,Blue Bell,Montgomery County,40.1576,-75.2799
+19423,PO BOX,Cedars,Montgomery County,40.2174,-75.365
+19424,UNIQUE,Blue Bell,Montgomery County,40.1523,-75.2663
+19425,STANDARD,Chester Springs,Chester County,40.0978,-75.6398
+19426,STANDARD,Collegeville,Montgomery County,40.1913,-75.4373
+19428,STANDARD,Conshohocken,Montgomery County,40.0825,-75.3044
+19429,UNIQUE,Conshohocken,Montgomery County,40.0793,-75.3016
+19430,PO BOX,Creamery,Montgomery County,40.1851,-75.42
+19432,PO BOX,Devault,Chester County,40.0796,-75.56
+19435,STANDARD,Frederick,Montgomery County,40.3275,-75.5692
+19436,STANDARD,Gwynedd,Montgomery County,40.2021,-75.2507
+19437,PO BOX,Gwynedd Valley,Montgomery County,40.1811,-75.2579
+19438,STANDARD,Harleysville,Montgomery County,40.2659,-75.3883
+19440,STANDARD,Hatfield,Montgomery County,40.2778,-75.2975
+19441,UNIQUE,Harleysville,Montgomery County,40.2795,-75.3871
+19442,PO BOX,Kimberton,Chester County,40.1307,-75.5721
+19443,PO BOX,Kulpsville,Montgomery County,40.241,-75.3439
+19444,STANDARD,Lafayette Hill,Montgomery County,40.0816,-75.2541
+19446,STANDARD,Lansdale,Montgomery County,40.2378,-75.2955
+19450,PO BOX,Lederach,Montgomery County,40.2119,-75.3559
+19451,PO BOX,Mainland,Montgomery County,40.2119,-75.3559
+19453,STANDARD,Mont Clare,Montgomery County,40.1364,-75.4999
+19454,STANDARD,North Wales,Montgomery County,40.2166,-75.2565
+19455,UNIQUE,North Wales,Montgomery County,40.2109,-75.2782
+19456,PO BOX,Oaks,Montgomery County,40.1318,-75.4596
+19457,PO BOX,Parker Ford,Chester County,40.1995,-75.5838
+19460,STANDARD,Phoenixville,Chester County,40.1267,-75.5272
+19462,STANDARD,Plymouth Meeting,Montgomery County,40.1077,-75.2796
+19464,STANDARD,Pottstown,Montgomery County,40.2635,-75.6172
+19465,STANDARD,Pottstown,Chester County,40.1945,-75.671
+19468,STANDARD,Royersford,Montgomery County,40.2075,-75.5329
+19470,PO BOX,Saint Peters,Chester County,40.1867,-75.7288
+19472,PO BOX,Sassamansville,Montgomery County,40.3448,-75.5775
+19473,STANDARD,Schwenksville,Montgomery County,40.2471,-75.4602
+19474,PO BOX,Skippack,Montgomery County,40.2251,-75.4031
+19475,STANDARD,Spring City,Chester County,40.1765,-75.5697
+19477,STANDARD,Spring House,Montgomery County,40.1839,-75.2327
+19478,PO BOX,Spring Mount,Montgomery County,40.2759,-75.4618
+19480,PO BOX,Uwchland,Chester County,40.0768,-75.6884
+19481,PO BOX,Valley Forge,Montgomery County,40.0923,-75.4537
+19482,PO BOX,Valley Forge,Montgomery County,40.0803,-75.4554
+19483,UNIQUE,Valley Forge,Montgomery County,40.08,-75.41
+19484,PO BOX,Valley Forge,Montgomery County,40.1109,-75.4027
+19485,PO BOX,Valley Forge,Montgomery County,40.09,-75.47
+19486,PO BOX,West Point,Montgomery County,40.2033,-75.3019
+19487,UNIQUE,King Of Prussia,Montgomery County,40.1,-75.47
+19488,UNIQUE,Norristown,Montgomery County,40.09,-75.37
+19489,UNIQUE,Norristown,Montgomery County,40.1,-75.47
+19490,PO BOX,Worcester,Montgomery County,40.1929,-75.3576
+19492,STANDARD,Zieglerville,Montgomery County,40.2817,-75.4955
+19493,UNIQUE,Valley Forge,Montgomery County,40.0971,-75.4696
+19494,UNIQUE,Valley Forge,Montgomery County,40.0971,-75.4696
+19495,UNIQUE,Valley Forge,Montgomery County,40.0971,-75.4696
+19496,UNIQUE,Valley Forge,Montgomery County,40.0971,-75.4696
+19501,PO BOX,Adamstown,Lancaster County,40.2423,-76.0577
+19503,STANDARD,Bally,Berks County,40.405,-75.5769
+19504,STANDARD,Barto,Berks County,40.3815,-75.5749
+19505,STANDARD,Bechtelsville,Berks County,40.3795,-75.6257
+19506,STANDARD,Bernville,Berks County,40.4551,-76.1247
+19507,STANDARD,Bethel,Berks County,40.4808,-76.2742
+19508,STANDARD,Birdsboro,Berks County,40.2563,-75.8344
+19510,STANDARD,Blandon,Berks County,40.4435,-75.8837
+19511,PO BOX,Bowers,Berks County,40.4821,-75.7435
+19512,STANDARD,Boyertown,Berks County,40.3339,-75.6604
+19516,PO BOX,Centerport,Berks County,40.4858,-76.006
+19518,STANDARD,Douglassville,Berks County,40.2709,-75.7397
+19519,PO BOX,Earlville,Berks County,40.319,-75.7334
+19520,STANDARD,Elverson,Chester County,40.1568,-75.7866
+19522,STANDARD,Fleetwood,Berks County,40.4473,-75.8185
+19523,PO BOX,Geigertown,Berks County,40.2026,-75.8363
+19525,STANDARD,Gilbertsville,Montgomery County,40.3059,-75.5953
+19526,STANDARD,Hamburg,Berks County,40.5488,-75.9874
+19529,STANDARD,Kempton,Berks County,40.6328,-75.8513
+19530,STANDARD,Kutztown,Berks County,40.5214,-75.7774
+19533,STANDARD,Leesport,Berks County,40.4152,-75.9944
+19534,STANDARD,Lenhartsville,Berks County,40.5736,-75.865
+19535,PO BOX,Limekiln,Berks County,40.3356,-75.801
+19536,PO BOX,Lyon Station,Berks County,40.4805,-75.7603
+19538,PO BOX,Maxatawny,Berks County,40.5426,-75.6888
+19539,STANDARD,Mertztown,Berks County,40.4992,-75.6872
+19540,STANDARD,Mohnton,Berks County,40.2584,-75.9833
+19541,STANDARD,Mohrsville,Berks County,40.4783,-76.0125
+19542,PO BOX,Monocacy Station,Berks County,40.26,-75.77
+19543,STANDARD,Morgantown,Berks County,40.1552,-75.8998
+19544,PO BOX,Mount Aetna,Berks County,40.4187,-76.2944
+19545,PO BOX,New Berlinville,Berks County,40.3397,-75.6302
+19547,STANDARD,Oley,Berks County,40.3833,-75.7706
+19548,PO BOX,Pine Forge,Berks County,40.2829,-75.6907
+19549,PO BOX,Port Clinton,Schuylkill County,40.5818,-76.0267
+19550,PO BOX,Rehrersburg,Berks County,40.4553,-76.2453
+19551,STANDARD,Robesonia,Berks County,40.3553,-76.1366
+19554,PO BOX,Shartlesville,Berks County,40.5129,-76.1044
+19555,STANDARD,Shoemakersville,Berks County,40.4955,-75.9603
+19559,PO BOX,Strausstown,Berks County,40.4945,-76.1825
+19560,STANDARD,Temple,Berks County,40.4025,-75.9046
+19562,STANDARD,Topton,Berks County,40.5029,-75.7015
+19564,PO BOX,Virginville,Berks County,40.524,-75.873
+19565,STANDARD,Wernersville,Berks County,40.3293,-76.0901
+19567,STANDARD,Womelsdorf,Berks County,40.3743,-76.1985
+19601,STANDARD,Reading,Berks County,40.3466,-75.9351
+19602,STANDARD,Reading,Berks County,40.3306,-75.9192
+19603,PO BOX,Reading,Berks County,40.3884,-75.9631
+19604,STANDARD,Reading,Berks County,40.3507,-75.9143
+19605,STANDARD,Reading,Berks County,40.3886,-75.9328
+19606,STANDARD,Reading,Berks County,40.3351,-75.875
+19607,STANDARD,Reading,Berks County,40.2995,-75.9876
+19608,STANDARD,Reading,Berks County,40.3113,-76.0345
+19609,STANDARD,Reading,Berks County,40.328,-75.9908
+19610,STANDARD,Reading,Berks County,40.338,-75.978
+19611,STANDARD,Reading,Berks County,40.325,-75.9442
+19612,PO BOX,Reading,Berks County,40.4389,-75.8853
+19640,UNIQUE,Reading,Berks County,40.36,-75.91

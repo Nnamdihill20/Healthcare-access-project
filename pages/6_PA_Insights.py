@@ -7,6 +7,11 @@ functions the /insights/pa API endpoint uses, so the page and the API always
 agree. The file has one row per clinician, enrollment, group and address, so
 anything counted as "clinicians" is de-duplicated on NPI first.
 
+The statewide map places each practice at its ZIP code's centroid. With a
+specialty picked, the map can instead show how far every residential ZIP code
+is from the nearest clinician of that specialty, and where the farthest-first
+planner would put k new practices to shorten the longest of those distances.
+
 Author: Ian DeGonia
 """
 
@@ -17,6 +22,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import altair as alt  # noqa: E402
+import pandas as pd  # noqa: E402
+import pydeck as pdk  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from healthcare_access import insights, ui  # noqa: E402
@@ -53,6 +60,93 @@ ui.figures([
     (f"{stats.full_assignment_share:.1%}", "accept Medicare's amount in full", "amber"),
     (f"{stats.telehealth_share:.1%}", "offer telehealth"),
 ])
+
+
+
+@st.cache_data(show_spinner="Measuring distances across the state")
+def _gaps(specialty, k):
+    return insights.specialty_gaps(_load(specialty), specialty, k)
+
+
+st.subheader("Map of Pennsylvania")
+by_zip = insights.clinicians_by_zip(data)
+if by_zip.empty:
+    st.info("No ZIP code positions found. Run `python scripts/make_zip_centroids.py` to make "
+            "data/zip_centroids_PA.csv.")
+else:
+    views = ["Where they practice"] + (["Farthest from this specialty"] if choice else [])
+    view = st.radio("Show", views, horizontal=True, label_visibility="collapsed")
+
+    if view == "Where they practice":
+        # One circle per ZIP code. Area grows with the number of clinicians, so
+        # the radius goes with the square root of the count.
+        circles = by_zip.assign(
+            radius_m=(by_zip["clinicians"] ** 0.5) * 450,
+            name=lambda d: d["city"] + " " + d["zip"],
+            detail=lambda d: d["clinicians"].map("{:,} clinicians".format))
+        layer = pdk.Layer("ScatterplotLayer", data=circles, get_position="[lon, lat]",
+                          get_radius="radius_m", get_fill_color=ui.RGB_SPRUCE + [120],
+                          get_line_color=[255, 255, 255], line_width_min_pixels=1,
+                          stroked=True, pickable=True, radius_min_pixels=2)
+        ui.deck([layer], circles, tooltip="<b>{name}</b><br/>{detail}", height=480)
+        st.caption(f"Circle area is proportional to the clinicians practicing in each ZIP code. "
+                   f"{len(by_zip):,} ZIP codes; practices in ZIP codes without a known position "
+                   "are not drawn.")
+    else:
+        k = st.slider("New practices to place", 1, 15, 5)
+        gaps = _gaps(choice, k)
+        plan, demand = gaps.plan, gaps.demand
+        worst = max(plan.radius_before_km, 1.0)
+        ui.figures([
+            (f"{len(gaps.existing):,}", "ZIP codes with this specialty"),
+            (f"{plan.radius_before_km:.0f} km", "farthest any town is today", "harbor"),
+            (f"{plan.radius_after_km:.0f} km", f"with {len(plan.sites)} new practice(s)", "amber"),
+            (f"{(demand['km_today'] > 30).mean():.0%}", "of residential ZIP codes over 30 km away"),
+        ])
+        # Residential ZIP codes colored by distance to the nearest clinician of
+        # this specialty, existing ZIP codes in spruce, proposed ones in amber.
+        towns = demand.assign(
+            color=[ui.distance_rgb(km, worst) for km in demand["km_today"]],
+            name=lambda d: d["city"] + " " + d["zip"],
+            detail=lambda d: d["km_today"].map("{:.0f} km today".format)
+                             + d["km_after"].map(", {:.0f} km with the proposed practices".format))
+        sites = demand.iloc[plan.sites].assign(
+            name=lambda d: [f"Proposed practice {n + 1}: {c}" for n, c in enumerate(d["city"])],
+            detail=lambda d: d["county"], radius_m=plan.radius_after_km * 1000)
+        layers = [
+            ui.rings(sites, "radius_m", ui.RGB_AMBER),
+            pdk.Layer("ScatterplotLayer", data=towns, get_position="[lon, lat]",
+                      get_fill_color="color", radius_min_pixels=3, radius_max_pixels=9,
+                      get_radius=900, pickable=True, opacity=0.85),
+            ui.dots(gaps.existing.assign(name=lambda d: d["city"] + " " + d["zip"],
+                                         detail=lambda d: d["clinicians"].map(
+                                             "{:,} in this ZIP code".format)),
+                    ui.RGB_INK, 4, alpha=200),
+            ui.dots(sites, ui.RGB_AMBER, 10, alpha=255),
+        ]
+        map_col, side = st.columns([3, 2], gap="large")
+        with map_col:
+            ui.legend([("Has this specialty", ui.INK), ("Proposed practices", ui.AMBER)])
+            ui.distance_scale(worst, f"Distance today to the nearest {choice.title()} clinician")
+            ui.deck(layers, towns, tooltip="<b>{name}</b><br/>{detail}", height=480)
+            st.caption("Amber rings show the longest remaining trip after the proposed "
+                       "practices open. Distances are straight-line between ZIP code centroids.")
+        with side:
+            st.markdown("**Farthest towns today**")
+            far = demand.nlargest(10, "km_today")[["city", "county", "km_today", "km_after"]]
+            far["county"] = far["county"].str.replace(" County", "", regex=False)
+            st.dataframe(far.rename(columns={"city": "Town", "county": "County",
+                                             "km_today": "Km today", "km_after": "Km after"})
+                         .round(1),
+                         hide_index=True, width="stretch")
+            curve = pd.DataFrame({"Practices added": range(0, len(plan.radius_history_km) + 1),
+                                  "Longest trip (km)": [plan.radius_before_km]
+                                  + plan.radius_history_km})
+            st.altair_chart(alt.Chart(curve).mark_line(point=True, color=ui.SPRUCE).encode(
+                x=alt.X("Practices added:Q", axis=alt.Axis(tickMinStep=1)),
+                y=alt.Y("Longest trip (km):Q", scale=alt.Scale(zero=True)),
+                tooltip=["Practices added", alt.Tooltip("Longest trip (km):Q", format=".1f")],
+            ).properties(height=200), width="stretch")
 
 left, right = st.columns(2, gap="large")
 with left:

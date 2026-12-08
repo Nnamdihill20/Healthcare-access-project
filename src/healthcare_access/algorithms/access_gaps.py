@@ -67,6 +67,21 @@ def _radius(dist: Sequence[float]) -> float:
     return max(dist) if dist else 0.0
 
 
+def nearest_distances(points: Sequence[Point], sites: Sequence[Point]) -> List[float]:
+    """Distance in km from each point to its nearest site, O(|points| * |sites|).
+
+    A point with no sites at all gets infinity.
+    """
+    inf = float("inf")
+    dist = [inf] * len(points)
+    for i, (la, lo) in enumerate(points):
+        for (sla, slo) in sites:
+            d = haversine_km(la, lo, sla, slo)
+            if d < dist[i]:
+                dist[i] = d
+    return dist
+
+
 def farthest_first(patients: Sequence[Point], existing: Sequence[Point], k: int) -> GapPlan:
     """Open up to k sites at patient locations, farthest-first (see module docstring)."""
     if k < 1:
@@ -77,13 +92,9 @@ def farthest_first(patients: Sequence[Point], existing: Sequence[Point], k: int)
 
     inf = float("inf")
     # dist[i] = distance from patient i to the nearest open site so far.
-    # Starts at infinity, then shrinks as existing care and new sites are added.
-    dist = [inf] * n
-    for i, (la, lo) in enumerate(patients):
-        for (ela, elo) in existing:
-            d = haversine_km(la, lo, ela, elo)
-            if d < dist[i]:
-                dist[i] = d
+    # Starts at the distance to existing care (infinity if there is none),
+    # then shrinks as new sites are added.
+    dist = nearest_distances(patients, existing)
     # With no existing care every distance is still infinite; the page shows
     # "none yet" in that case instead of a number.
     radius_before = _radius(dist) if existing else inf

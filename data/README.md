@@ -5,6 +5,7 @@
 | `payer_endpoints.json` | Insurer FHIR provider-directory base URLs (public, no login) |
 | `toy/` | Hand-built verification example used in report Section 5 |
 | `DAC_PA_complete.csv.gz` | Complete Pennsylvania rows of the CMS Doctors and Clinicians file, all 31 columns (182,191 rows, 77,131 clinicians; pulled from the CMS Provider Data Catalog API on 2026-12-01) |
+| `zip_centroids_PA.csv` | A latitude and longitude for each Pennsylvania ZIP code, used to place CMS practices on the statewide map (made by `scripts/make_zip_centroids.py` from the `zipcodes` package) |
 | `clinicians_<STATES>.csv.gz` | Slim state subset of the CMS Doctors and Clinicians file (created by the script below) |
 
 Provider data is fetched live (see the main README) and cached under

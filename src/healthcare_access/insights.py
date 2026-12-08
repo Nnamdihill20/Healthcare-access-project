@@ -14,10 +14,12 @@ Author: Ian DeGonia
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Optional
 
 import pandas as pd
 
+from .algorithms.access_gaps import GapPlan, farthest_first, nearest_distances
 from .sources import cms_local
 
 
@@ -104,3 +106,69 @@ def thinnest_specialty_coverage(frame: pd.DataFrame, specialty: str, n: int = 15
     out = out[out["all_clinicians"] >= 20].astype(int)
     out = out.sort_values(["specialty_clinicians", "all_clinicians"], ascending=[True, False])
     return out.head(n).rename_axis("city").reset_index().assign(city=lambda d: d["city"].str.title())
+
+
+# ---------------------------------------------------------------------------
+# Statewide maps
+#
+# The CMS file has ZIP codes but no coordinates, so each practice is placed at
+# its ZIP code's centroid (data/zip_centroids_PA.csv, made by
+# scripts/make_zip_centroids.py). Distances between centroids are accurate to
+# a few kilometers, which is fine at the scale of a state.
+# ---------------------------------------------------------------------------
+
+CENTROIDS = cms_local.DATA_DIR / "zip_centroids_PA.csv"
+
+
+@lru_cache(maxsize=1)
+def zip_centroids() -> pd.DataFrame:
+    """zip, type, city, county, lat, lon for every Pennsylvania ZIP code with a
+    position. Empty if the file has not been made."""
+    if not CENTROIDS.exists():
+        return pd.DataFrame(columns=["zip", "type", "city", "county", "lat", "lon"])
+    return pd.read_csv(CENTROIDS, dtype={"zip": str})
+
+
+def clinicians_by_zip(frame: pd.DataFrame) -> pd.DataFrame:
+    """Clinicians practicing in each ZIP code, with the ZIP's position.
+
+    A clinician with offices in two ZIP codes counts once in each. ZIP codes
+    without a known position are dropped (the caller can compare totals to
+    see how many).
+    """
+    cols = ["zip", "city", "county", "lat", "lon", "clinicians"]
+    if frame.empty:
+        return pd.DataFrame(columns=cols)
+    zips = frame.assign(zip=frame["zip"].astype(str).str[:5])
+    counts = zips.drop_duplicates(["npi", "zip"]).groupby("zip")["npi"].nunique()
+    counts = counts.rename("clinicians").reset_index()
+    return counts.merge(zip_centroids(), on="zip")[cols]
+
+
+@dataclass(frozen=True)
+class SpecialtyGaps:
+    plan: GapPlan               # farthest-first result over residential ZIP codes
+    demand: pd.DataFrame        # residential ZIP codes; km_today to the nearest clinician now,
+                                # km_after once the planned practices open
+    existing: pd.DataFrame      # ZIP codes that have at least one such clinician
+
+
+def specialty_gaps(frame: pd.DataFrame, specialty: str, k: int) -> SpecialtyGaps:
+    """Where in the state is farthest from a clinician of ``specialty``, and
+    which k ZIP codes would shrink that distance the most.
+
+    Demand points are the residential (STANDARD) ZIP codes; existing care is
+    every ZIP code with at least one clinician whose primary specialty
+    contains ``specialty``. The planner is the same farthest-first
+    2-approximation as the Access Gaps page, so with n residential ZIPs and
+    E ZIPs that already have the specialty it runs in O(n(E + k)).
+    """
+    spec = frame[frame["primary_specialty"].str.contains(specialty, case=False, regex=False)]
+    existing = clinicians_by_zip(spec)
+    demand = zip_centroids()
+    demand = demand[demand["type"] == "STANDARD"].reset_index(drop=True)
+    points = list(zip(demand["lat"], demand["lon"]))
+    care = list(zip(existing["lat"], existing["lon"]))
+    plan = farthest_first(points, care, k)
+    return SpecialtyGaps(plan, demand.assign(km_today=nearest_distances(points, care),
+                                             km_after=plan.nearest_km), existing)

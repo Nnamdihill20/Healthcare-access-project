@@ -38,6 +38,11 @@ MIST = "#6B7C85"
 RGB_SPRUCE = [31, 111, 92]
 RGB_HARBOR = [47, 109, 181]
 RGB_AMBER = [224, 165, 38]
+# Existing care on maps that color everything else by distance.
+RGB_INK = [27, 42, 51]
+# Used only for the far end of the distance scale on maps.
+BRICK = "#B5452F"
+RGB_BRICK = [181, 69, 47]
 
 # All custom styling in one place. Every page injects it through page() or
 # styles_only(). Class names start with ha- so they can't clash with
@@ -102,6 +107,11 @@ section[data-testid="stSidebar"] { background: #E8EFEC; }
   .ha-result { grid-template-columns: 4rem 1fr; }
   .ha-result .phone { grid-column: 2; }
 }
+/* Gradient key for maps colored by distance (ui.distance_scale). */
+.ha-scale { margin: .2rem 0 .6rem; max-width: 22rem; font-size: .8rem; color: #6B7C85; }
+.ha-scale .t { display: block; margin-bottom: .2rem; }
+.ha-scale .bar { display: block; height: .5rem; border-radius: .25rem; }
+.ha-scale .ends { display: flex; justify-content: space-between; margin-top: .15rem; }
 </style>
 """
 
@@ -242,3 +252,36 @@ def clustered_marker_rows(points: Iterable[Tuple[Optional[float], Optional[float
             "count": n,
         })
     return rows
+
+
+def distance_rgb(km: float, worst_km: float) -> List[int]:
+    """Color for a distance on a spruce -> amber -> brick scale.
+
+    0 km is spruce, worst_km / 2 is amber and worst_km or more is brick, with
+    straight-line blending in RGB between the stops. Used to color patients or
+    ZIP codes by how far they are from care.
+    """
+    if worst_km <= 0:
+        return list(RGB_SPRUCE)
+    t = min(max(km / worst_km, 0.0), 1.0) * 2      # 0..2 across the two segments
+    lo, hi = (RGB_SPRUCE, RGB_AMBER) if t <= 1 else (RGB_AMBER, RGB_BRICK)
+    t = t if t <= 1 else t - 1
+    return [round(a + (b - a) * t) for a, b in zip(lo, hi)]
+
+
+def distance_scale(worst_km: float, label: str = "Distance to nearest care") -> None:
+    """A small gradient bar explaining distance_rgb, with its end values."""
+    st.markdown(
+        f'<div class="ha-scale"><span class="t">{label}</span>'
+        f'<span class="bar" style="background:linear-gradient(90deg,{SPRUCE},{AMBER},{BRICK})">'
+        f'</span><span class="ends"><span>0 km</span><span>{worst_km / 2:.0f} km</span>'
+        f'<span>{worst_km:.0f}+ km</span></span></div>', unsafe_allow_html=True)
+
+
+def rings(frame: pd.DataFrame, radius_col: str, rgb: List[int]) -> pdk.Layer:
+    """Translucent circles of a real-world radius (meters in ``radius_col``)
+    around each row's lat/lon, for showing how far a site reaches."""
+    return pdk.Layer("ScatterplotLayer", data=frame, get_position="[lon, lat]",
+                     get_radius=radius_col, get_fill_color=rgb + [22],
+                     get_line_color=rgb + [150], stroked=True, line_width_min_pixels=1,
+                     pickable=False)

@@ -153,10 +153,17 @@ def full_address(p):
 map_col, list_col = st.columns([5, 6], gap="large")
 with map_col:
     ui.legend([("You", ui.HARBOR), ("Providers", ui.SPRUCE)])
+    # Rings at 5 km, 10 km and the search limit show the distance at a glance.
+    # The map is framed on the results, so rings larger than that run off the edge.
+    radii = sorted({r for r in (5.0, 10.0, max_km) if r <= max_km})
+    circles = pd.DataFrame([{"lat": home[0], "lon": home[1], "radius_m": r * 1000}
+                            for r in radii])
     # Green dots for providers (size 7), a larger blue dot for the patient.
     # The patient layer goes last so it is drawn on top.
-    ui.deck([ui.dots(points, ui.RGB_SPRUCE, 7), ui.dots(you, ui.RGB_HARBOR, 10)],
+    ui.deck([ui.rings(circles, "radius_m", ui.RGB_HARBOR),
+             ui.dots(points, ui.RGB_SPRUCE, 7), ui.dots(you, ui.RGB_HARBOR, 10)],
             pd.concat([points, you]), tooltip="<b>{name}</b><br/>{detail}", height=520)
+    st.caption("Rings mark " + ", ".join(f"{r:g} km" for r in radii) + " from your address.")
 
 with list_col:
     # The list is plain HTML (styled by .ha-result in ui.py) because a
