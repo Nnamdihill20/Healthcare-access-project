@@ -74,11 +74,13 @@ Healthcare-access-project/
 │   └── ui.py                       Shared styling and map helpers
 ├── scripts/
 │   ├── prepare_clinicians.py       Shrinks the CMS national file to committable state subsets
-│   └── make_zip_centroids.py       ZIP code positions for the statewide map
+│   ├── make_zip_centroids.py       ZIP code positions for the statewide map
+│   └── make_county_outlines.py     County boundaries drawn under every map
 ├── data/
 │   ├── payer_endpoints.json        Insurer directory endpoints
 │   ├── clinicians_<STATES>.csv.gz  Prepared CMS subset (see data/README.md)
 │   ├── zip_centroids_PA.csv        A position for every Pennsylvania ZIP code
+│   ├── county_outlines_PA.geojson  County boundaries for the maps
 │   └── toy/                        Hand-traced verification example
 ├── tests/                          pytest verification suite
 ├── docs/                           Final report (PDF and Word) and report notes
@@ -110,6 +112,15 @@ Optional, recommended: prepare a local Medicare file for your state(s)
 ```bash
 python scripts/prepare_clinicians.py --download --states PA
 ```
+
+## Deploy on Render
+
+`render.yaml` describes one free Render web service that runs the Streamlit
+app. In the Render dashboard choose **New > Blueprint**, pick this repository
+and confirm. Render installs `requirements.txt` and starts Streamlit on the
+port it assigns; no API keys or secrets are needed. Pushes to `main` redeploy
+automatically. Free services sleep after 15 minutes without visitors, so the
+first page load after that takes about a minute.
 
 ## REST API
 

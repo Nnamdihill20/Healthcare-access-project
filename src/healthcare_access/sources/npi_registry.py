@@ -36,9 +36,10 @@ _SEX = {"F": "Female", "M": "Male"}
 
 
 def _clean(value: Any) -> str:
-    """NPPES pads empty name parts with "--"; treat those as blank."""
+    """NPPES pads empty name parts with "--", and some records spell out "NMN"
+    (no middle name); treat those as blank."""
     value = str(value or "").strip()
-    return "" if value in ("--", "-") else value
+    return "" if value.upper() in ("--", "-", "NMN") else value
 
 
 def _display_name(record: Dict[str, Any]) -> str:
