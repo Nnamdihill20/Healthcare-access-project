@@ -111,3 +111,11 @@ def test_insurer_lookup_unreachable_is_unknown(monkeypatch):
     monkeypatch.setattr(plannet, "request_json", down)
     assert plannet.in_directory(payer, _prov(set())) is None
     assert plannet.ping(payer) is False
+
+
+def test_no_middle_name_placeholder_is_dropped():
+    from healthcare_access.sources.npi_registry import parse_record
+    rec = {"number": "1234567893", "enumeration_type": "NPI-1",
+           "basic": {"first_name": "MARSIDA", "middle_name": "NMN", "last_name": "BEJTJA"},
+           "addresses": [], "taxonomies": []}
+    assert parse_record(rec).name == "Marsida Bejtja"
