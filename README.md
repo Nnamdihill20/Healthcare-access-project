@@ -74,11 +74,13 @@ Healthcare-access-project/
 │   └── ui.py                       Shared styling and map helpers
 ├── scripts/
 │   ├── prepare_clinicians.py       Shrinks the CMS national file to committable state subsets
-│   └── make_zip_centroids.py       ZIP code positions for the statewide map
+│   ├── make_zip_centroids.py       ZIP code positions for the statewide map
+│   └── make_county_outlines.py     County boundaries drawn under every map
 ├── data/
 │   ├── payer_endpoints.json        Insurer directory endpoints
 │   ├── clinicians_<STATES>.csv.gz  Prepared CMS subset (see data/README.md)
 │   ├── zip_centroids_PA.csv        A position for every Pennsylvania ZIP code
+│   ├── county_outlines_PA.geojson  County boundaries for the maps
 │   └── toy/                        Hand-traced verification example
 ├── tests/                          pytest verification suite
 ├── docs/                           Final report (PDF and Word) and report notes
