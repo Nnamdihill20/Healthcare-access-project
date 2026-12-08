@@ -180,18 +180,53 @@ def legend(items: Iterable[tuple]) -> None:
     st.markdown(f'<div class="ha-legend">{spans}</div>', unsafe_allow_html=True)
 
 
+COUNTIES = Path(__file__).resolve().parents[2] / "data" / "county_outlines_PA.geojson"
+
+
+@lru_cache(maxsize=1)
+def _county_outlines() -> Optional[dict]:
+    """County boundaries for Pennsylvania and its neighbors, or None if the
+    file (made by scripts/make_county_outlines.py) is missing."""
+    try:
+        import json
+        return json.loads(COUNTIES.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def county_layer() -> List[pdk.Layer]:
+    """Counties drawn under the data: Pennsylvania's lightly filled, the
+    neighboring states' as faint lines. Gives every map a sense of place even
+    when the web basemap can't be loaded."""
+    shapes = _county_outlines()
+    if shapes is None:
+        return []
+    return [pdk.Layer(
+        "GeoJsonLayer", data=shapes, stroked=True, filled=True,
+        get_fill_color="properties.pa ? [236, 242, 239, 200] : [246, 248, 247, 120]",
+        get_line_color="properties.pa ? [150, 168, 160, 220] : [190, 200, 196, 160]",
+        line_width_min_pixels=0.6, pickable=False)]
+
+
 def deck(layers: List[pdk.Layer], points: pd.DataFrame, tooltip: Optional[str] = None,
-         height: int = 460) -> None:
-    """Interactive map framed on ``points`` (needs lat/lon columns)."""
+         height: int = 460, frame: Optional[pd.DataFrame] = None) -> None:
+    """Interactive map framed on ``points`` (needs lat/lon columns), plus
+    ``frame`` when given.
+
+    County outlines go underneath ``layers`` so the map reads the same with or
+    without the web basemap."""
     if points.empty:
         st.info("Nothing to show on the map yet.")
         return
     # Zoom and center so every point fits, with a little margin.
-    view = pdk.data_utils.compute_view(points[["lon", "lat"]].values.tolist(), view_proportion=0.95)
+    # ``frame`` can add extra points to fit, such as the edge of a ring.
+    fit = points if frame is None else pd.concat([points[["lat", "lon"]], frame[["lat", "lon"]]])
+    view = pdk.data_utils.compute_view(fit[["lon", "lat"]].values.tolist(), 
+                                       view_proportion=0.95 if frame is None else 1.0)
     view.pitch = 0
     st.pydeck_chart(pdk.Deck(
         # "light" is pydeck's Carto basemap, which needs no API key.
-        layers=layers, initial_view_state=view, map_style="light",
+        layers=county_layer() + layers, initial_view_state=view, map_style="light",
         tooltip={"html": tooltip, "style": {"backgroundColor": INK, "color": "white",
                                             "fontFamily": "Public Sans, sans-serif",
                                             "fontSize": "13px"}} if tooltip else None,
@@ -278,10 +313,11 @@ def distance_scale(worst_km: float, label: str = "Distance to nearest care") -> 
         f'<span>{worst_km:.0f}+ km</span></span></div>', unsafe_allow_html=True)
 
 
-def rings(frame: pd.DataFrame, radius_col: str, rgb: List[int]) -> pdk.Layer:
-    """Translucent circles of a real-world radius (meters in ``radius_col``)
-    around each row's lat/lon, for showing how far a site reaches."""
+def rings(frame: pd.DataFrame, radius_col: str, rgb: List[int], filled: bool = True) -> pdk.Layer:
+    """Circles of a real-world radius (meters in ``radius_col``) around each
+    row's lat/lon, for showing how far a site reaches. filled=False draws the
+    outline only, for nested rings that would otherwise stack into a solid disc."""
     return pdk.Layer("ScatterplotLayer", data=frame, get_position="[lon, lat]",
-                     get_radius=radius_col, get_fill_color=rgb + [22],
+                     get_radius=radius_col, filled=filled, get_fill_color=rgb + [22],
                      get_line_color=rgb + [150], stroked=True, line_width_min_pixels=1,
                      pickable=False)
