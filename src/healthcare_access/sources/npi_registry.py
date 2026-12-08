@@ -1,5 +1,5 @@
 """
-NPPES NPI Registry (CMS) — every individual and organizational provider in
+NPPES NPI Registry (CMS): every individual and organizational provider in
 the United States.
 
 Endpoint : https://npiregistry.cms.hhs.gov/api/?version=2.1
@@ -44,8 +44,11 @@ def _display_name(record: Dict[str, Any]) -> str:
 def parse_record(record: Dict[str, Any]) -> Provider:
     """Convert one NPI Registry result into a Provider (not yet geocoded)."""
     addr = _location_address(record)
+    # address_2 is usually a suite or floor; it is kept because the geocoder
+    # ignores it and people need it to find the office.
     street = " ".join(x for x in (addr.get("address_1", ""), addr.get("address_2", "")) if x)
     taxonomies = frozenset(t["desc"] for t in record.get("taxonomies") or [] if t.get("desc"))
+    # NPPES stores ZIP+4 (e.g. 168021234); the app works with 5-digit ZIPs.
     zip5 = (addr.get("postal_code") or "")[:5]
     return Provider(
         npi=str(record["number"]),
@@ -78,11 +81,14 @@ def search(*, postal_code: Optional[str] = None, city: Optional[str] = None,
         if val:
             params[key] = val
 
+    # Page through the results 200 at a time. A provider can appear on two pages
+    # if the registry changes between requests, so NPIs already seen are skipped.
     providers: List[Provider] = []
     seen = set()
     skip = 0
     while len(providers) < max_results and skip <= MAX_SKIP:
         page = request_json(API_URL, {**params, "skip": skip})
+        # Bad queries come back as HTTP 200 with an "Errors" list, not an HTTP error.
         if "Errors" in page:
             raise ValueError("; ".join(e.get("description", "") for e in page["Errors"]))
         results = page.get("results") or []
@@ -91,6 +97,7 @@ def search(*, postal_code: Optional[str] = None, city: Optional[str] = None,
             if p.npi not in seen:
                 seen.add(p.npi)
                 providers.append(p)
+        # A short page means there are no more results.
         if len(results) < PAGE_SIZE:
             break
         skip += PAGE_SIZE

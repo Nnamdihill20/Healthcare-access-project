@@ -1,5 +1,5 @@
 """
-CMS Provider Data Catalog — Doctors and Clinicians National Downloadable File.
+CMS Provider Data Catalog: Doctors and Clinicians National Downloadable File.
 
 Every clinician enrolled in Medicare appears in this file (one row per
 clinician / enrollment / group / address). Presence of an NPI therefore means
@@ -22,6 +22,8 @@ from .http import SourceError, request_json
 
 DATASET_ID = "mj5m-pzi6"
 QUERY_URL = f"https://data.cms.gov/provider-data/api/1/datastore/query/{DATASET_ID}/0"
+# Keeps each request body small; 100 NPIs at up to ~15 rows each fits in
+# one 1500-row page.
 BATCH = 100          # NPIs per request
 
 
@@ -38,7 +40,7 @@ def _assignment_value(row: Dict[str, Any]) -> str:
 
 
 def parse_rows(rows: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, bool]]:
-    """NPI → {"enrolled": True, "accepts_assignment": bool}.
+    """NPI -> {"enrolled": True, "accepts_assignment": bool}.
 
     A clinician listed at several addresses accepts assignment if any row says
     "Y".
@@ -67,10 +69,12 @@ def medicare_status(npis: Iterable[str]) -> Dict[str, Dict[str, bool]]:
             "results": True,
             "keys": True,
         }
+        # The POST form with an "in" condition asks for all 100 NPIs at once.
         try:
             page = request_json(QUERY_URL, method="POST", json_body=body)
         except SourceError:
-            # Fallback: one GET per NPI using the documented query-string form.
+            # If the POST form is rejected, fall back to one GET per NPI using
+            # the documented query-string form. Slower, but always accepted.
             rows: List[Dict[str, Any]] = []
             for npi in chunk:
                 page = request_json(QUERY_URL, {

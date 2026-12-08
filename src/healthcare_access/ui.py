@@ -1,43 +1,174 @@
 """
-Small helpers shared by the Streamlit pages.
+Shared look and helpers for the Streamlit pages.
+
+Palette
+-------
+ink      #1B2A33   text
+paper    #F7F9F8   page background
+spruce   #1F6F5C   primary actions, providers on maps
+harbor   #2F6DB5   patients / "you" on maps
+amber    #E0A526   proposed sites and highlights
+mist     #6B7C85   secondary text
 
 Author: Ian DeGonia
 """
 
 from __future__ import annotations
 
-from typing import Dict, Iterable, List
+from typing import Iterable, List, Optional, Sequence
 
 import pandas as pd
+import pydeck as pdk
+import streamlit as st
 
-from .models import MEDICARE, SELF_PAY, Provider
-from .sources.plannet import load_payers
+from .sources.plannet import insurance_options  # noqa: F401  (re-exported for pages)
 
-# Map marker colours (RGBA) used consistently on every page.
-COLOR_PATIENT = [31, 119, 180, 160]
-COLOR_PROVIDER = [44, 160, 44, 200]
-COLOR_NEW_SITE = [214, 39, 40, 230]
+# Hex colors for CSS and Altair charts.
+INK = "#1B2A33"
+SPRUCE = "#1F6F5C"
+HARBOR = "#2F6DB5"
+AMBER = "#E0A526"
+MIST = "#6B7C85"
+
+# The same colors as RGB lists, which is what pydeck map layers expect.
+RGB_SPRUCE = [31, 111, 92]
+RGB_HARBOR = [47, 109, 181]
+RGB_AMBER = [224, 165, 38]
+
+# All custom styling in one place. Every page injects it through page() or
+# styles_only(). Class names start with ha- so they can't clash with
+# Streamlit's own classes.
+_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Set the family on the app root only; icons keep their own icon font. */
+.stApp, .stApp button, .stApp input, .stApp textarea {
+  font-family: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+}
+[data-testid="stIconMaterial"], .material-symbols-rounded {
+  font-family: 'Material Symbols Rounded' !important;
+}
+[data-testid="stPageLink-NavLink"] p { color: #1F6F5C; font-weight: 600; font-size: 1.02rem; }
+[data-testid="stPageLink-NavLink"]:hover p { text-decoration: underline; }
+h1, h2, h3 { color: #1B2A33; letter-spacing: -0.01em; }
+h1 { font-weight: 800; font-size: 2.35rem; line-height: 1.15; }
+h2 { font-weight: 700; font-size: 1.45rem; }
+h3 { font-weight: 600; font-size: 1.1rem; }
+.block-container { max-width: 1180px; padding-top: 2.2rem; }
+
+/* Page lede: the one sentence under each title */
+.ha-lede { font-size: 1.08rem; color: #3B4C56; max-width: 68ch; margin: -0.4rem 0 1.4rem; }
+
+/* Home hero: a full-bleed spruce band with the search promise */
+.ha-hero {
+  background: #1F6F5C; color: #F7F9F8; border-radius: 4px;
+  padding: 2.4rem 2.6rem 2.2rem; margin-bottom: 1.6rem;
+  background-image: repeating-linear-gradient(115deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 22px);
+}
+.ha-hero h1 { color: #F7F9F8; font-size: 2.6rem; max-width: 22ch; margin: 0 0 0.8rem; }
+.ha-hero p { font-size: 1.12rem; max-width: 60ch; margin: 0; opacity: 0.92; }
+.ha-hero strong { color: #F3CF7A; font-weight: 700; }
+
+/* Figures: plain numbers with a rule on the left, no card chrome */
+.ha-figure { border-left: 3px solid #1F6F5C; padding: 0.1rem 0 0.1rem 0.9rem; margin-bottom: 0.8rem; }
+.ha-figure .v { font-size: 1.75rem; font-weight: 700; color: #1B2A33; line-height: 1.1; }
+.ha-figure .l { font-size: 0.9rem; color: #6B7C85; }
+.ha-figure.amber { border-left-color: #E0A526; }
+.ha-figure.harbor { border-left-color: #2F6DB5; }
+
+/* Provider result rows */
+.ha-result { padding: 0.85rem 0; border-bottom: 1px solid #D8E2DE; display: grid;
+  grid-template-columns: 4.8rem 1fr auto; gap: 1rem; align-items: baseline; }
+.ha-result .km { font-weight: 700; font-size: 1.2rem; color: #1F6F5C; }
+.ha-result .km small { font-weight: 500; font-size: 0.8rem; color: #6B7C85; }
+.ha-result .name { font-weight: 600; font-size: 1.02rem; }
+.ha-result .meta { color: #6B7C85; font-size: 0.9rem; }
+.ha-result .phone { font-variant-numeric: tabular-nums; color: #1B2A33; white-space: nowrap; }
+
+/* Map legend */
+.ha-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.88rem; color: #3B4C56; margin: 0.3rem 0 0.8rem; }
+.ha-legend span::before { content: ""; display: inline-block; width: 0.72rem; height: 0.72rem;
+  border-radius: 50%; margin-right: 0.4rem; vertical-align: -1px; background: var(--c); }
+
+section[data-testid="stSidebar"] { background: #E8EFEC; }
+@media (max-width: 640px) {
+  .ha-hero { padding: 1.6rem 1.3rem; }
+  .ha-hero h1 { font-size: 1.9rem; }
+  .ha-result { grid-template-columns: 4rem 1fr; }
+  .ha-result .phone { grid-column: 2; }
+}
+</style>
+"""
 
 
-def insurance_options() -> Dict[str, str]:
-    """Insurance key → label. Only insurances the app can actually verify."""
-    opts = {SELF_PAY: "Self-pay / uninsured (all providers)",
-            MEDICARE: "Original Medicare (CMS enrollment)"}
-    for p in load_payers():
-        opts[p.key] = f"{p.name} (insurer directory)"
-    return opts
+def page(title: str, lede: Optional[str] = None, *, wide: bool = True) -> None:
+    """Configure the page, apply the shared styling and draw the title."""
+    st.set_page_config(page_title=f"{title} | Healthcare Access",
+                       layout="wide" if wide else "centered")
+    st.markdown(_CSS, unsafe_allow_html=True)
+    st.title(title)
+    if lede:
+        st.markdown(f'<p class="ha-lede">{lede}</p>', unsafe_allow_html=True)
 
 
-def providers_frame(providers: Iterable[Provider]) -> pd.DataFrame:
-    return pd.DataFrame([{
-        "npi": p.npi, "name": p.name, "specialties": "; ".join(sorted(p.specialties)),
-        "address": p.address, "city": p.city, "state": p.state, "zip": p.postal_code,
-        "phone": p.phone, "lat": p.lat, "lon": p.lon,
-        "accepted_insurance": "; ".join(sorted(p.accepted_insurance)),
-    } for p in providers])
+def styles_only() -> None:
+    """Apply the shared styling without drawing a title (used by the home page)."""
+    st.markdown(_CSS, unsafe_allow_html=True)
 
 
-def map_frame(rows: List[dict]) -> pd.DataFrame:
-    """rows: dicts with lat, lon, color, size. Drops rows without coordinates."""
-    frame = pd.DataFrame(rows, columns=["lat", "lon", "color", "size"])
-    return frame.dropna(subset=["lat", "lon"])
+def figures(items: Sequence[tuple], columns: Optional[int] = None) -> None:
+    """Row of plain figures: items are (value, label) or (value, label, tone)."""
+    cols = st.columns(columns or len(items))
+    for col, item in zip(cols, items):
+        value, label = item[0], item[1]
+        tone = item[2] if len(item) > 2 else ""
+        col.markdown(f'<div class="ha-figure {tone}"><div class="v">{value}</div>'
+                     f'<div class="l">{label}</div></div>', unsafe_allow_html=True)
+
+
+def legend(items: Iterable[tuple]) -> None:
+    """items: (label, css color)."""
+    spans = "".join(f'<span style="--c:{c}">{label}</span>' for label, c in items)
+    st.markdown(f'<div class="ha-legend">{spans}</div>', unsafe_allow_html=True)
+
+
+def deck(layers: List[pdk.Layer], points: pd.DataFrame, tooltip: Optional[str] = None,
+         height: int = 460) -> None:
+    """Interactive map framed on ``points`` (needs lat/lon columns)."""
+    if points.empty:
+        st.info("Nothing to show on the map yet.")
+        return
+    # Zoom and center so every point fits, with a little margin.
+    view = pdk.data_utils.compute_view(points[["lon", "lat"]].values.tolist(), view_proportion=0.95)
+    view.pitch = 0
+    st.pydeck_chart(pdk.Deck(
+        # "light" is pydeck's Carto basemap, which needs no API key.
+        layers=layers, initial_view_state=view, map_style="light",
+        tooltip={"html": tooltip, "style": {"backgroundColor": INK, "color": "white",
+                                            "fontFamily": "Public Sans, sans-serif",
+                                            "fontSize": "13px"}} if tooltip else None,
+    ), height=height)
+
+
+def dots(frame: pd.DataFrame, rgb: List[int], radius_px: int = 7, pickable: bool = True,
+         alpha: int = 210) -> pdk.Layer:
+    """A layer of round markers, one per row of ``frame`` (needs lat/lon columns).
+
+    radius_px is the on-screen size. Markers keep that size when zooming out
+    and can grow to 3x when zooming in, so they stay visible at state level
+    without turning into blobs at street level. pickable=True lets the hover
+    tooltip find them.
+    """
+    return pdk.Layer("ScatterplotLayer", data=frame, get_position="[lon, lat]",
+                     get_fill_color=rgb + [alpha], get_line_color=[255, 255, 255],
+                     line_width_min_pixels=1, stroked=True, radius_min_pixels=radius_px,
+                     radius_max_pixels=radius_px * 3, get_radius=40, pickable=pickable)
+
+
+def format_phone(raw: str) -> str:
+    """8145550100 -> (814) 555-0100. Anything that isn't 10 digits is shown as given."""
+    digits = "".join(ch for ch in raw or "" if ch.isdigit())
+    if len(digits) == 10:
+        return f"({digits[:3]}) {digits[3:6]}-{digits[6:]}"
+    return raw or ""

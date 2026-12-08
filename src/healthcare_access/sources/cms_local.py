@@ -24,21 +24,26 @@ DATA_DIR = Path(__file__).resolve().parents[3] / "data"
 
 
 def prepared_files() -> list[Path]:
+    """Every data/clinicians_*.csv.gz, e.g. clinicians_PA.csv.gz."""
     return sorted(DATA_DIR.glob("clinicians_*.csv.gz"))
 
 
 @lru_cache(maxsize=1)
 def load_index() -> Tuple[Dict[str, Dict[str, bool]], FrozenSet[str]]:
-    """(NPI → {"enrolled", "accepts_assignment"}, states covered).
+    """(NPI -> {"enrolled", "accepts_assignment"}, states covered).
     Cached for the life of the process."""
     index: Dict[str, Dict[str, bool]] = {}
     states = set()
     for path in prepared_files():
+        # Only three columns are needed here, which keeps the load fast.
         frame = pd.read_csv(path, dtype=str, keep_default_na=False,
                             usecols=["npi", "state", "ind_assgn"])
         states.update(frame["state"].unique())
+        # A clinician has one row per address/group; they count as accepting
+        # assignment if any of those rows says "Y".
         accepts = frame.groupby("npi")["ind_assgn"].agg(lambda s: (s == "Y").any())
         for npi, ok in accepts.items():
+            # Merge with an earlier file in case two prepared files overlap.
             prev = index.get(npi)
             index[npi] = {"enrolled": True,
                           "accepts_assignment": bool(ok) or bool(prev and prev["accepts_assignment"])}
@@ -46,10 +51,13 @@ def load_index() -> Tuple[Dict[str, Dict[str, bool]], FrozenSet[str]]:
 
 
 def covers(state: str) -> bool:
+    """True if a prepared file includes this state, so its lookups can stay local."""
     return state.upper() in load_index()[1]
 
 
 def medicare_status(npis: Iterable[str]) -> Dict[str, Dict[str, bool]]:
+    """Same shape as cms_medicare.medicare_status(), so the two are interchangeable.
+    NPIs missing from the result are not enrolled (in the covered states)."""
     index, _ = load_index()
     return {n: index[n] for n in npis if n in index}
 

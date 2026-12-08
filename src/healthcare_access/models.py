@@ -13,9 +13,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import FrozenSet, Optional
 
-# ---------------------------------------------------------------------------
 # Insurance identifiers
-# ---------------------------------------------------------------------------
 # An insurance is identified by a short string key:
 #   "medicare"            Original (fee-for-service) Medicare
 #   "self-pay"            No insurance; every provider is reachable
@@ -85,7 +83,7 @@ class Patient:
     specialty : str or None
         Specialty needed (None = any).
     urgency : int
-        1 (routine) … 5 (urgent). Scales the cost of waiting.
+        1 (routine) to 5 (urgent). Scales the cost of waiting.
     earliest : datetime
         Earliest time the patient can attend.
     """

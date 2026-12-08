@@ -20,7 +20,6 @@ FHIR base URL, and add an entry. The Data Source Check page tests each one.
 Queries used (standard FHIR token search on the NPI):
     individual    GET {base}/Practitioner?identifier={npi}
     organization  GET {base}/Organization?identifier={npi}
-    networks      GET {base}/PractitionerRole?practitioner=Practitioner/{id}
 
 Author: Ian DeGonia
 """
@@ -37,17 +36,19 @@ from .http import SourceError, request_json
 
 ENDPOINTS_FILE = Path(__file__).resolve().parents[3] / "data" / "payer_endpoints.json"
 NPI_SYSTEM = "http://hl7.org/fhir/sid/us-npi"
-NETWORK_EXT = "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/network-reference"
 
 
 @dataclass(frozen=True)
 class Payer:
-    key: str
-    name: str
-    base_url: str
+    """One insurer directory from data/payer_endpoints.json."""
+    key: str          # short id used as the insurance key everywhere else
+    name: str         # shown in the insurance dropdown
+    base_url: str     # FHIR R4 base, without a trailing slash
 
 
 def load_payers(path: Path = ENDPOINTS_FILE) -> List[Payer]:
+    """Configured insurers. A missing or broken file just means no insurers,
+    so the app still runs with self-pay and Medicare."""
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -55,9 +56,17 @@ def load_payers(path: Path = ENDPOINTS_FILE) -> List[Payer]:
     return [Payer(e["key"], e["name"], e["base_url"].rstrip("/")) for e in raw]
 
 
-# ---------------------------------------------------------------------------
+def insurance_options() -> Dict[str, str]:
+    """Insurance key -> label, limited to insurances the app can verify:
+    self-pay (every provider), Original Medicare (CMS enrollment) and each
+    configured insurer directory."""
+    opts = {"self-pay": "Self-pay or uninsured (every provider)", "medicare": "Original Medicare"}
+    for p in load_payers():
+        opts[p.key] = p.name
+    return opts
+
+
 # Pure parsing helpers (unit-tested without network access)
-# ---------------------------------------------------------------------------
 
 def bundle_resources(bundle: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [e["resource"] for e in bundle.get("entry") or [] if "resource" in e]
@@ -74,24 +83,12 @@ def resource_has_npi(resource: Dict[str, Any], npi: str) -> bool:
     return False
 
 
-def network_names(bundle: Dict[str, Any]) -> List[str]:
-    """Network display names referenced by PractitionerRole resources."""
-    names = set()
-    for res in bundle_resources(bundle):
-        for ext in res.get("extension") or []:
-            if ext.get("url") == NETWORK_EXT:
-                ref = ext.get("valueReference") or {}
-                names.add(ref.get("display") or ref.get("reference") or "network")
-    return sorted(names)
-
-
-# ---------------------------------------------------------------------------
 # Network queries
-# ---------------------------------------------------------------------------
 
 def in_directory(payer: Payer, npi: str, is_organization: bool) -> Optional[bool]:
     """True / False when the payer's directory answered; None when it could not
     be reached (an unreachable directory is not evidence of being out of network)."""
+    # NPI-1 numbers belong to people (Practitioner), NPI-2 to organizations.
     resource = "Organization" if is_organization else "Practitioner"
     try:
         bundle = request_json(f"{payer.base_url}/{resource}", {"identifier": npi})
@@ -100,26 +97,13 @@ def in_directory(payer: Payer, npi: str, is_organization: bool) -> Optional[bool
     return any(resource_has_npi(r, npi) for r in bundle_resources(bundle))
 
 
-def networks_for(payer: Payer, npi: str) -> List[str]:
-    """Names of the payer's networks a practitioner belongs to (best effort)."""
-    try:
-        bundle = request_json(f"{payer.base_url}/Practitioner", {"identifier": npi})
-        ids = [r["id"] for r in bundle_resources(bundle) if resource_has_npi(r, npi) and "id" in r]
-        names: List[str] = []
-        for pid in ids:
-            roles = request_json(f"{payer.base_url}/PractitionerRole",
-                                 {"practitioner": f"Practitioner/{pid}"})
-            names.extend(network_names(roles))
-        return sorted(set(names))
-    except SourceError:
-        return []
-
-
 def check_many(payer: Payer, providers: Iterable, workers: int = 8) -> Dict[str, Optional[bool]]:
     """Directory membership for many providers, queried concurrently.
     Network I/O dominates, so threads give a near-linear speed-up up to the
     payer's rate limit."""
     providers = list(providers)
+    # Eight requests in flight at once; more than that risks being rate limited.
+    # pool.map keeps results in input order, so zip() lines them back up.
     with ThreadPoolExecutor(max_workers=workers) as pool:
         answers = pool.map(lambda v: in_directory(payer, v.npi, v.is_organization), providers)
         return {v.npi: a for v, a in zip(providers, answers)}
@@ -128,6 +112,7 @@ def check_many(payer: Payer, providers: Iterable, workers: int = 8) -> Dict[str,
 def ping(payer: Payer) -> bool:
     """True if the payer's FHIR server answers its CapabilityStatement."""
     try:
+        # ttl_s=0 skips the cache: this check is only useful if it is live.
         meta = request_json(f"{payer.base_url}/metadata", ttl_s=0)
         return meta.get("resourceType") == "CapabilityStatement"
     except SourceError:

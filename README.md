@@ -17,11 +17,14 @@ public data; scheduling and planning run on the clinic's own uploaded data.
 
 | Page | What it does | Algorithm |
 |------|--------------|-----------|
-| Find Providers | Real providers near an address that accept the chosen insurance | k-nearest selection with a bounded heap, O(n log k) |
-| Clinic Scheduler | Assigns a waitlist to open slots, minimising urgency-weighted wait + travel | Greedy baseline, O(n log n + n·m); optimal Hungarian assignment, O(n²(m+n)) |
-| Access Gaps | Picks k new sites that shorten the longest trip any patient makes | Farthest-first k-center, 2-approximation, O(n(\|E\|+k)) |
-| Dataset Scanner | Profiles any healthcare CSV and shows which pages it can feed | Single-pass column profiling, O(r·c) |
-| Data Source Check | Confirms each live source answers from this machine | — |
+| Find a provider | Real providers near an address that accept the chosen insurance, on an interactive map | k-nearest selection with a bounded heap, O(n log k) |
+| Schedule a waitlist | Assigns a waitlist to open slots, minimizing urgency-weighted wait + travel; charts greedy against optimal and draws the schedule as a timeline | Greedy baseline, O(n log n + n·m); optimal Hungarian assignment, O(n²(m+n)) |
+| Plan new clinic sites | Picks k new sites that shorten the longest trip any patient makes, with a curve of trip length against number of sites | Farthest-first k-center, 2-approximation, O(n(\|E\|+k)) |
+| Pennsylvania's clinicians | Statewide statistics by specialty and town from the CMS file, including towns where a specialty is missing | Grouped single pass, O(r) |
+| Profile a CSV file | Profiles any healthcare CSV and shows which pages it can feed | Single-pass column profiling, O(r·c) |
+| Check data sources | Confirms each live source answers from this machine | — |
+
+The same functions are available as a REST API (see below).
 
 ## Live data sources (free, no API keys)
 
@@ -40,8 +43,10 @@ Plans without a public directory are not shown, rather than guessed.
 
 ```
 Healthcare-access-project/
-├── app.py                          Streamlit entry point (home page)
+├── app.py                          Streamlit entry point and navigation
 ├── pages/                          One file per web page
+├── api/main.py                     REST API (FastAPI)
+├── .streamlit/config.toml          Theme
 ├── src/healthcare_access/
 │   ├── models.py                   Provider, Patient, Slot, Assignment
 │   ├── algorithms/                 geo, cost, provider_search, batch_scheduler, access_gaps
@@ -49,6 +54,7 @@ Healthcare-access-project/
 │   ├── pipeline.py                 Live lookup: NPI → geocode → Medicare → insurer
 │   ├── data_loader.py              Validated CSV input
 │   ├── dataset_scanner.py          CSV profiling
+│   ├── insights.py                 Statewide statistics (shared by page and API)
 │   └── ui.py                       Shared page helpers
 ├── scripts/prepare_clinicians.py   Shrinks the CMS national file to committable state subsets
 ├── data/
@@ -85,6 +91,24 @@ Optional, recommended: prepare a local Medicare file for your state(s)
 ```bash
 python scripts/prepare_clinicians.py --download --states PA
 ```
+
+## REST API
+
+```bash
+uvicorn api.main:app --reload
+```
+
+Interactive documentation: <http://127.0.0.1:8000/docs>
+
+| Method | Path | Returns |
+|--------|------|---------|
+| GET | `/health` | Status, local Medicare states, configured insurers |
+| GET | `/insurances` | Insurance keys the API can verify |
+| GET | `/providers/search?street=&city=&state=&zip=&insurance=&specialty=&max_km=&k=` | Nearest in-network providers (live data) |
+| GET | `/medicare/{npi}` | Medicare enrollment and assignment for one clinician |
+| POST | `/schedule` | Greedy and/or optimal schedule for a JSON waitlist |
+| POST | `/gaps` | Proposed sites and trip length for each number of sites |
+| GET | `/insights/pa?specialty=` | Pennsylvania clinician statistics |
 
 ## Verify
 

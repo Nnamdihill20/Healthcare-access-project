@@ -11,12 +11,12 @@ For a patient p, a slot s at provider v = provider(s):
 
     wait(p, s)   = (s.start − p.earliest) in hours            (≥ 0 when feasible)
     travel(p, s) = haversine(p, v) in km
-    w(u)         = 2^(u−1)          urgency weight, u ∈ {1,…,5} → {1,2,4,8,16}
+    w(u)         = 2^(u−1)          urgency weight, u ∈ {1,…,5} -> {1,2,4,8,16}
 
     c(p, s) = w(p.urgency) · wait(p, s) + λ · travel(p, s)     if feasible
             = +∞                                               otherwise
 
-λ (KM_WEIGHT) converts kilometres into "hours of routine waiting": with
+λ (KM_WEIGHT) converts kilometers into "hours of routine waiting": with
 λ = 0.5, one extra hour of routine wait is worth 2 km of extra travel.
 Doubling the weight per urgency level means a level-5 patient's hour of wait
 costs as much as 16 routine-patient hours, so urgent patients are served first
@@ -34,7 +34,7 @@ from typing import Mapping, Optional
 from ..models import Patient, Provider, Slot
 from .geo import haversine_km
 
-KM_WEIGHT = 0.5
+KM_WEIGHT = 0.5      # lambda in the formulas above
 
 
 def urgency_weight(urgency: int) -> float:
@@ -54,10 +54,12 @@ def is_feasible(patient: Patient, slot: Slot, provider: Provider) -> bool:
 
 
 def wait_hours(patient: Patient, slot: Slot) -> float:
+    """Hours between when the patient is available and when the slot starts."""
     return (slot.start - patient.earliest).total_seconds() / 3600.0
 
 
 def travel_km(patient: Patient, provider: Provider) -> float:
+    """Straight-line distance from the patient's home to the provider."""
     return haversine_km(patient.lat, patient.lon, provider.lat, provider.lon)
 
 

@@ -4,7 +4,7 @@ Great-circle distance.
 Problem
 -------
 Input : two points (φ1, λ1), (φ2, λ2) given as latitude/longitude in degrees.
-Output: the great-circle distance d between them in kilometres on a sphere of
+Output: the great-circle distance d between them in kilometers on a sphere of
         radius R = 6371.0088 km (IUGG mean Earth radius).
 
 Design (haversine formula)
@@ -29,7 +29,7 @@ EARTH_RADIUS_KM = 6371.0088
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    """Great-circle distance in kilometres between two lat/lon points."""
+    """Great-circle distance in kilometers between two lat/lon points."""
     phi1, phi2 = radians(lat1), radians(lat2)
     d_phi = phi2 - phi1
     d_lambda = radians(lon2 - lon1)
