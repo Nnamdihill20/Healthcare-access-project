@@ -7,7 +7,10 @@ public data; scheduling and planning run on the clinic's own uploaded data.
 
 ## Research Paper
 
-[Must be signed in to Penn State to view. Click here.](https://pennstateoffice365-my.sharepoint.com/:w:/g/personal/efl5205_psu_edu/IQDeioyZ4H0nTIs9vp0r6wu7AWp1lavfdrtwfTYTNQnN1wQ?e=rAbxPT)
+[Click Here](https://pennstateoffice365-my.sharepoint.com/:w:/g/personal/efl5205_psu_edu/IQDeioyZ4H0nTIs9vp0r6wu7AWp1lavfdrtwfTYTNQnN1wQ?e=rAbxPT)
+
+> [!NOTE]
+> Must be signed in to a Pennsylvania State University account to read
 
 ## Team
 
