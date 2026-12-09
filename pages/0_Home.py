@@ -24,15 +24,11 @@ st.set_page_config(page_title="Healthcare Access", layout="wide")
 ui.styles_only()
 
 
-# Reading and summarizing 182k rows takes about a second; caching means it
-# only happens once per server start, not on every visit to the home page.
-@st.cache_data(show_spinner=False)
-def _stats():
-    data = insights.load()
-    return insights.overview(data) if not data.empty else None
-
-
-stats = _stats()
+# Reading and summarizing 182k rows is the slowest step in the app.
+# insights.summary() does it once per server process (usually already done by
+# the warm-up that app.py starts), so the home page only reads the result.
+summary = insights.summary()
+stats = summary.overview if not summary.data.empty else None
 
 if stats:
     promise = (f"<strong>{stats.clinicians:,}</strong> Medicare-enrolled clinicians practice in "

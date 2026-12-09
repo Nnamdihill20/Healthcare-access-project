@@ -34,14 +34,10 @@ ui.page("Pennsylvania's clinicians",
         "and where it is thin.")
 
 
-# Cached per specialty, so switching back and forth in the dropdown does not
-# re-read the file each time.
-@st.cache_data(show_spinner="Loading the CMS file")
-def _load(specialty):
-    return insights.load(specialty or None)
-
-
-everyone = _load("")
+# insights.summary() computes the counts, charts and ZIP code totals for a
+# specialty once per server process and keeps them, so moving between pages
+# or back to an earlier specialty does not redo them.
+everyone = insights.summary().data
 if everyone.empty:
     st.info("No prepared CMS file was found. Run `python scripts/prepare_clinicians.py "
             "--download --states PA` and reload this page.")
@@ -51,8 +47,8 @@ if everyone.empty:
 specialties = [""] + sorted(everyone["primary_specialty"].unique())
 choice = st.selectbox("Specialty", specialties,
                       format_func=lambda s: s.title() if s else "All specialties")
-data = _load(choice)
-stats = insights.overview(data)
+summary = insights.summary(choice)
+data, stats = summary.data, summary.overview
 
 ui.figures([
     (f"{stats.clinicians:,}", "clinicians"),
@@ -65,11 +61,12 @@ ui.figures([
 
 @st.cache_data(show_spinner="Measuring distances across the state")
 def _gaps(specialty, k, affordable_only=False):
-    return insights.specialty_gaps(_load(specialty), specialty, k, affordable_only)
+    return insights.specialty_gaps(insights.summary(specialty).data, specialty, k,
+                                   affordable_only)
 
 
 st.subheader("Map of Pennsylvania")
-by_zip = insights.clinicians_by_zip(data)
+by_zip = summary.by_zip
 if by_zip.empty:
     st.info("No ZIP code positions found. Run `python scripts/make_zip_centroids.py` to make "
             "data/zip_centroids_PA.csv.")
@@ -171,14 +168,14 @@ with left:
     # specialty is scarcest instead (computed against everyone, not the filtered set).
     if not choice:
         st.subheader("Largest specialties")
-        spec = insights.top_specialties(data).assign(specialty=lambda d: d["specialty"].str.title())
+        spec = summary.top_specialties.assign(specialty=lambda d: d["specialty"].str.title())
         st.altair_chart(alt.Chart(spec).mark_bar(color=ui.SPRUCE, cornerRadiusEnd=2).encode(
             x=alt.X("clinicians:Q", title="Clinicians"),
             y=alt.Y("specialty:N", sort="-x", title=None),
             tooltip=["specialty", "clinicians"]).properties(height=420), width="stretch")
     else:
         st.subheader("Towns with the least of this specialty")
-        thin = insights.thinnest_specialty_coverage(everyone, choice)
+        thin = summary.thinnest
         st.caption("Towns with at least 20 clinicians of any kind, ranked by how few practice "
                    f"{choice.title()}.")
         st.dataframe(thin.rename(columns={"city": "Town", "all_clinicians": "All clinicians",
@@ -186,7 +183,7 @@ with left:
                      hide_index=True, width="stretch", height=420)
 with right:
     st.subheader("Where they practice")
-    towns = insights.top_cities(data)
+    towns = summary.top_cities
     st.altair_chart(alt.Chart(towns).mark_bar(color=ui.HARBOR, cornerRadiusEnd=2).encode(
         x=alt.X("clinicians:Q", title="Clinicians"),
         y=alt.Y("city:N", sort="-x", title=None),

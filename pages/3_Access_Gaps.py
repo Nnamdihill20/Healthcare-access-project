@@ -77,7 +77,7 @@ def sample_points():
     zips = insights.zip_centroids()
     area = zips[zips["county"].str.replace(" County", "", regex=False).isin(SAMPLE_COUNTIES)]
     homes = area[area["type"] == "STANDARD"]
-    practices = insights.clinicians_by_zip(insights.load("FAMILY"))
+    practices = insights.summary("FAMILY").by_zip
     # Practices just outside the sample area still serve it, so a margin of
     # about 30 km around the counties is kept.
     near = practices[practices["lat"].between(homes["lat"].min() - 0.3, homes["lat"].max() + 0.3)

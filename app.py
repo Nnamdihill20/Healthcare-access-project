@@ -12,7 +12,26 @@ sidebar shows; the file names keep their numbers so they sort in order.
 Author: Ian DeGonia
 """
 
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+# Streamlit runs this file directly, so src/ is added to the path by hand.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from healthcare_access import warmup  # noqa: E402
+
+
+# cache_resource runs this once per server process: the first visit starts a
+# background thread that loads the shared data, so later pages open quickly
+# instead of each loading its data on first use.
+@st.cache_resource(show_spinner=False)
+def _start_warm_up():
+    return warmup.start()
+
+
+_start_warm_up()
 
 pages = {
     "": [st.Page("pages/0_Home.py", title="Home", default=True)],

@@ -16,6 +16,8 @@ Author: Ian DeGonia
 from __future__ import annotations
 
 import base64
+import json
+import re
 import math
 from functools import lru_cache
 from pathlib import Path
@@ -187,11 +189,11 @@ COUNTIES = Path(__file__).resolve().parents[2] / "data" / "county_outlines_PA.ge
 
 
 @lru_cache(maxsize=1)
-def _county_outlines() -> Optional[dict]:
-    """County boundaries for Pennsylvania and its neighbors, or None if the
-    file (made by scripts/make_county_outlines.py) is missing."""
+def county_outlines() -> Optional[dict]:
+    """County boundaries for Pennsylvania and the neighboring counties around
+    it, or None if the file (made by scripts/make_county_outlines.py) is
+    missing. Read once per process; the dict is shared, so don't modify it."""
     try:
-        import json
         return json.loads(COUNTIES.read_text())
     except (OSError, ValueError):
         return None
@@ -201,7 +203,7 @@ def county_layer() -> List[pdk.Layer]:
     """Counties drawn under the data: Pennsylvania's lightly filled, the
     neighboring states' as faint lines. Gives every map a sense of place even
     when the web basemap can't be loaded."""
-    shapes = _county_outlines()
+    shapes = county_outlines()
     if shapes is None:
         return []
     return [pdk.Layer(
@@ -209,6 +211,43 @@ def county_layer() -> List[pdk.Layer]:
         get_fill_color="properties.pa ? [236, 242, 239, 200] : [246, 248, 247, 120]",
         get_line_color="properties.pa ? [150, 168, 160, 220] : [190, 200, 196, 160]",
         line_width_min_pixels=0.6, pickable=False)]
+
+
+class _CompactDeck(pdk.Deck):
+    """A pydeck map that is sent to the browser as compact JSON.
+
+    pydeck's own to_json() indents its output, which makes the map spec four
+    to five times larger than the data in it (about 1.2 MB instead of 260 KB
+    for a statewide map). The browser parses the same structure either way."""
+
+    def to_json(self) -> str:
+        return json.dumps(json.loads(super().to_json()), separators=(",", ":"))
+
+
+# Field names inside accessor expressions and tooltips, e.g. "[lon, lat]",
+# "radius_m" or "<b>{name}</b>".
+_FIELD = re.compile(r"[A-Za-z_]\w*")
+
+
+def _slim(layers: List[pdk.Layer], tooltip: Optional[str]) -> List[pdk.Layer]:
+    """Send each layer only the fields it draws or shows.
+
+    Pages build map rows from wider tables (ZIP code, county, distances and
+    so on). Fields that no accessor or tooltip mentions are dropped, and
+    numbers are rounded to 5 decimal places (about 1 m in latitude and
+    longitude), which keeps the data sent to the browser small without moving
+    anything on the map."""
+    for layer in layers:
+        rows = layer.data
+        if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict):
+            continue
+        # The layer's own type and id are not field references.
+        settings = {k: v for k, v in vars(layer).items()
+                    if k not in ("data", "_data", "@@type", "id")}
+        used = set(_FIELD.findall(json.dumps(settings, default=str) + (tooltip or "")))
+        layer.data = [{k: round(v, 5) if isinstance(v, float) else v
+                       for k, v in row.items() if k in used} for row in rows]
+    return layers
 
 
 def deck(layers: List[pdk.Layer], points: pd.DataFrame, tooltip: Optional[str] = None,
@@ -227,7 +266,8 @@ def deck(layers: List[pdk.Layer], points: pd.DataFrame, tooltip: Optional[str] =
     view = pdk.data_utils.compute_view(fit[["lon", "lat"]].values.tolist(), 
                                        view_proportion=0.95 if frame is None else 1.0)
     view.pitch = 0
-    st.pydeck_chart(pdk.Deck(
+    layers = _slim(layers, tooltip)
+    st.pydeck_chart(_CompactDeck(
         # "light" is pydeck's Carto basemap, which needs no API key.
         layers=county_layer() + layers, initial_view_state=view, map_style="light",
         tooltip={"html": tooltip, "style": {"backgroundColor": INK, "color": "white",

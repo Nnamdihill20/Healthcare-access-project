@@ -13,6 +13,7 @@ Author: Ian DeGonia
 
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Optional
@@ -106,6 +107,46 @@ def thinnest_specialty_coverage(frame: pd.DataFrame, specialty: str, n: int = 15
     out = out[out["all_clinicians"] >= 20].astype(int)
     out = out.sort_values(["specialty_clinicians", "all_clinicians"], ascending=[True, False])
     return out.head(n).rename_axis("city").reset_index().assign(city=lambda d: d["city"].str.title())
+
+
+@dataclass(frozen=True)
+class Summary:
+    """Everything the PA Insights and Home pages show for one specialty."""
+    data: pd.DataFrame              # prepared rows for the specialty ("" = everyone)
+    overview: Overview
+    by_zip: pd.DataFrame            # clinicians per ZIP code, with positions
+    top_specialties: pd.DataFrame
+    top_cities: pd.DataFrame
+    thinnest: Optional[pd.DataFrame]  # towns with the least of the specialty (None for everyone)
+
+
+# Each summary is a few grouped passes over up to 180k rows. On a small cloud
+# server that is seconds, so each one is computed once per process and kept.
+# The lock stops a page and the background warm-up from computing the same
+# one twice at the same moment.
+_SUMMARY_LOCK = threading.RLock()
+
+
+@lru_cache(maxsize=64)
+def _summary(key: str) -> Summary:
+    data = load(key or None)
+    return Summary(
+        data=data,
+        overview=overview(data),
+        by_zip=clinicians_by_zip(data),
+        top_specialties=top_specialties(data),
+        top_cities=top_cities(data),
+        thinnest=thinnest_specialty_coverage(load(), key) if key else None,
+    )
+
+
+def summary(specialty: Optional[str] = None) -> Summary:
+    """Cached summary for ``specialty`` (None or "" for every clinician).
+
+    The frames inside are shared between visitors, so callers must not
+    modify them in place."""
+    with _SUMMARY_LOCK:
+        return _summary(specialty or "")
 
 
 # ---------------------------------------------------------------------------

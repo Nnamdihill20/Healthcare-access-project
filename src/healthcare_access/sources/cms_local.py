@@ -14,6 +14,7 @@ Author: Ian DeGonia
 
 from __future__ import annotations
 
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Dict, FrozenSet, Iterable, Tuple
@@ -64,10 +65,25 @@ def medicare_status(npis: Iterable[str]) -> Dict[str, Dict[str, bool]]:
     return {n: index[n] for n in npis if n in index}
 
 
-def frame() -> pd.DataFrame:
-    """All prepared rows (for the Dataset Scanner and analysis in the report)."""
+# Reading the prepared files is the slowest step in the app (about 180k rows),
+# and several pages and a background warm-up can ask at the same moment. The
+# lock makes the second caller wait for the first read instead of repeating it.
+_FRAME_LOCK = threading.Lock()
+
+
+@lru_cache(maxsize=1)
+def _read_all() -> pd.DataFrame:
     files = prepared_files()
     if not files:
         return pd.DataFrame()
     return pd.concat((pd.read_csv(p, dtype=str, keep_default_na=False) for p in files),
                      ignore_index=True)
+
+
+def frame() -> pd.DataFrame:
+    """All prepared rows (for the PA Insights page, the API and the report).
+
+    Read once per process and shared, so callers must not modify it in place:
+    filtering, ``assign`` and the like return new frames and are fine."""
+    with _FRAME_LOCK:
+        return _read_all()
