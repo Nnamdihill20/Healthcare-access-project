@@ -6,4 +6,4 @@ algorithm, and how to read the results.
 Raw video files are git-ignored; upload the video and put its link here and in
 the main README.
 
-**Link:** [Click Here](video.pond.studio)
+**Link:** [Click Here](https://video.pond.studio)
