@@ -15,7 +15,6 @@ Author: Ian DeGonia
 
 from __future__ import annotations
 
-import base64
 import json
 import re
 import math
@@ -121,28 +120,21 @@ section[data-testid="stSidebar"] { background: #E8EFEC; }
 """
 
 # Simple contour lines just to give the app background some flare.
-ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
-
-
-@lru_cache(maxsize=None)
-def _background_data_uri() -> Optional[str]:
-    # The committed file is bg-contours_1.png, so match any bg-contours*.png
-    # rather than one exact name.
-    images = sorted(ASSETS_DIR.glob("bg-contours*.png"))
-    if not images:
-        return None
-    return "data:image/png;base64," + base64.b64encode(images[0].read_bytes()).decode("ascii")
+# The image is served as a static file (enableStaticServing in
+# .streamlit/config.toml), so the browser downloads it once and caches it,
+# instead of receiving it again inside every page as an 80 KB data URI.
+STATIC_DIR = Path(__file__).resolve().parents[2] / "static"
+BACKGROUND = "bg-contours_1.png"
 
 
 def apply_contour_background() -> None:
     """contour flare background for app"""
-    uri = _background_data_uri()
-    if uri is None:
+    if not (STATIC_DIR / BACKGROUND).exists():
         return
     st.markdown(f"""
 <style>
 [data-testid="stApp"] {{
-    background-image: url("{uri}");
+    background-image: url("/app/static/{BACKGROUND}");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;

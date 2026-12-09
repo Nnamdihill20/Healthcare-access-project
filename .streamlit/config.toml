@@ -12,3 +12,5 @@ font = "sans serif"
 
 [server]
 headless = true
+# Serves static/ at /app/static/, used for the background image.
+enableStaticServing = true
